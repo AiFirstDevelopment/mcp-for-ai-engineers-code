@@ -12,12 +12,13 @@
     "seed": "node --disable-warning=ExperimentalWarning scripts/seed.ts",
     "stdio": "node --disable-warning=ExperimentalWarning src/stdio.ts",
     "http": "node --disable-warning=ExperimentalWarning src/http.ts",
+    "golden": "node --disable-warning=ExperimentalWarning scripts/golden.ts",
+    "handbook:review": "node --disable-warning=ExperimentalWarning scripts/review-handbook.ts",
     "keycloak:up": "node scripts/keycloak.ts env && docker compose -f keycloak/compose.yaml --env-file .env up -d && node scripts/keycloak.ts user",
     "keycloak:down": "docker compose -f keycloak/compose.yaml --env-file .env down",
     "host": "node --disable-warning=ExperimentalWarning host/host.ts",
     "tools:approve": "node --disable-warning=ExperimentalWarning scripts/approve-tools.ts --weather",
-    "handbook:review": "node --disable-warning=ExperimentalWarning scripts/review-handbook.ts",
-    "test": "NODE_OPTIONS=--disable-warning=ExperimentalWarning vitest run",
+    "test": "NODE_OPTIONS=--disable-warning=ExperimentalWarning vitest run --silent=passed-only",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
@@ -25,6 +26,10 @@
     "@modelcontextprotocol/client": "2.5.0",
     "@modelcontextprotocol/node": "2.1.2",
     "@modelcontextprotocol/server": "2.5.0",
+    "@opentelemetry/api": "1.10.0",
+    "@opentelemetry/core": "3.1.2",
+    "@opentelemetry/exporter-trace-otlp-http": "0.302.0",
+    "@opentelemetry/sdk-trace": "3.1.2",
     "jose": "6.3.1",
     "zod": "4.6.7"
   },

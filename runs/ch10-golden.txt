@@ -1,0 +1,11 @@
+$ npm run --silent golden
+PASS  free-medium-saturday   check_availability
+PASS  refund-rule            search_handbook
+PASS  opening-question       check_availability, search_handbook, book_bike
+PASS  deposit                search_handbook
+PASS  helmet                 search_handbook
+PASS  closed-monday          check_availability, search_handbook
+PASS  booked-bike            check_availability
+PASS  small-this-week        availability_report
+
+8 of 8 passed, claude-opus-5-5, 17 calls, $0.1613

@@ -5,6 +5,8 @@ import { createMcpHandler, type AuthInfo } from '@modelcontextprotocol/server'
 import { toNodeHandler } from '@modelcontextprotocol/node'
 import { createServer } from 'node:http'
 import { keycloakAuth, withAuth, type Auth } from './auth.ts'
+import { log } from './log.ts'
+import { startTelemetry } from './telemetry.ts'
 import { makeServer, openShop, type Shop } from './server.ts'
 import { withWireLog } from './wire.ts'
 
@@ -13,7 +15,7 @@ export const MCP_URL = new URL(`http://localhost:${PORT}/mcp`)
 
 // The whole HTTP face as one fetch function, so the tests can call it without a socket.
 export function makeHttpApp(shop: Shop, auth?: Auth) {
-  const mcp = createMcpHandler(() => makeServer({ ...shop, stepUp: !!auth }), { onerror: (e) => console.error('bikeshop:', e.message) })
+  const mcp = createMcpHandler(() => makeServer({ ...shop, stepUp: !!auth }), { onerror: (e) => log('server.error', e.message, { level: 'error' }) })
   const app = {
     async fetch(request: Request, options?: { authInfo?: AuthInfo }): Promise<Response> {
       if (new URL(request.url).pathname === MCP_URL.pathname) return mcp.fetch(request, options)
@@ -24,9 +26,11 @@ export function makeHttpApp(shop: Shop, auth?: Auth) {
 }
 
 if (import.meta.filename === process.argv[1]) {
+  const telemetry = startTelemetry()
   const auth = process.env.AUTH ? await keycloakAuth(MCP_URL) : undefined
   const app = makeHttpApp(openShop(), auth)
   const logged = process.env.WIRE_LOG ? withWireLog(app, process.env.WIRE_LOG) : app
-  createServer(toNodeHandler(logged)).listen(PORT, 'localhost', () =>
-    console.error(`bikeshop: serving on ${MCP_URL.href}${auth ? `, sign-in through ${auth.issuer}` : ''}`))
+  createServer(toNodeHandler(logged)).listen(PORT, 'localhost', () => log('server.start', `serving on ${MCP_URL.href}`, {
+    signIn: auth?.issuer ?? 'off', telemetry: telemetry ? (process.env.OTEL_EXPORTER_OTLP_ENDPOINT ?? 'stderr') : 'off',
+  }))
 }

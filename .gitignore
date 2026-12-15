@@ -4,4 +4,5 @@ node_modules/
 dist/
 runs/ledger.local.json
 runs/wire.jsonl
+evals/runs/
 .DS_Store

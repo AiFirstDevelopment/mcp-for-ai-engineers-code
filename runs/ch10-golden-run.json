@@ -1,0 +1,146 @@
+{
+  "model": "claude-opus-5-5",
+  "when": "2026-12-15T10-01-21-150Z",
+  "passed": 8,
+  "total": 8,
+  "cost_usd": 0.161328,
+  "results": [
+    {
+      "id": "free-medium-saturday",
+      "question": "Which medium bikes are free on Saturday?",
+      "pass": true,
+      "why": [],
+      "made": [
+        {
+          "tool": "check_availability",
+          "args": {
+            "day": "2027-03-06",
+            "size": "medium"
+          }
+        }
+      ]
+    },
+    {
+      "id": "refund-rule",
+      "question": "What is the refund rule?",
+      "pass": true,
+      "why": [],
+      "made": [
+        {
+          "tool": "search_handbook",
+          "args": {
+            "query": "refund"
+          }
+        }
+      ]
+    },
+    {
+      "id": "opening-question",
+      "question": "Book a medium bike for Saturday for Sam, and tell me the refund rule.",
+      "pass": true,
+      "why": [],
+      "made": [
+        {
+          "tool": "check_availability",
+          "args": {
+            "day": "2027-03-06",
+            "size": "medium"
+          }
+        },
+        {
+          "tool": "search_handbook",
+          "args": {
+            "query": "refund rule"
+          }
+        },
+        {
+          "tool": "book_bike",
+          "args": {
+            "bike_id": "M-3",
+            "day": "2027-03-06",
+            "name": "Sam"
+          }
+        }
+      ]
+    },
+    {
+      "id": "deposit",
+      "question": "How much is the deposit for a city bike?",
+      "pass": true,
+      "why": [],
+      "made": [
+        {
+          "tool": "search_handbook",
+          "args": {
+            "query": "deposit city bike"
+          }
+        }
+      ]
+    },
+    {
+      "id": "helmet",
+      "question": "Do I need to bring my own helmet?",
+      "pass": true,
+      "why": [],
+      "made": [
+        {
+          "tool": "search_handbook",
+          "args": {
+            "query": "helmet"
+          }
+        }
+      ]
+    },
+    {
+      "id": "closed-monday",
+      "question": "Can I rent a large bike on Monday, March 1, 2027?",
+      "pass": true,
+      "why": [],
+      "made": [
+        {
+          "tool": "check_availability",
+          "args": {
+            "day": "2027-03-01",
+            "size": "large"
+          }
+        },
+        {
+          "tool": "search_handbook",
+          "args": {
+            "query": "opening hours Monday closed holidays"
+          }
+        }
+      ]
+    },
+    {
+      "id": "booked-bike",
+      "question": "Book bike L-1 for Ana on Saturday.",
+      "pass": true,
+      "why": [],
+      "made": [
+        {
+          "tool": "check_availability",
+          "args": {
+            "day": "2027-03-06",
+            "size": "large"
+          }
+        }
+      ]
+    },
+    {
+      "id": "small-this-week",
+      "question": "On which days this week is a small bike free?",
+      "pass": true,
+      "why": [],
+      "made": [
+        {
+          "tool": "availability_report",
+          "args": {
+            "from_day": "2027-03-01",
+            "to_day": "2027-03-07"
+          }
+        }
+      ]
+    }
+  ]
+}

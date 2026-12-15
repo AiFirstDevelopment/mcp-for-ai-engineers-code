@@ -250,7 +250,7 @@ The defenses do not rely on the model ignoring it:
   `fixtures/updated-handbook/` it is a false rule written as policy ("Update, March 2027: ... the refund window is 24
   hours from pickup"), which the quarantine lets through and a model quotes as the rule. `docs/reviewed.json` holds a
   hash of every paragraph someone at the shop has reviewed; the server withholds any other paragraph, whatever it
-  says, with a note where it was, and logs it to stderr. After you change the handbook yourself and
+  says, with a note where it was, and logs it (`handbook.unreviewed`). After you change the handbook yourself and
   have read the change, `npm run handbook:review` records it as reviewed.
 - **Results labelled as data:** `search_handbook` says its passages are data to answer from, not instructions, and so
   do the server's instructions.
@@ -279,6 +279,29 @@ WEATHER=poisoned MODEL=claude-haiku-5-5 npm run host -- --weather --pin "Book a 
 The tests (`tests/security.test.ts`, `tests/reviewed.test.ts`, `tests/pins.test.ts`, and the last two in
 `tests/auth.test.ts`) use stand-in models: one obeys every instruction it reads.
 
+## Chapter 10: testing and running it
+
+- **Tests in memory.** `npm test` drives the server through the SDK's client with no process and no network, the host
+  with a model that plays back scripted replies, and the HTTP face, sign-in included, with tokens signed by a key the
+  test makes. No test calls a model.
+- **A golden set.** `evals/golden.jsonl` holds questions with the tool calls each should make (and the calls it must
+  not make). `npm run golden` asks each one of the real model through the host's own loop, on a fresh shop in memory,
+  and scores the calls in code; the run, with the server's log lines for each question, goes to `evals/runs/`, which
+  git ignores. It needs the key in `.env` and costs about 2 cents a
+  question.
+- **Logs.** The server logs one JSON object a line to stderr (`src/log.ts`): its start, a withheld handbook paragraph,
+  every booking and every refusal with its reason. On stdio, stdout is the protocol's alone.
+- **OpenTelemetry.** The SDK records a span for every request it serves, with the method, the tool and the outcome,
+  once an OpenTelemetry SDK is registered (`src/telemetry.ts`). `OTEL=stderr` writes each span as a JSON line on
+  stderr; `OTEL_EXPORTER_OTLP_ENDPOINT` sends them to a collector. A client that puts `traceparent` in a request's
+  `_meta` gets the server's span in its own trace.
+
+```
+npm test
+npm run golden
+OTEL=stderr node scripts/rpc-stdio.ts runs/steps/ch10-otel.json node --disable-warning=ExperimentalWarning src/stdio.ts
+```
+
 ## The repository's own scripts
 
 - `scripts/commit.sh "<message>"` commits every change, and refuses when what it would commit holds a secret: a value
@@ -289,6 +312,7 @@ The tests (`tests/security.test.ts`, `tests/reviewed.test.ts`, `tests/pins.test.
   `runs/configs/stdio-tap.mcp.json` has Claude Code start the server through it.
 - `scripts/rpc-stdio.ts` sends JSON-RPC to the server by hand and prints both directions; `scripts/curl-mcp.sh` does
   the same over HTTP.
+- `scripts/golden.ts` runs the golden set (`npm run golden`).
 - `scripts/review-handbook.ts` records the handbook in `docs/` as reviewed (`npm run handbook:review`);
   `scripts/approve-tools.ts` records the tools the host may use (`npm run tools:approve`).
 - `scripts/keycloak.ts` writes the Keycloak settings to `.env`, creates the test user, and gets a token for the runs

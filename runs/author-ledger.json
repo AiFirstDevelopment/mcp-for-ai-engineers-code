@@ -1,6 +1,6 @@
 {
   "cap_usd": 10,
-  "total_usd": 4.913623,
+  "total_usd": 5.074951,
   "runs": [
     {
       "run": "ch01-ask",
@@ -461,6 +461,15 @@
       "cost_usd": 0.000853,
       "date": "2026-12-15",
       "note": "at tag ch09"
+    },
+    {
+      "run": "ch10-golden",
+      "model": "claude-opus-5-5",
+      "calls": 17,
+      "input_tokens": 27242,
+      "output_tokens": 2618,
+      "cost_usd": 0.161328,
+      "date": "2026-12-15"
     }
   ]
 }

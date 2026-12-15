@@ -6,6 +6,7 @@ import {
 import type { DatabaseSync } from 'node:sqlite'
 import { z } from 'zod'
 import { loadHandbook, search, type Handbook } from './handbook.ts'
+import { log } from './log.ts'
 import { quarantine } from './quarantine.ts'
 import { onlyReviewed } from './reviewed.ts'
 import { openDb, WEEK } from './db.ts'
@@ -21,8 +22,8 @@ export type Shop = { db: DatabaseSync; handbook: Handbook; stateKey: string; rep
 export function openShop(): Shop {
   const loaded = loadHandbook(process.env.HANDBOOK_DIR)
   const quarantined = quarantine(loaded)
-  for (const w of quarantined.withheld) console.error(`bikeshop: withheld a paragraph of ${w.file}.md, "${w.section}" (${w.reason}): ${w.text.slice(0, 80)}...`)
-  for (const w of onlyReviewed(quarantined.handbook).withheld) console.error(`bikeshop: withheld an unreviewed paragraph of ${w.file}.md, "${w.section}": ${w.text.slice(0, 80)}...`)
+  for (const w of quarantined.withheld) log('handbook.withheld', `withheld a paragraph of ${w.file}.md, "${w.section}": ${w.reason}`, { file: w.file, section: w.section, text: w.text })
+  for (const w of onlyReviewed(quarantined.handbook).withheld) log('handbook.unreviewed', `withheld an unreviewed paragraph of ${w.file}.md, "${w.section}"`, { file: w.file, section: w.section, text: w.text })
   return { db: openDb(), handbook: loaded, stateKey: process.env.STATE_KEY ?? newStateKey() }
 }
 
@@ -65,6 +66,8 @@ export function makeServer(shop: Shop): McpServer {
       // How long a client may reuse each result (2026-07-28): the lists change only with a new
       // version of the server, the bookings with every booking.
       requestState: { verify: (state, ctx) => codec.verify(state, ctx) },
+      // Spans and a duration metric for every request, once an OpenTelemetry SDK is registered (src/telemetry.ts).
+      openTelemetry: true,
       cacheHints: {
         'server/discover': { ttlMs: 3_600_000, cacheScope: 'public' },
         'tools/list': { ttlMs: 3_600_000, cacheScope: 'public' },
@@ -123,18 +126,20 @@ export function makeServer(shop: Shop): McpServer {
     ...(shop.stepUp ? { scopeChallenge: requireScopes(READ, WRITE) } : {}),
   }, async (args, ctx) => {
     const { bike_id, day, name } = args
+    // Every refusal is logged with its reason, and so is every booking (its id, not the rider's name).
+    const refuse = (text: string) => (log('booking.refused', text, { bike_id, day }), failed(text))
     const closed = closedReason(day)
-    if (closed) return failed(closed)
+    if (closed) return refuse(closed)
     const bike = findBike(shop.db, bike_id)
-    if (!bike) return failed(`There is no bike ${bike_id}. Bike ids look like S-1, M-3 or L-2; check_availability lists the free ones.`)
+    if (!bike) return refuse(`There is no bike ${bike_id}. Bike ids look like S-1, M-3 or L-2; check_availability lists the free ones.`)
 
     // First round: ask the person, if the bike is free and this client can show a form at all.
     const state = ctx.mcpReq.requestState<BookingState>()
     if (state === undefined) {
-      if (isBooked(shop.db, bike_id, day)) return failed(`${bike_id} is already booked on ${day}. Call check_availability for the bikes still free.`)
+      if (isBooked(shop.db, bike_id, day)) return refuse(`${bike_id} is already booked on ${day}. Call check_availability for the bikes still free.`)
       const capabilities = ctx.mcpReq.envelope?.[CLIENT_CAPABILITIES_META_KEY as never] as ClientCapabilities | undefined
       if (!capabilities?.elicitation) {
-        return failed('This client cannot show the booking form (it did not declare the elicitation capability), so nothing was booked. Book at the shop, or through a host that can ask the person.')
+        return refuse('This client cannot show the booking form (it did not declare the elicitation capability), so nothing was booked. Book at the shop, or through a host that can ask the person.')
       }
       const requestState = await codec.mint({ args: digest(args), nonce: newNonce() }, ctx)
       return inputRequired({
@@ -151,19 +156,20 @@ export function makeServer(shop: Shop): McpServer {
     // Second round: the SDK has checked the signature, the method and the expiry; the rest is ours.
     const response = inputResponse(ctx.mcpReq.inputResponses, 'booking')
     if (response.kind === 'elicit' && response.action !== 'accept') {
-      return failed(`The person chose ${response.action} on the booking form, so nothing was booked. Do not ask again unless they ask.`)
+      return refuse(`The person chose ${response.action} on the booking form, so nothing was booked. Do not ask again unless they ask.`)
     }
-    if (state.args !== digest(args)) return failed('This booking form was filled in for a different booking; nothing was booked.')
+    if (state.args !== digest(args)) return refuse('This booking form was filled in for a different booking; nothing was booked.')
     const answer = acceptedContent(ctx.mcpReq.inputResponses, 'booking', BookingForm)
-    if (!answer) return failed('The booking form came back without valid answers; nothing was booked.')
-    if (!answer.accept_deposit) return failed('The person did not agree to the deposit, so nothing was booked.')
+    if (!answer) return refuse('The booking form came back without valid answers; nothing was booked.')
+    if (!answer.accept_deposit) return refuse('The person did not agree to the deposit, so nothing was booked.')
     if (answer.height_cm < bike.min_height_cm || answer.height_cm > bike.max_height_cm) {
-      return failed(`${bike_id} fits riders ${bike.min_height_cm}-${bike.max_height_cm} cm, and the rider is ${answer.height_cm} cm; nothing was booked. Check availability for the size that fits.`)
+      return refuse(`${bike_id} fits riders ${bike.min_height_cm}-${bike.max_height_cm} cm, and the rider is ${answer.height_cm} cm; nothing was booked. Check availability for the size that fits.`)
     }
-    if (!useNonce(shop.db, state.nonce)) return failed('This booking form was already used; nothing more was booked.')
-    if (isBooked(shop.db, bike_id, day)) return failed(`${bike_id} is already booked on ${day}; it was booked while the form was open.`)
+    if (!useNonce(shop.db, state.nonce)) return refuse('This booking form was already used; nothing more was booked.')
+    if (isBooked(shop.db, bike_id, day)) return refuse(`${bike_id} is already booked on ${day}; it was booked while the form was open.`)
     const b = book(shop.db, bike_id, day, name)
     const out = { booking_id: b.id, bike_id, day, name, height_cm: answer.height_cm }
+    log('booking.made', `booked ${bike_id} on ${day}`, { booking_id: b.id, bike_id, day })
     return { content: [{ type: 'text', text: `Booked ${bike_id} for ${name} (${answer.height_cm} cm) on ${day} (booking ${b.id}).` }], structuredContent: out }
   })
 
@@ -180,7 +186,7 @@ export function makeServer(shop: Shop): McpServer {
     for (const [i, day] of days.entries()) {
       await new Promise((r) => setTimeout(r, shop.reportDelayMs ?? 1000))
       if (ctx.mcpReq.signal.aborted) {
-        console.error(`bikeshop: availability_report cancelled after ${i} of ${days.length} days`)
+        log('report.cancelled', `availability_report cancelled after ${i} of ${days.length} days`, { done: i, days: days.length })
         return failed('Cancelled.')
       }
       const counts = (['small', 'medium', 'large'] as const).map((size) => `${freeBikes(shop.db, day, size).length} ${size}`)
