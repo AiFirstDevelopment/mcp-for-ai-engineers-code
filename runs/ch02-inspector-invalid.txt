@@ -1,4 +1,4 @@
-$ nvm use 22 >/dev/null
+[the Terminal window's text, minus its first row "$ nvm use 22 >/dev/null", which chose the Node.js version for the window, cut from the text and the picture]
 $ npx -y @modelcontextprotocol/inspector@2.19.0 --cli --protocol-era modern --method tools/call --tool-name check_availability --tool-arg day=Saturday --tool-arg size=medium node --disable-warning=ExperimentalWarning src/stdio.ts 2>/dev/null
 {
   "_meta": {
