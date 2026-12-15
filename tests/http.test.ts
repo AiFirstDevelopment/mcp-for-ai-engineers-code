@@ -74,3 +74,21 @@ test('a tools/call without its Mcp-Name header is refused, -32020', async () => 
 test('any other path is 404', async () => {
   expect((await app().fetch(new Request('http://localhost:8000/other'))).status).toBe(404)
 })
+
+test('a browser request from a page on another site is 403; a local page and a client with no Origin pass', async () => {
+  const a = app()
+  expect((await post(a, 'tools/list', {}, { origin: 'https://attacker.example' })).status).toBe(403)
+  expect((await post(a, 'tools/list', {}, { origin: 'http://localhost:3000' })).status).toBe(200)
+  expect((await post(a, 'tools/list', {})).status).toBe(200)
+})
+
+test('a 2025 request is refused with UnsupportedProtocolVersionError, -32022', async () => {
+  const res = await app().fetch(new Request(MCP_URL, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', accept: 'application/json, text/event-stream' },
+    body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'initialize', params: { protocolVersion: '2025-11-25', capabilities: {}, clientInfo: { name: 'test', version: '1.0.0' } } }),
+  }))
+  const body = await res.json()
+  expect(body.error.code).toBe(-32022)
+  expect(body.error.data.supported).toEqual(['2026-07-28'])
+})
