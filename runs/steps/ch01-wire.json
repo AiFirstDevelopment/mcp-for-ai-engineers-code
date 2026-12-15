@@ -1,0 +1,5 @@
+[
+  { "method": "server/discover", "params": {} },
+  { "method": "tools/list", "params": {} },
+  { "method": "tools/call", "params": { "name": "search_handbook", "arguments": { "query": "refund rule" } } }
+]

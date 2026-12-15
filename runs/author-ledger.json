@@ -1,0 +1,18 @@
+{
+  "cap_usd": 10,
+  "total_usd": 0.288072,
+  "runs": [
+    {
+      "run": "ch01-ask",
+      "cost_usd": 0.12994,
+      "note": "Claude Code 2.1.332 -p on the author's Claude Code login: its total_cost_usd",
+      "date": "2026-12-15"
+    },
+    {
+      "run": "ch01-ask-trial",
+      "cost_usd": 0.158132,
+      "note": "Claude Code 2.1.332 -p on the author's Claude Code login: the same question, a trial run whose output was not kept",
+      "date": "2026-12-15"
+    }
+  ]
+}

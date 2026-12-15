@@ -2,4 +2,6 @@ node_modules/
 .env
 *.db
 dist/
+runs/ledger.local.json
+runs/wire.jsonl
 .DS_Store

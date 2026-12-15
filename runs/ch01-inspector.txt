@@ -1,0 +1,24 @@
+$ npx -y @modelcontextprotocol/inspector@2.19.0 --cli --protocol-era modern --method tools/list node --disable-warning=ExperimentalWarning src/stdio.ts 2>&1 | grep -v "npm warn"
+bikeshop: serving on stdio
+{
+  "tools": [
+    {
+      "name": "search_handbook",
+      "title": "Search the staff handbook",
+      "description": "Search the bike shop's staff handbook (hours, refunds, helmets, damage, deposits, holidays) and return the passages that best match the query. Use it for any question about the shop's rules.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Words to look for, such as \"refund window\""
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+$ node --version
+v22.23.2
+$ claude --version
+2.1.332 (Claude Code)
+$ npm ls --depth=0 | tail -n +2
+├── @modelcontextprotocol/client@2.5.0
+├── @modelcontextprotocol/server@2.5.0
+├── @types/node@22.20.8
+├── typescript@7.0.2
+├── vite@8.4.3
+├── vitest@5.1.2
+└── zod@4.6.7
+

@@ -1,0 +1,6 @@
+$ npm run seed
+
+> mcp-for-ai-engineers-code@1.0.0 seed
+> node --disable-warning=ExperimentalWarning scripts/seed.ts
+
+bikeshop.db: 4 small, 4 medium, 4 large bikes; 10 bookings

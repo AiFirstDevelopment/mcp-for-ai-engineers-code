@@ -1,0 +1,9 @@
+$ claude -p "What is the shop's refund rule?" --mcp-config runs/configs/stdio-tap.mcp.json --strict-mcp-config --allowedTools mcp__bikeshop__search_handbook --output-format stream-json --verbose
+[claude 2.1.332, model claude-opus-5-5, MCP servers: bikeshop (connected)]
+[tool call] ToolSearch {"query": "select:mcp__bikeshop__search_handbook"}
+[tool result] {"type": "tool_reference", "tool_name": "mcp__bikeshop__search_handbook"}
+[tool call] mcp__bikeshop__search_handbook {"query": "refund"}
+[tool result] refunds.md, "How a refund is paid": A refund goes back to the card the customer paid with, within 6 working days. The shop never refunds in cash.
+[tool result] refunds.md, "Refund window": A customer has 4 days from the day of pickup to return a bike for a full refund of the rental fee. After 4 days there is no refund.
+Customers get a full refund of the rental fee if they return the bike within 4 days of pickup. After that, they get no refund. Refunds go back to the card they paid with within 6 working days, and the shop never refunds in cash.
+[3 turns, $0.1299, 6.4 s]

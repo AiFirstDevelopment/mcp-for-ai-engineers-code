@@ -1,0 +1,16 @@
+# Runs
+
+What each step printed when the book was written, one file per screen or wire log. A `.txt` file is terminal text
+(each command after `$ `); a `-wire.jsonl` file is every JSON-RPC message between the client and the server, one per
+line, as `scripts/tap-stdio.ts` (stdio) or the server's wire log (HTTP) wrote it, with any `Authorization` header
+redacted.
+
+- `steps/` holds the requests `scripts/rpc-stdio.ts` sent by hand.
+- `configs/` holds the MCP configurations the Claude Code runs used: `claude -p ... --mcp-config <file>
+  --strict-mcp-config`, so Claude Code saw only the book's server and wrote no registration.
+- A Claude Code run (`claude -p`) is kept as text: the version, the model, each tool call and result, the answer and
+  the cost Claude Code reported. Claude Code's auto-updater was off (`DISABLE_AUTOUPDATER=1`).
+- `claude mcp add` and `claude mcp list` ran with a clean configuration directory (`CLAUDE_CONFIG_DIR`), so the list
+  shows only the book's server; its path is in the output.
+- `author-ledger.json` is the spend on Claude, run by run, on the author's API key and Claude Code login. Nothing
+  writes to it now: a reader's runs count in `ledger.local.json`, which git ignores.

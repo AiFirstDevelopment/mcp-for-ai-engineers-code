@@ -1,0 +1,86 @@
+# MCP for AI Engineers: the code
+
+The code for the book *MCP for AI Engineers*: an MCP server for a bike-rental shop, built one chapter at a time, in
+TypeScript with the official MCP TypeScript SDK, speaking the protocol's 2026-07-28 revision. Claude Code connects
+to it, and so does a host of your own.
+
+The shop is Tailwind Bike Rental, the shop of *Kubernetes for AI Engineers*: its staff handbook is six short files in
+[docs/](docs/), and its bikes and bookings are a SQLite file that `npm run seed` makes.
+
+## What you need
+
+- Node 22.18 or later (the server runs its TypeScript directly, and keeps the shop in Node's built-in SQLite).
+  `node -v` says which you have; `.nvmrc` names 22, so `nvm use` picks it, and `.npmrc` makes `npm ci` refuse an
+  older Node. Claude Code starts the server with the `node` on the `PATH` of the terminal where you launched
+  `claude`, so launch it where `node -v` says 22.18 or later.
+- [Claude Code](https://code.claude.com/docs/en/setup), signed in.
+
+Written and tested on macOS (Apple silicon). Linux is expected to work; Windows is not supported.
+
+## Run it yourself
+
+```
+git clone https://github.com/AiFirstDevelopment/mcp-for-ai-engineers-code.git
+cd mcp-for-ai-engineers-code
+node -v
+npm ci
+npm test
+npm run seed
+```
+
+Register the server with Claude Code. Claude Code starts it itself, over stdio, when it needs it:
+
+```
+claude mcp add bikeshop -- node --disable-warning=ExperimentalWarning src/stdio.ts
+claude mcp list
+```
+
+Then start `claude` in this folder and ask:
+
+```
+What is the shop's refund rule?
+```
+
+Claude Code calls the server's `search_handbook` tool and answers from `refunds.md`. To take the server away again:
+`claude mcp remove bikeshop`.
+
+## One chapter at a time
+
+Each chapter of the book has a git tag: `git checkout ch03` gives chapter 3's working state (and that tag's README),
+`git checkout main` comes back. What every command printed when the book was written is in [runs/](runs/), one file
+per screen or wire log in the book, and what those calls to Claude cost is in
+[runs/author-ledger.json](runs/author-ledger.json), a record that nothing writes to. Your own runs count in
+`runs/ledger.local.json`, which git ignores and which starts at $0, so a run never leaves a change that stops
+`git checkout`.
+
+`npm test` runs the tests. They drive the server through the SDK's client in memory: no model call, no network.
+`npm run typecheck` checks the types.
+
+## Chapter 1: a server and its first tool
+
+`npm run seed` makes `bikeshop.db`. `src/server.ts` makes the server with one tool, `search_handbook`, which finds the
+handbook passages that best match a query (BM25 over the sections of [docs/](docs/), in `src/handbook.ts`).
+`src/stdio.ts` serves it over stdio with the SDK's `serveStdio`.
+
+See the JSON-RPC on the wire, three requests sent by hand (`server/discover`, `tools/list`, `tools/call`):
+
+```
+node scripts/rpc-stdio.ts runs/steps/ch01-wire.json node --disable-warning=ExperimentalWarning src/stdio.ts
+```
+
+List the tools with the MCP Inspector's command line:
+
+```
+npx -y @modelcontextprotocol/inspector@2.19.0 --cli --protocol-era modern --method tools/list node --disable-warning=ExperimentalWarning src/stdio.ts
+```
+
+## The repository's own scripts
+
+- `scripts/commit.sh "<message>"` commits every change, and refuses when what it would commit holds a secret: a value
+  from `.env`, an Anthropic API key, a JWT, a client secret, or an `Authorization` header with a credential.
+- `scripts/ledger.ts` keeps your spend on Claude in `runs/ledger.local.json` (git ignores it), under a $10 cap;
+  `node scripts/ledger.ts` prints the total. The book's own spend is `runs/author-ledger.json`.
+- `scripts/tap-stdio.ts` sits between a client and the server and logs every JSON-RPC line both ways;
+  `runs/configs/stdio-tap.mcp.json` has Claude Code start the server through it.
+- `scripts/rpc-stdio.ts` sends JSON-RPC to the server by hand and prints both directions.
+- `scripts/shot.sh` takes a screenshot of a terminal at print size (macOS, Terminal.app).
