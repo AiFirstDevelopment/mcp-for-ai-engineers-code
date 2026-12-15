@@ -36,3 +36,9 @@ redacted.
   `--pin` the host dropped the tool and nothing was sent, in 3 of 3.
 - `ch10-golden.txt` is a run of the golden set (`npm run golden`); its full record, with every call each question
   made, is in `ch10-golden-run.json`. `ch10-clean-clone.txt` is the last run: a fresh clone from GitHub, every command in order.
+- The Nutshell's screens (`ch00-ask`, `ch00-form`, `ch00-availability`, `ch00-search`, `ch00-mcp`) are one
+  interactive Claude Code 2.1.332 session over HTTP with sign-in (`AUTH=1`, Keycloak), shown in a real 80x34 Terminal
+  window and driven through a pseudo-terminal, after a fresh seed. Claude Code had signed in, and stepped up to
+  `bookings:write`, in an earlier session, whose form Claude Code cancelled after the step-up, as in chapter 8. Each
+  `.txt` file names the rows of the screen its picture shows. `ch00-ask-wire.jsonl` is the server's wire log of the
+  session.
