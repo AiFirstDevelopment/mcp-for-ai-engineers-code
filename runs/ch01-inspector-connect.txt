@@ -1,0 +1,9 @@
+$ npx -y @modelcontextprotocol/inspector@2.19.0 --web --protocol-era modern node --disable-warning=ExperimentalWarning src/stdio.ts
+[the Inspector's web page in Chromium driven by Playwright, 800x900 viewport, device scale 2, light theme, in a checkout of tag ch01; the server card after the Connect switch was turned on, the part of the page the picture shows]
+
+node
+Connected
+STDIO
+Standard I/O
+MCP 2026-07-28
+node --disable-warning=ExperimentalWarning src/stdio.ts

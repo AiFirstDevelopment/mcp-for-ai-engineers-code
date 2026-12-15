@@ -43,3 +43,10 @@ redacted.
   `.txt` file names the rows of the screen its picture shows. `ch00-ask-wire.jsonl` is the server's wire log of the
   session; `ch00-step-up-wire.jsonl` and `ch00-step-up-browser.txt` are the earlier session's (its 401s, the 403
   `insufficient_scope` on `book_bike`, and both sign-ins).
+- Chapter 1's screens were taken in a checkout of tag ch01 after `npm run seed`: `ch01-seed` and `ch01-claude-mcp`
+  with `scripts/shot.sh` (`claude mcp add` and `claude mcp list` with a clean `CLAUDE_CONFIG_DIR`);
+  `ch01-question` an interactive Claude Code 2.1.332 session in a real 80x32 Terminal window, started with
+  `runs/configs/stdio-tap.mcp.json`, whose wire log is `ch01-question-wire.jsonl`; `ch01-inspector-connect` and
+  `ch01-inspector-call` the Inspector 2.19.0's web page (`--web --protocol-era modern`) in headless Chromium driven
+  by Playwright at an 800x900 viewport, device scale 2, light theme. The Inspector's page lays out 1280 pixels wide
+  at any viewport; each picture is the part of the page its `.txt` file names.

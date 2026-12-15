@@ -1,0 +1,16 @@
+$ npx -y @modelcontextprotocol/inspector@2.19.0 --web --protocol-era modern node --disable-warning=ExperimentalWarning src/stdio.ts
+[the same page after Connect, Tools, search_handbook, the query "refund rule" typed and Execute Tool pressed, with the monitoring sidebar closed; the page lays out 1280 pixels wide whatever the viewport, and the picture shows the tool panel and its results]
+
+Search the staff handbook
+Search the bike shop's staff handbook (hours, refunds, helmets, damage, deposits, holidays) and return the passages that best match the query. Use it for any question about the shop's rules.
+Edit as JSON
+query *
+Words to look for, such as "refund window"
+Execute Tool
+Load test
+Results
+24 ms
+Arguments
+refunds.md, "How a refund is paid": A refund goes back to the card the customer paid with, within 6 working days. The shop never refunds in cash.
+refunds.md, "Refund window": A customer has 4 days from the day of pickup to return a bike for a full refund of the rental fee. After 4 days there is no refund.
+[query: refund rule]

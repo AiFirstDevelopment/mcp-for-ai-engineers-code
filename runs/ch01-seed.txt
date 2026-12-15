@@ -4,3 +4,4 @@ $ npm run seed
 > node --disable-warning=ExperimentalWarning scripts/seed.ts
 
 bikeshop.db: 4 small, 4 medium, 4 large bikes; 10 bookings
+$

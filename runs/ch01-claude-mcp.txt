@@ -1,7 +1,6 @@
 $ claude mcp add bikeshop -- node --disable-warning=ExperimentalWarning src/stdio.ts
-Added stdio MCP server bikeshop with command: node --disable-warning=ExperimentalWarning src/stdio.ts to local config
-File modified: /private/tmp/claude-501/s/704698695837/scratchpad/mcpbook/ccconfig/.claude.json [project: /Users/joelstevick/mcp-for-ai-engineers-code]
+✔ Added stdio MCP server bikeshop with command: node --disable-warning=ExperimentalWarning src/stdio.ts to local config
+File modified: /private/tmp/claude-501/s/704698695837/scratchpad/cc/.claude.json [project: /Users/joelstevick/mcp-for-ai-engineers-code]
 $ claude mcp list
-Checking MCP server health…
-
 bikeshop: node --disable-warning=ExperimentalWarning src/stdio.ts - ✔ Connected
+$
