@@ -34,7 +34,7 @@ const decodeCursor = (cursor: string) => Number(Buffer.from(cursor, 'base64url')
 // The form book_bike shows the person: only what the call lacks. Never a password, a card number
 // or anything else secret: a form in elicitation's form mode passes through the client in the clear.
 const BookingForm = z.object({
-  height_cm: z.number().int().min(100).max(220).describe('The rider\'s height in centimetres'),
+  height_cm: z.number().int().min(100).max(220).describe('The rider\'s height in centimeters'),
   accept_deposit: z.boolean().describe('I agree to the 120-dollar deposit, held on my card at pickup'),
 })
 
@@ -58,7 +58,7 @@ export function makeServer(shop: Shop): McpServer {
         'tools/list': { ttlMs: 3_600_000, cacheScope: 'public' },
         'prompts/list': { ttlMs: 3_600_000, cacheScope: 'public' },
         'resources/templates/list': { ttlMs: 3_600_000, cacheScope: 'public' },
-        'resources/list': { ttlMs: 60_000, cacheScope: 'public' },
+        'resources/list': { ttlMs: 3_600_000, cacheScope: 'public' },
         'resources/read': { ttlMs: 0, cacheScope: 'private' },
       },
     },
@@ -230,7 +230,7 @@ export function makeServer(shop: Shop): McpServer {
   }))
 
   // resources/list in pages of five, with a cursor. McpServer returns every resource in one page,
-  // so the chapter replaces its handler on the low-level Server with one that pages.
+  // so this handler, set on the low-level Server after every registration, replaces McpServer's own.
   const allResources = (): Resource[] => [
     ...[...shop.handbook.files.keys()].map((file) => ({ uri: `handbook://${file}`, name: file, title: `Handbook: ${file}`, mimeType: 'text/markdown' })),
     ...WEEK.map((day) => ({ uri: `bookings://${day}`, name: `bookings-${day}`, title: `Bookings on ${day}`, mimeType: 'application/json' })),

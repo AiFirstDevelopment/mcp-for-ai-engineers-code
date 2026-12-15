@@ -1,6 +1,6 @@
 // The server over Streamable HTTP on http://localhost:8000/mcp. Stateless: no session, every
 // request carries its own protocol version and capabilities, and any instance can answer it.
-import { createMcpHandler } from '@modelcontextprotocol/server'
+import { createMcpHandler, localhostAllowedOrigins, originValidationResponse } from '@modelcontextprotocol/server'
 import { toNodeHandler } from '@modelcontextprotocol/node'
 import { createServer } from 'node:http'
 import { makeServer, openShop, type Shop } from './server.ts'
@@ -11,11 +11,12 @@ export const MCP_URL = new URL(`http://localhost:${PORT}/mcp`)
 
 // The whole HTTP face as one fetch function, so the tests can call it without a socket.
 export function makeHttpApp(shop: Shop) {
-  const mcp = createMcpHandler(() => makeServer(shop), { onerror: (e) => console.error('bikeshop:', e.message) })
+  const mcp = createMcpHandler(() => makeServer(shop), { legacy: 'reject', onerror: (e) => console.error('bikeshop:', e.message) })
   return {
     async fetch(request: Request): Promise<Response> {
-      if (new URL(request.url).pathname === MCP_URL.pathname) return mcp.fetch(request)
-      return new Response('Not found', { status: 404 })
+      if (new URL(request.url).pathname !== MCP_URL.pathname) return new Response('Not found', { status: 404 })
+      // A browser's request from a page that is not on this machine gets 403 (DNS rebinding).
+      return originValidationResponse(request, localhostAllowedOrigins()) ?? mcp.fetch(request)
     },
   }
 }
