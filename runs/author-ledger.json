@@ -1,6 +1,6 @@
 {
   "cap_usd": 10,
-  "total_usd": 0.288072,
+  "total_usd": 0.901432,
   "runs": [
     {
       "run": "ch01-ask",
@@ -12,6 +12,30 @@
       "run": "ch01-ask-trial",
       "cost_usd": 0.158132,
       "note": "Claude Code 2.1.332 -p on the author's Claude Code login: the same question, a trial run whose output was not kept",
+      "date": "2026-12-15"
+    },
+    {
+      "run": "ch02-book",
+      "cost_usd": 0.164159,
+      "note": "Claude Code 2.1.332 -p on the author's Claude Code login: its total_cost_usd",
+      "date": "2026-12-15"
+    },
+    {
+      "run": "ch02-error",
+      "cost_usd": 0.14817,
+      "note": "Claude Code 2.1.332 -p on the author's Claude Code login: its total_cost_usd",
+      "date": "2026-12-15"
+    },
+    {
+      "run": "ch02-vague-1",
+      "cost_usd": 0.146646,
+      "note": "Claude Code 2.1.332 -p on the author's Claude Code login: its total_cost_usd",
+      "date": "2026-12-15"
+    },
+    {
+      "run": "ch02-vague-2",
+      "cost_usd": 0.154385,
+      "note": "Claude Code 2.1.332 -p on the author's Claude Code login: its total_cost_usd",
       "date": "2026-12-15"
     }
   ]

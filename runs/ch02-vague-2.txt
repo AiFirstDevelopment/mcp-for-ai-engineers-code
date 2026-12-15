@@ -1,0 +1,17 @@
+$ claude -p "Which bikes are free on Saturday?" --mcp-config runs/configs/vague-2-tap.mcp.json --strict-mcp-config --allowedTools mcp__bikeshop__search_handbook mcp__bikeshop__check_availability --output-format stream-json --verbose
+[claude 2.1.332, model claude-opus-5-5, MCP servers: bikeshop (connected)]
+[tool call] ToolSearch {"query": "select:mcp__bikeshop__check_availability"}
+[tool result] {"type": "tool_reference", "tool_name": "mcp__bikeshop__check_availability"}
+Saturday is 2027-03-06. Size is required, so query all three.
+[tool call] mcp__bikeshop__check_availability {"day": "2027-03-06", "size": "small"}
+[tool result] {"day":"2027-03-06","size":"small","free":[{"bike_id":"S-1","min_height_cm":150,"max_height_cm":165},{"bike_id":"S-2","min_height_cm":150,"max_height_cm":165},{"bike_id":"S-4","min_height_cm":150,"max_height_cm":165}]}
+[tool call] mcp__bikeshop__check_availability {"day": "2027-03-06", "size": "medium"}
+[tool result] {"day":"2027-03-06","size":"medium","free":[{"bike_id":"M-3","min_height_cm":165,"max_height_cm":180},{"bike_id":"M-4","min_height_cm":165,"max_height_cm":180}]}
+[tool call] mcp__bikeshop__check_availability {"day": "2027-03-06", "size": "large"}
+[tool result] {"day":"2027-03-06","size":"large","free":[{"bike_id":"L-2","min_height_cm":180,"max_height_cm":200},{"bike_id":"L-3","min_height_cm":180,"max_height_cm":200},{"bike_id":"L-4","min_height_cm":180,"max_height_cm":200}]}
+On Saturday, March 6, 2027 (the shop's booking week) these bikes are free:
+
+- **Small** (riders 150–165 cm): S-1, S-2, S-4
+- **Medium** (165–180 cm): M-3, M-4
+- **Large** (180–200 cm): L-2, L-3, L-4
+[5 turns, $0.1544, 8.0 s]

@@ -1,0 +1,6 @@
+[
+  { "method": "tools/list", "params": {} },
+  { "method": "tools/call", "params": { "name": "check_availability", "arguments": { "day": "2027-03-06", "size": "medium" } } },
+  { "method": "tools/call", "params": { "name": "check_availability", "arguments": { "day": "2027-03-01", "size": "medium" } } },
+  { "method": "tools/call", "params": { "name": "book_bike", "arguments": { "bike_id": "M-1", "day": "2027-03-06", "name": "Sam" } } }
+]

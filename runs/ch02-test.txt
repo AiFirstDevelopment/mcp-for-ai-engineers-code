@@ -1,0 +1,14 @@
+$ npm test
+
+> mcp-for-ai-engineers-code@1.0.0 test
+> NODE_OPTIONS=--disable-warning=ExperimentalWarning vitest run
+
+
+ RUN  v5.1.2 /Users/joelstevick/mcp-for-ai-engineers-code
+
+
+ Test Files  3 passed (3)
+      Tests  18 passed (18)
+   Start at  04:07:51
+   Duration  2.27s (tests 92%, import 7%, transform 1%)
+

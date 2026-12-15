@@ -38,10 +38,11 @@ claude mcp list
 Then start `claude` in this folder and ask:
 
 ```
-What is the shop's refund rule?
+Book a medium bike for Saturday for Sam, and tell me the refund rule.
 ```
 
-Claude Code calls the server's `search_handbook` tool and answers from `refunds.md`. To take the server away again:
+Claude Code checks which medium bikes are free on Saturday, books one for Sam and quotes `refunds.md`. `npm run seed`
+puts the bookings back as they were: run it between bookings, since the shop has two medium bikes for Saturday. To take the server away again:
 `claude mcp remove bikeshop`.
 
 ## One chapter at a time
@@ -73,6 +74,20 @@ List the tools with the MCP Inspector's command line:
 ```
 npx -y @modelcontextprotocol/inspector@2.19.0 --cli --protocol-era modern --method tools/list node --disable-warning=ExperimentalWarning src/stdio.ts
 ```
+
+## Chapter 2: tools a model can use
+
+`check_availability(day, size)` lists the free bikes of one size on one day; `book_bike(bike_id, day, name)` writes a
+booking. Both have input and output schemas (`structuredContent`), annotations (`readOnlyHint`, `destructiveHint`,
+`idempotentHint`, `openWorldHint`) and descriptions written for the model, and both return an error the model can act
+on as a result with `isError: true` (a closed day, a bike already booked). The shop's records are in `src/shop.ts`.
+
+```
+node scripts/rpc-stdio.ts runs/steps/ch02-wire.json node --disable-warning=ExperimentalWarning src/stdio.ts
+```
+
+`runs/variants/ch02-vague-stdio.ts` serves the same tools with vague descriptions, for the experiment in
+`runs/ch02-vague-1.txt` and `runs/ch02-vague-2.txt`.
 
 ## The repository's own scripts
 
