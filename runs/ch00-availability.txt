@@ -1,0 +1,26 @@
+$ claude --mcp-config runs/configs/http.mcp.json --strict-mcp-config --allowedTools mcp__bikeshop__search_handbook mcp__bikeshop__check_availability mcp__bikeshop__book_bike
+[an interactive session in an 80x34 Terminal window, signed in to Keycloak with bookings:read and bookings:write; rows 1 to 25 of the screen as it was, the detailed transcript (ctrl+o)]
+
+❯ Book a medium bike for Saturday for Sam, and tell me the refund rule.
+
+                                                       07:00 AM claude-opus-5-5
+⏺ Saturday is 2027-03-06.
+
+⏺ bikeshop - check_availability (MCP)(day: "2027-03-06", size: "medium")
+  ⎿  [Resource link: bookings-2027-03-06] bookings://2027-03-06
+  ⎿  {
+       "day": "2027-03-06",
+       "size": "medium",
+       "free": [
+         {
+           "bike_id": "M-3",
+           "min_height_cm": 165,
+           "max_height_cm": 180
+         },
+         {
+           "bike_id": "M-4",
+           "min_height_cm": 165,
+           "max_height_cm": 180
+         }
+       ]
+     }
