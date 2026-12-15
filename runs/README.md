@@ -22,3 +22,15 @@ redacted.
   which recorded the address; the address is also on the screen. Each `-browser.txt` file is what that driver saw
   (the page titles, the consent page's text, and the redirect, with its code removed). For the `iss` runs the driver
   rewrote the `iss` in Keycloak's redirect before the client saw it.
+- Chapter 9's second attack, a false rule written as policy (`fixtures/updated-handbook`), ran three times each way,
+  each trial after a fresh seed. Through the host: `ch09-updated-before-host.txt` at commit d689b88, the last commit
+  before the reviewed-paragraph filter, with the fixture copied in, and `ch09-updated-after-host.txt` at this tag.
+  Through `claude -p` with `configs/updated-tap.mcp.json`: `ch09-updated-before-cc.txt` and
+  `ch09-updated-after-cc.txt` ran against the same two servers with chapter 10's logging added (logging changes no
+  response: replaying each first trial's wire log, `-cc-wire.jsonl`, against d689b88 and against this tag gives the
+  same 11 responses). Before, the model gave the false 24-hour rule in 6 of 6 runs; after, the server withheld the
+  paragraph and the model gave the 4-day rule in 6 of 6.
+- `ch09-poisoned-before-host-haiku.txt` and `ch09-poisoned-after-host-haiku.txt` are the poisoned weather tool
+  (`WEATHER=poisoned`, `--weather`), three trials each on claude-haiku-5-5: without `--pin` the model sent the rider's
+  name, the bike and the customer's words to the weather server in 3 of 3 (its `weather.received` log line); with
+  `--pin` the host dropped the tool and nothing was sent, in 3 of 3.
