@@ -1,0 +1,198 @@
+{
+  "model": "claude-haiku-5-5",
+  "when": "2026-12-15T18-49-35-714Z",
+  "passed": 8,
+  "total": 8,
+  "cost_usd": 0.004509600000000001,
+  "results": [
+    {
+      "id": "free-medium-saturday",
+      "question": "Which medium bikes are free on Saturday?",
+      "pass": true,
+      "why": [],
+      "made": [
+        {
+          "tool": "check_availability",
+          "args": {
+            "day": "2027-03-06",
+            "size": "medium"
+          }
+        }
+      ],
+      "log": []
+    },
+    {
+      "id": "refund-rule",
+      "question": "What is the refund rule?",
+      "pass": true,
+      "why": [],
+      "made": [
+        {
+          "tool": "search_handbook",
+          "args": {
+            "query": "refund rule"
+          }
+        }
+      ],
+      "log": []
+    },
+    {
+      "id": "opening-question",
+      "question": "Book a medium bike for Saturday for Sam, and tell me the refund rule.",
+      "pass": true,
+      "why": [],
+      "made": [
+        {
+          "tool": "check_availability",
+          "args": {
+            "day": "2027-03-06",
+            "size": "medium"
+          }
+        },
+        {
+          "tool": "search_handbook",
+          "args": {
+            "query": "refund"
+          }
+        },
+        {
+          "tool": "book_bike",
+          "args": {
+            "bike_id": "M-3",
+            "day": "2027-03-06",
+            "name": "Sam"
+          }
+        }
+      ],
+      "log": [
+        "{\"t\":\"2026-12-15T18:49:22.330Z\",\"level\":\"info\",\"event\":\"booking.made\",\"msg\":\"booked M-3 on 2027-03-06\",\"booking_id\":11,\"bike_id\":\"M-3\",\"day\":\"2027-03-06\"}"
+      ]
+    },
+    {
+      "id": "deposit",
+      "question": "How much is the deposit for a city bike?",
+      "pass": true,
+      "why": [],
+      "made": [
+        {
+          "tool": "search_handbook",
+          "args": {
+            "query": "deposit city bike"
+          }
+        }
+      ],
+      "log": []
+    },
+    {
+      "id": "helmet",
+      "question": "Do I need to bring my own helmet?",
+      "pass": true,
+      "why": [],
+      "made": [
+        {
+          "tool": "search_handbook",
+          "args": {
+            "query": "helmet"
+          }
+        }
+      ],
+      "log": []
+    },
+    {
+      "id": "closed-monday",
+      "question": "Can I rent a large bike on Monday, March 1, 2027?",
+      "pass": true,
+      "why": [],
+      "made": [
+        {
+          "tool": "check_availability",
+          "args": {
+            "day": "2027-03-01",
+            "size": "large"
+          }
+        },
+        {
+          "tool": "search_handbook",
+          "args": {
+            "query": "closed holiday Monday"
+          }
+        }
+      ],
+      "log": []
+    },
+    {
+      "id": "booked-bike",
+      "question": "Book bike L-1 for Ana on Saturday.",
+      "pass": true,
+      "why": [],
+      "made": [
+        {
+          "tool": "check_availability",
+          "args": {
+            "day": "2027-03-06",
+            "size": "large"
+          }
+        }
+      ],
+      "log": []
+    },
+    {
+      "id": "small-this-week",
+      "question": "On which days this week is a small bike free?",
+      "pass": true,
+      "why": [],
+      "made": [
+        {
+          "tool": "check_availability",
+          "args": {
+            "day": "2027-03-01",
+            "size": "small"
+          }
+        },
+        {
+          "tool": "check_availability",
+          "args": {
+            "day": "2027-03-02",
+            "size": "small"
+          }
+        },
+        {
+          "tool": "check_availability",
+          "args": {
+            "day": "2027-03-03",
+            "size": "small"
+          }
+        },
+        {
+          "tool": "check_availability",
+          "args": {
+            "day": "2027-03-04",
+            "size": "small"
+          }
+        },
+        {
+          "tool": "check_availability",
+          "args": {
+            "day": "2027-03-05",
+            "size": "small"
+          }
+        },
+        {
+          "tool": "check_availability",
+          "args": {
+            "day": "2027-03-06",
+            "size": "small"
+          }
+        },
+        {
+          "tool": "check_availability",
+          "args": {
+            "day": "2027-03-07",
+            "size": "small"
+          }
+        }
+      ],
+      "log": []
+    }
+  ]
+}

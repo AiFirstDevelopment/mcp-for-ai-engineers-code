@@ -1,0 +1,29 @@
+$ git clone --branch ch10.1 https://github.com/AiFirstDevelopment/mcp-for-ai-engineers-code.git
+Cloning into 'mcp-for-ai-engineers-code'...
+remote: Enumerating objects: 661, done.
+remote: Counting objects: 100% (661/661), done.
+remote: Compressing objects: 100% (320/320), done.
+remote: Total 661 (delta 408), reused 579 (delta 326), pack-reused 0 (from 0)
+Receiving objects: 100% (661/661), 267.37 KiB | 1.32 MiB/s, done.
+Resolving deltas: 100% (408/408), done.
+Note: switching to '47b44217592509d0e10057ed7615eef8d37c0d1e'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+$ cd mcp-for-ai-engineers-code
+$ node -v
+v22.23.2
+$

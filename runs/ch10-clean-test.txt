@@ -1,0 +1,48 @@
+$ npm ci
+
+added 76 packages, and audited 77 packages in 2s
+
+14 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+$ npm test
+
+> mcp-for-ai-engineers-code@1.0.0 test
+> NODE_OPTIONS=--disable-warning=ExperimentalWarning vitest run --silent=passed-only
+
+
+ RUN  v5.1.2 /Users/Shared/bikeshop/mcp-for-ai-engineers-code
+
+ ✓ tests/resources.test.ts (7 tests) 76ms
+ ✓ tests/tools.test.ts (6 tests) 91ms
+ ✓ tests/telemetry.test.ts (3 tests) 95ms
+ ✓ tests/http.test.ts (8 tests) 90ms
+ ✓ tests/pins.test.ts (4 tests) 63ms
+ ✓ tests/security.test.ts (5 tests) 87ms
+ ✓ tests/host.test.ts (4 tests) 86ms
+ ✓ tests/elicitation.test.ts (8 tests) 129ms
+ ✓ tests/auth.test.ts (10 tests) 159ms
+ ✓ tests/reviewed.test.ts (3 tests) 38ms
+ ✓ tests/search.test.ts (5 tests) 35ms
+ ✓ tests/golden.test.ts (3 tests) 2ms
+ ✓ tests/long.test.ts (5 tests) 1099ms
+   ✓ cancelling availability_report stops it on the server 457ms
+   ✓ over HTTP, cancelling closes the response stream and the server stops 509ms
+ ✓ tests/wire.test.ts (2 tests) 1150ms
+   ✓ a cancelled call still stops the server through the wire log, and the log hides the token 538ms
+   ✓ a client that cancels the response stream stops the tool call through the wire log 612ms
+ ✓ tests/commit-sh.test.ts (7 tests) 1744ms
+
+ Test Files  15 passed (15)
+      Tests  80 passed (80)
+   Start at  13:42:01
+   Duration  2.37s (tests 54%, import 33%, transform 12%)
+
+$ npm run seed
+
+> mcp-for-ai-engineers-code@1.0.0 seed
+> node --disable-warning=ExperimentalWarning scripts/seed.ts
+
+bikeshop.db: 4 small, 4 medium, 4 large bikes; 10 bookings
+$

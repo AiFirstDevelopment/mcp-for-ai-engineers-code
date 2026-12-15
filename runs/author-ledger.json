@@ -1,6 +1,6 @@
 {
   "cap_usd": 10,
-  "total_usd": 7.949267,
+  "total_usd": 8.552405,
   "runs": [
     {
       "run": "ch01-ask",
@@ -752,6 +752,34 @@
       "model": "claude-haiku-5-5",
       "cost_usd": 0.001,
       "note": "estimated, rounded up: a try with --pin run without a fresh seed, declined at the form (not kept)",
+      "date": "2026-12-15"
+    },
+    {
+      "run": "ch10-1-golden",
+      "model": "claude-opus-5-5",
+      "cost_usd": 0.1735,
+      "note": "npm run golden at tag ch10.1, 8 cases, 19 calls (ch10-golden)",
+      "date": "2026-12-15"
+    },
+    {
+      "run": "ch10-1-golden-haiku",
+      "model": "claude-haiku-5-5",
+      "cost_usd": 0.0044,
+      "note": "MODEL=claude-haiku-5-5 npm run golden at tag ch10.1, 8 cases, 17 calls (ch10-golden-haiku)",
+      "date": "2026-12-15"
+    },
+    {
+      "run": "ch10-clean-ask",
+      "model": "claude-opus-5-5",
+      "cost_usd": 0.0802,
+      "note": "interactive Claude Code in the clean clone at tag ch10.1, the session's /cost (ch10-clean-ask)",
+      "date": "2026-12-15"
+    },
+    {
+      "run": "ch10-clean-clone",
+      "model": "claude-opus-5-5 and claude-haiku-5-5",
+      "cost_usd": 0.345038,
+      "note": "the clean clone at tag ch10.1: five host runs on claude-opus-5-5, two on claude-haiku-5-5, npm run golden on both, from the clone's runs/ledger.local.json (ch10-clean-clone)",
       "date": "2026-12-15"
     }
   ]

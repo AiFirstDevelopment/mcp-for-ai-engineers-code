@@ -1,0 +1,22 @@
+$ claude
+[an interactive Claude Code 2.1.332 session over stdio in the clean clone at tag ch10.1, in an 80x40 Terminal window driven through a pseudo-terminal; the form filled in with 172 and the deposit accepted; rows 2 to 21 of the screen, the rows the picture shows]
+▗ ▗   ▖ ▖  Claude Code v2.1.332
+           Opus 5.5 · API Usage Billing
+ ▘▘   ▝▝   /Users/Shared/bikeshop/mcp-for-ai-engineers-code
+
+
+❯ Book a medium bike for Saturday for Sam, and tell me the refund rule.
+
+  Called bikeshop 3 times
+
+⏺ I booked a medium bike for Sam on Saturday, 6 March 2027.
+  - Booking #11: bike M-3. Sam's height went in as 172 cm, and medium bikes fit
+    riders from 165 to 180 cm.
+
+  Refund rule (from the shop's handbook):
+  - Window: If the bike comes back within 4 days of pickup, the rental fee is
+    refunded in full. After 4 days there's no refund.
+  - Payment: The refund goes back to the card used to pay, within 6 working
+    days. The shop never refunds in cash.
+
+✻ Sautéed for 6s · done 1:43 PM

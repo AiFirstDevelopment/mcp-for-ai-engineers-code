@@ -63,8 +63,18 @@ redacted.
   a fourth trial each of the poisoned weather tool, without and with `--pin`, in a real 80-column Terminal window.
   `ch09-withheld-planted` and `ch09-withheld-updated` are the server started on each fixture with `scripts/shot.sh`,
   its standard input closed at once, so it logs what it withholds and exits. `ch09-test` is `npm test` at tag ch09.1.
-- `ch10-golden.txt` is a run of the golden set (`npm run golden`); its full record, with every call each question
-  made, is in `ch10-golden-run.json`. `ch10-clean-clone.txt` is the last run: a fresh clone from GitHub, every command in order.
+- Chapter 10's runs were taken at tag ch10.1 (tag ch10 with the fixes of ch09.1; tag ch10 is kept as it was pushed).
+  `ch10-golden` and `ch10-golden-haiku` are `npm run golden` and `MODEL=claude-haiku-5-5 npm run golden` in a
+  checkout of that tag, with `scripts/shot.sh` (its first command, `nvm use 22 >/dev/null; clear; printf '\e[3J'`,
+  cleared from the window); their full records, with every call each question made and the server's log lines, are
+  `ch10-golden-run.json` and `ch10-golden-haiku-run.json`. `ch10-clean-clone.txt` is the last run: a fresh clone of
+  tag ch10.1 from GitHub into an empty folder, every command of the README in order, as its first line describes;
+  `ch10-clean-git`, `ch10-clean-test`, `ch10-clean-claude-mcp`, `ch10-clean-host` and `ch10-clean-otel` are its
+  screens with `scripts/shot.sh`, `ch10-clean-otel-stderr.jsonl` the server's `stderr` lines of `ch10-clean-otel`,
+  `ch10-clean-ask` its interactive Claude Code 2.1.332 session (an 80x40 Terminal window driven through a
+  pseudo-terminal, a clean configuration directory whose settings allowed the three tools), and
+  `ch10-clean-golden-run.json` and `ch10-clean-golden-haiku-run.json` the records of its two golden-set runs. The
+  earlier `ch10-test`, `ch10-otel` and `ch10-golden-stderr.jsonl` were taken at tag ch10.
 - The Nutshell's screens (`ch00-ask`, `ch00-form`, `ch00-availability`, `ch00-search`, `ch00-mcp`) are one
   interactive Claude Code 2.1.332 session over HTTP with sign-in (`AUTH=1`, Keycloak), shown in a real 80x34 Terminal
   window and driven through a pseudo-terminal, after a fresh seed. Claude Code had signed in, and stepped up to

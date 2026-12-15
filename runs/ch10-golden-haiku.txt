@@ -1,0 +1,12 @@
+$ MODEL=claude-haiku-5-5 npm run --silent golden
+PASS  free-medium-saturday   check_availability
+PASS  refund-rule            search_handbook
+PASS  opening-question       check_availability, search_handbook, book_bike
+PASS  deposit                search_handbook
+PASS  helmet                 search_handbook
+PASS  closed-monday          check_availability
+PASS  booked-bike            check_availability
+PASS  small-this-week        check_availability, check_availability, check_availability, check_availability, check_availability, check_availability, check_availability
+
+8 of 8 passed, claude-haiku-5-5, 17 calls, $0.0044
+$
