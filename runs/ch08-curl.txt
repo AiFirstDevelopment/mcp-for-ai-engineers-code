@@ -1,0 +1,85 @@
+$ curl -s http://localhost:8000/.well-known/oauth-protected-resource/mcp; echo
+{"resource":"http://localhost:8000/mcp","authorization_servers":["http://localhost:8080/realms/bikeshop"],"scopes_supported":["bookings:read"],"resource_name":"Bike shop"}
+$ curl -s http://localhost:8080/realms/bikeshop/.well-known/oauth-authorization-server | node -e "const m = JSON.parse(require(\"fs\").readFileSync(0)); for (const k of [\"issuer\", \"authorization_endpoint\", \"token_endpoint\", \"code_challenge_methods_supported\", \"client_id_metadata_document_supported\", \"authorization_response_iss_parameter_supported\", \"scopes_supported\"]) console.log(k + \": \" + JSON.stringify(m[k]))"
+issuer: "http://localhost:8080/realms/bikeshop"
+authorization_endpoint: "http://localhost:8080/realms/bikeshop/protocol/openid-connect/auth"
+token_endpoint: "http://localhost:8080/realms/bikeshop/protocol/openid-connect/token"
+code_challenge_methods_supported: ["plain","S256"]
+client_id_metadata_document_supported: true
+authorization_response_iss_parameter_supported: true
+scopes_supported: ["openid","basic","offline_access","bookings:write","kc-admin-api","bookings:read"]
+$ scripts/curl-mcp.sh tools/list
+HTTP/1.1 401 Unauthorized
+content-type: application/json
+www-authenticate: Bearer error="invalid_token", error_description="Missing Authorization header", scope="bookings:read", resource_metadata="http://localhost:8000/.well-known/oauth-protected-resource/mcp"
+Date: Tue, 15 Dec 2026 09:39:12 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"error":"invalid_token","error_description":"Missing Authorization header"}
+$ node scripts/keycloak.ts claims http://localhost:9000/mcp
+{
+  "iss": "http://localhost:8080/realms/bikeshop",
+  "aud": "http://localhost:9000/mcp",
+  "azp": "bikeshop-test",
+  "scope": "bookings:read",
+  "sub": "40e08521-e694-4342-87d2-08b2325513ec",
+  "exp": 1797328452
+}
+$ export TOKEN=$(node scripts/keycloak.ts token http://localhost:9000/mcp); scripts/curl-mcp.sh tools/list
+HTTP/1.1 401 Unauthorized
+content-type: application/json
+www-authenticate: Bearer error="invalid_token", error_description="Token was not issued for this resource", scope="bookings:read", resource_metadata="http://localhost:8000/.well-known/oauth-protected-resource/mcp"
+Date: Tue, 15 Dec 2026 09:39:13 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"error":"invalid_token","error_description":"Token was not issued for this resource"}
+$ node scripts/keycloak.ts claims http://localhost:8000/mcp
+{
+  "iss": "http://localhost:8080/realms/bikeshop",
+  "aud": "http://localhost:8000/mcp",
+  "azp": "bikeshop-test",
+  "scope": "bookings:read",
+  "sub": "40e08521-e694-4342-87d2-08b2325513ec",
+  "exp": 1797328453
+}
+$ export TOKEN=$(node scripts/keycloak.ts token http://localhost:8000/mcp); scripts/curl-mcp.sh tools/list | cut -c1-200
+HTTP/1.1 200 OK
+content-type: application/json
+Date: Tue, 15 Dec 2026 09:39:13 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"result":{"tools":[{"name":"search_handbook","title":"Search the staff handbook","description":"Search the bike shop's staff handbook (hours, refunds, helmets, damage, deposits, holidays) and return 
+$ export TOKEN=$(node scripts/keycloak.ts token http://localhost:8000/mcp); scripts/curl-mcp.sh tools/call "{\"name\":\"book_bike\",\"arguments\":{\"bike_id\":\"M-3\",\"day\":\"2027-03-06\",\"name\":\"Sam\"}}"
+HTTP/1.1 403 Forbidden
+content-type: application/json
+www-authenticate: Bearer error="insufficient_scope", error_description="Insufficient scope", scope="bookings:read bookings:write", resource_metadata="http://localhost:8000/.well-known/oauth-protected-resource/mcp"
+Date: Tue, 15 Dec 2026 09:39:13 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"error":"insufficient_scope","error_description":"Insufficient scope"}
+$ node scripts/keycloak.ts claims http://localhost:8000/mcp "bookings:read bookings:write"
+{
+  "iss": "http://localhost:8080/realms/bikeshop",
+  "aud": "http://localhost:8000/mcp",
+  "azp": "bikeshop-test",
+  "scope": "bookings:write bookings:read",
+  "sub": "40e08521-e694-4342-87d2-08b2325513ec",
+  "exp": 1797328453
+}
+$ export TOKEN=$(node scripts/keycloak.ts token http://localhost:8000/mcp "bookings:read bookings:write"); scripts/curl-mcp.sh tools/call "{\"name\":\"book_bike\",\"arguments\":{\"bike_id\":\"M-3\",\"day\":\"2027-03-06\",\"name\":\"Sam\"}}" | cut -c1-300
+HTTP/1.1 200 OK
+content-type: application/json
+Date: Tue, 15 Dec 2026 09:39:13 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"result":{"content":[{"type":"text","text":"This client cannot show the booking form (it did not declare the elicitation capability), so nothing was booked. Book at the shop, or through a host that can ask the person."}],"isError":true,"resultType":"complete","_meta":{"io.modelcontextprotocol/serve

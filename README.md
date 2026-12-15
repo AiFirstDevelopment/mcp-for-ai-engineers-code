@@ -16,8 +16,12 @@ The shop is Tailwind Bike Rental, the shop of *Kubernetes for AI Engineers*: its
 - [Claude Code](https://code.claude.com/docs/en/setup), signed in.
 - For the host of your own (chapter 4 on): an Anthropic API key, in a file named `.env` in this folder, one line:
   `ANTHROPIC_API_KEY=` and then your key. Git ignores the file. A question costs a few cents.
+- For sign-in (chapter 8 on): Docker, to run Keycloak, and an internet connection, since Keycloak fetches Claude
+  Code's client metadata from claude.ai. The first `npm run keycloak:up` pulls Keycloak's image: about 0.3 GB to
+  download, 0.75 GB on disk.
 
-Written and tested on macOS (Apple silicon). Linux is expected to work; Windows is not supported.
+Written and tested on macOS (Apple silicon). Linux is expected to work (the host opens the sign-in page with
+`xdg-open`); Windows is not supported.
 
 ## Run it yourself
 
@@ -181,6 +185,53 @@ runs/steps/ch07-mrtr.sh
 
 `claude -p` answers every form with "cancel"; the form shows in an interactive session.
 
+## Chapter 8: sign-in
+
+Over HTTP the server becomes an OAuth protected resource, with Keycloak as its authorization server, in Docker
+(`keycloak/compose.yaml`: Keycloak 26.8.2 with its two experimental features, `cimd` and `resource-indicators`).
+`npm run keycloak:up` writes three generated settings to `.env` if they are not there (Keycloak's admin password, a
+test user and its password; nothing prints them), starts Keycloak with the realm in `keycloak/realm-bikeshop.json`,
+and creates the test user:
+
+- the scopes `bookings:read` and `bookings:write`;
+- the client policy and profile that let a client register by its Client ID Metadata Document, as Claude Code does,
+  from claude.ai, for the resource `http://localhost:8000/mcp` only;
+- `bikeshop-host`, the public client your own host uses (it has no metadata document), with PKCE and the one redirect
+  `http://127.0.0.1:8976/callback`;
+- `bikeshop-mcp`, which stands for the server itself: its `resource_url` is how Keycloak maps the `resource` a client
+  asks for to the token's audience; `bikeshop-other` stands for another service, for the wrong-audience run;
+- `bikeshop-test`, a client that takes the test user's password, for the runs only (`node scripts/keycloak.ts token`).
+
+With `AUTH=1` the server (`src/auth.ts`) serves its protected resource metadata, answers a request without a token
+with 401 and the metadata's address, and checks every token: Keycloak's signature, the issuer, the expiry and the
+audience. The metadata lists only `bookings:read`, because a client asks for every scope listed there when it signs
+in; `book_bike` answers a token without `bookings:write` with 403 `insufficient_scope`, and the client signs in again
+for the wider scope (step-up). The booking form's `requestState` is now bound to the token's subject too.
+
+```
+npm run keycloak:up
+AUTH=1 npm run http
+```
+
+Register the server by URL as in chapter 5, then in `claude` run `/mcp`, choose `bikeshop-http` and Authenticate:
+Claude Code opens Keycloak's sign-in page; sign in as the test user from `.env` and grant access. That first sign-in
+grants `bookings:read` only. The first booking then asks you to sign in a second time, for `bookings:write`
+(step-up); after it, ask again. If the booking form does not appear after you sign in again, quit and restart `claude`.
+
+From the command line instead: `claude mcp login bikeshop-http` signs in (`--no-browser` prints the address instead
+of opening a browser, for a session over SSH), and `claude mcp logout bikeshop-http` clears the tokens. Your own host signs
+in the same way, in your browser:
+
+```
+npm run host -- --url http://localhost:8000/mcp "Book a medium bike for Saturday for Sam, and tell me the refund rule."
+```
+
+The host prints the sign-in address and opens it in your browser; with `HOST_BROWSER=none` it only prints it, for you
+to open yourself.
+
+`npm run keycloak:down` stops Keycloak and removes its container (the realm is imported again at the next start).
+To clear Claude Code's tokens for the server: `/mcp`, `bikeshop-http`, Clear authentication.
+
 ## The repository's own scripts
 
 - `scripts/commit.sh "<message>"` commits every change, and refuses when what it would commit holds a secret: a value
@@ -191,4 +242,6 @@ runs/steps/ch07-mrtr.sh
   `runs/configs/stdio-tap.mcp.json` has Claude Code start the server through it.
 - `scripts/rpc-stdio.ts` sends JSON-RPC to the server by hand and prints both directions; `scripts/curl-mcp.sh` does
   the same over HTTP.
+- `scripts/keycloak.ts` writes the Keycloak settings to `.env`, creates the test user, and gets a token for the runs
+  (`token <resource> [scope]`, or `claims` to print the token's claims and not the token).
 - `scripts/shot.sh` takes a screenshot of a terminal at print size (macOS, Terminal.app).

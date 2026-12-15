@@ -1,0 +1,22 @@
+$ claude --mcp-config runs/configs/http.mcp.json --strict-mcp-config --allowedTools mcp__bikeshop__search_handbook mcp__bikeshop__check_availability mcp__bikeshop__book_bike
+[an interactive session in an 80x45 pseudo-terminal; the screen as it was]
+
+ ▐▛███▛█   Claude Code v2.1.332
+▝▜██████▀  Opus 5.5 · Claude Ultra
+ ▝▝   ▝▝   ~/mcp-for-ai-engineers-code · /rc
+
+❯ Book M-3 for Sam on Saturday.
+
+⏺ Saturday in the booking week is 2027-03-06.
+
+  Called bikeshop 2 times
+
+⏺ I booked M-3 for Sam on Saturday 2027-03-06 (booking #11). The shop recorded
+  Sam's height as 172 cm, which is within the bike's 165–180 cm range.
+
+✻ Sautéed for 9s · done 4:47 AM
+
+────────────────────────────────────────────────────────────────────────────────
+❯
+────────────────────────────────────────────────────────────────────────────────
+  ⏵⏵ auto mode on (shift+tab to cycle)

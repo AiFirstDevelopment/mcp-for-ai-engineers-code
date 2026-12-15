@@ -6,7 +6,8 @@
 #
 # It sends the 2026-07-28 headers (MCP-Protocol-Version, Mcp-Method, and Mcp-Name for the
 # methods that name something) and the _meta envelope. MCP_METHOD and MCP_NAME override the
-# headers, VERSION the protocol version, URL the address (http://localhost:8000/mcp).
+# headers, VERSION the protocol version, URL the address (http://localhost:8000/mcp), and TOKEN,
+# when set, is sent as the bearer token (chapter 8).
 set -euo pipefail
 METHOD="$1"; PARAMS="${2:-}"; [ -n "$PARAMS" ] || PARAMS="{}"; shift; [ $# -gt 0 ] && shift
 VERSION="${VERSION:-2026-07-28}"
@@ -20,5 +21,6 @@ NAME="${MCP_NAME-$(node -e 'const p = JSON.parse(process.argv[1]); console.log(p
 HEADERS=(-H "Content-Type: application/json" -H "Accept: application/json, text/event-stream"
   -H "MCP-Protocol-Version: $VERSION" -H "Mcp-Method: ${MCP_METHOD:-$METHOD}")
 [ -n "$NAME" ] && HEADERS+=(-H "Mcp-Name: $NAME")
+[ -n "${TOKEN:-}" ] && HEADERS+=(-H "Authorization: Bearer $TOKEN")
 curl -s -i "${HEADERS[@]}" "$@" --data "$BODY" "${URL:-http://localhost:8000/mcp}"
 echo

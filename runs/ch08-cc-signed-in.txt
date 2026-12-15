@@ -1,0 +1,14 @@
+$ claude --mcp-config runs/configs/http.mcp.json --strict-mcp-config --allowedTools mcp__bikeshop__search_handbook mcp__bikeshop__check_availability mcp__bikeshop__book_bike
+[an interactive session in an 80x45 pseudo-terminal; the screen as it was]
+
+ ▐▛███▛█   Claude Code v2.1.332
+▝▜██████▀  Opus 5.5 · Claude Ultra
+ ▝▝   ▝▝   ~/mcp-for-ai-engineers-code · /rc
+
+❯ /mcp
+  ⎿  Signed in and connected to bikeshop.
+
+────────────────────────────────────────────────────────────────────────────────
+❯
+────────────────────────────────────────────────────────────────────────────────
+  ⏵⏵ auto mode on (shift+tab to cycle)

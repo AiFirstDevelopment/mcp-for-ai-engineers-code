@@ -1,0 +1,33 @@
+$ claude --mcp-config runs/configs/http.mcp.json --strict-mcp-config --allowedTools mcp__bikeshop__search_handbook mcp__bikeshop__check_availability mcp__bikeshop__book_bike
+[an interactive session in an 80x45 pseudo-terminal; the screen as it was]
+
+ ▐▛███▛█   Claude Code v2.1.332
+▝▜██████▀  Opus 5.5 · Claude Ultra
+ ▝▝   ▝▝   ~/mcp-for-ai-engineers-code · /rc
+
+⚠ 1 MCP server needs authentication · run /mcp
+
+▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
+  Authenticate with bikeshop
+
+  ✢ Waiting for you to sign in with your browser…
+
+  Browser didn't open? Use the URL below to sign in (c to copy)
+
+http://localhost:8080/realms/bikeshop/protocol/openid-connect/auth?response_type
+=code&client_id=https%3A%2F%2Fclaude.ai%2Foauth%2Fclaude-code-client-metadata&co
+de_challenge=5ibAK0m5Sb01l1DA5IjxhCASqtLJ78s2wc703IfG1v8&code_challenge_method=S
+256&redirect_uri=http%3A%2F%2Flocalhost%3A59334%2Fcallback&state=f-cP28wT8NzIJl2
+kJSV8rYO0kE9ljy-slH187oPDbGs&scope=bookings%3Aread+offline_access&prompt=consent
+&resource=http%3A%2F%2Flocalhost%3A8000%2Fmcp
+
+  Hold Shift (Option in iTerm2, Fn in Terminal.app) while selecting to use
+  your terminal's native copy
+
+  If the redirect page shows a connection error, paste the URL from your
+  browser's address bar
+  ╭──────────────────────────────────────────────────────────────────────────╮
+  │                                                                          │
+  ╰──────────────────────────────────────────────────────────────────────────╯
+
+  Enter to submit · Esc to go back

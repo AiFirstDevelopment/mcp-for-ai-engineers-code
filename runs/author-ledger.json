@@ -1,6 +1,6 @@
 {
   "cap_usd": 10,
-  "total_usd": 2.432077,
+  "total_usd": 3.037541,
   "runs": [
     {
       "run": "ch01-ask",
@@ -84,6 +84,40 @@
       "run": "ch07-cc-form",
       "cost_usd": 0.17,
       "note": "estimated: one interactive Claude Code 2.1.332 turn on the author's Claude Code login (the opening question, five tool calls); interactive sessions report no cost",
+      "date": "2026-12-15"
+    },
+    {
+      "run": "ch08-host-crashed",
+      "model": "claude-opus-5-5",
+      "input_tokens": 9000,
+      "output_tokens": 900,
+      "cost_usd": 0.054,
+      "note": "estimated, rounded up: 3 calls; the run stopped at the form (piped answers lost) before it logged its usage",
+      "date": "2026-12-15"
+    },
+    {
+      "run": "ch08-host",
+      "model": "claude-opus-5-5",
+      "calls": 3,
+      "input_tokens": 5441,
+      "output_tokens": 567,
+      "cost_usd": 0.033104,
+      "date": "2026-12-15"
+    },
+    {
+      "run": "ch08-host-iss-missed",
+      "model": "claude-opus-5-5",
+      "calls": 2,
+      "input_tokens": 3060,
+      "output_tokens": 306,
+      "cost_usd": 0.01836,
+      "date": "2026-12-15",
+      "note": "the browser driver did not rewrite iss on this try (redirect not intercepted); the question was answered; output not kept"
+    },
+    {
+      "run": "ch08-cc-interactive",
+      "cost_usd": 0.5,
+      "note": "estimated: three interactive Claude Code 2.1.332 turns on the author's Claude Code login (the opening question with the step-up, a retry in the same session, a fresh session's booking)",
       "date": "2026-12-15"
     }
   ]

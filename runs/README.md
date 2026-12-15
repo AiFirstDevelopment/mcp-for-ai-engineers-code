@@ -17,3 +17,8 @@ redacted.
   are estimates.
 - `author-ledger.json` is the spend on Claude, run by run, on the author's API key and Claude Code login. Nothing
   writes to it now: a reader's runs count in `ledger.local.json`, which git ignores.
+- Chapter 8's sign-ins went through Keycloak's real pages, driven by Playwright (headless Chromium) with the
+  generated test user from `.env`. Claude Code's call to open the browser was caught by a stand-in `open` command,
+  which recorded the address; the address is also on the screen. Each `-browser.txt` file is what that driver saw
+  (the page titles, the consent page's text, and the redirect, with its code removed). For the `iss` runs the driver
+  rewrote the `iss` in Keycloak's redirect before the client saw it.

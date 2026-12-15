@@ -1,18 +1,20 @@
 // The bike shop's MCP server. One factory makes a server for each connection, on any transport.
 import {
   acceptedContent, CLIENT_CAPABILITIES_META_KEY, inputRequired, inputResponse, McpServer, ProtocolError, ProtocolErrorCode,
-  ResourceNotFoundError, ResourceTemplate, type ClientCapabilities, type Resource,
+  requireScopes, ResourceNotFoundError, ResourceTemplate, type ClientCapabilities, type Resource,
 } from '@modelcontextprotocol/server'
 import type { DatabaseSync } from 'node:sqlite'
 import { z } from 'zod'
 import { loadHandbook, search, type Handbook } from './handbook.ts'
 import { openDb, WEEK } from './db.ts'
+import { READ, WRITE } from './auth.ts'
 import { digest, makeStateCodec, newNonce, newStateKey, useNonce, type BookingState } from './booking-state.ts'
 import { book, bookingsOn, closedReason, findBike, freeBikes, isBooked } from './shop.ts'
 
 // reportDelayMs makes availability_report slow on purpose (a second a day), so it has progress to send.
 // stateKey signs book_bike's requestState; one key for the whole process, from STATE_KEY or random.
-export type Shop = { db: DatabaseSync; handbook: Handbook; stateKey: string; reportDelayMs?: number }
+// stepUp (HTTP with sign-in only) makes book_bike ask for the write scope.
+export type Shop = { db: DatabaseSync; handbook: Handbook; stateKey: string; reportDelayMs?: number; stepUp?: boolean }
 
 export function openShop(): Shop {
   return { db: openDb(), handbook: loadHandbook(), stateKey: process.env.STATE_KEY ?? newStateKey() }
@@ -106,6 +108,8 @@ export function makeServer(shop: Shop): McpServer {
     }),
     outputSchema: z.object({ booking_id: z.number(), bike_id: z.string(), day: z.string(), name: z.string(), height_cm: z.number() }),
     annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false },
+    // With sign-in, a token without bookings:write gets 403 insufficient_scope naming both scopes.
+    ...(shop.stepUp ? { scopeChallenge: requireScopes(READ, WRITE) } : {}),
   }, async (args, ctx) => {
     const { bike_id, day, name } = args
     const closed = closedReason(day)

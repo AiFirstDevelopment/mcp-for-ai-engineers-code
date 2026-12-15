@@ -1,0 +1,16 @@
+# Keycloak, the authorization server for chapter 8, on http://localhost:8080.
+# Client ID Metadata Documents (cimd) and resource indicators are experimental features in
+# Keycloak 26.8, turned on here. The realm "bikeshop" is imported from realm-bikeshop.json at start.
+# The admin password comes from .env (npm run keycloak:up writes it there first).
+services:
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.8.2
+    container_name: bikeshop-keycloak
+    command: ["start-dev", "--features=cimd,resource-indicators", "--import-realm"]
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD:?run npm run keycloak:up, which writes it to .env}
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - ./realm-bikeshop.json:/opt/keycloak/data/import/realm-bikeshop.json:ro

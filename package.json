@@ -12,6 +12,8 @@
     "seed": "node --disable-warning=ExperimentalWarning scripts/seed.ts",
     "stdio": "node --disable-warning=ExperimentalWarning src/stdio.ts",
     "http": "node --disable-warning=ExperimentalWarning src/http.ts",
+    "keycloak:up": "node scripts/keycloak.ts env && docker compose -f keycloak/compose.yaml --env-file .env up -d && node scripts/keycloak.ts user",
+    "keycloak:down": "docker compose -f keycloak/compose.yaml --env-file .env down",
     "host": "node --disable-warning=ExperimentalWarning host/host.ts",
     "test": "NODE_OPTIONS=--disable-warning=ExperimentalWarning vitest run",
     "typecheck": "tsc --noEmit"
@@ -21,6 +23,7 @@
     "@modelcontextprotocol/client": "2.5.0",
     "@modelcontextprotocol/node": "2.1.2",
     "@modelcontextprotocol/server": "2.5.0",
+    "jose": "6.3.1",
     "zod": "4.6.7"
   },
   "devDependencies": {

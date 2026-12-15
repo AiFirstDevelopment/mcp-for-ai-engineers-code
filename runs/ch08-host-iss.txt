@@ -1,0 +1,24 @@
+[sign in] http://localhost:8080/realms/bikeshop/protocol/openid-connect/auth?response_type=code&client_id=bikeshop-host&code_challenge=…&code_challenge_method=S256&redirect_uri=http%3A%2F%2F127.0.0.1%3A8976%2Fcallback&scope=bookings%3Aread+offline_access&prompt=consent&resource=http%3A%2F%2Flocalhost%3A8000%2Fmcp
+[page] Sign in to Tailwind Bike Rental
+[signed in as] rider
+[redirect as sent by Keycloak] iss=http://localhost:8080/realms/bikeshop
+[redirect as delivered] iss=http://localhost:8080/realms/other
+file:///Users/joelstevick/mcp-for-ai-engineers-code/node_modules/@modelcontextprotocol/client/dist/public-CDeESV79.mjs:354
+	if (iss !== expectedIssuer) throw new IssuerMismatchError("authorization_response", expectedIssuer, iss);
+	                                  ^
+
+IssuerMismatchError: Issuer mismatch in authorization response (RFC 9207): expected "http://localhost:8080/realms/bikeshop", received "http://localhost:8080/realms/other"
+    at validateAuthorizationResponseIssuer (file:///Users/joelstevick/mcp-for-ai-engineers-code/node_modules/@modelcontextprotocol/client/dist/public-CDeESV79.mjs:354:36)
+    at authInternal (file:///Users/joelstevick/mcp-for-ai-engineers-code/node_modules/@modelcontextprotocol/client/dist/public-CDeESV79.mjs:773:37)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async auth (file:///Users/joelstevick/mcp-for-ai-engineers-code/node_modules/@modelcontextprotocol/client/dist/public-CDeESV79.mjs:643:10)
+    at async StreamableHTTPClientTransport.finishAuth (file:///Users/joelstevick/mcp-for-ai-engineers-code/node_modules/@modelcontextprotocol/client/dist/index.mjs:1675:7)
+    at async connectSignedIn (file:///Users/joelstevick/mcp-for-ai-engineers-code/host/oauth.ts:76:5)
+    at async file:///Users/joelstevick/mcp-for-ai-engineers-code/host/host.ts:108:22 {
+  kind: 'authorization_response',
+  expected: 'http://localhost:8080/realms/bikeshop',
+  received: 'http://localhost:8080/realms/other'
+}
+
+Node.js v22.23.2
+[final page] http://127.0.0.1:8976/callback?session_state=…&iss=http%3A%2F%2Flocalhost%3A8080%2Frealms%2Fother&code=… :: Signed in to the bike shop. You can close this tab.

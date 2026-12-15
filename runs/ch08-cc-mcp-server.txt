@@ -1,0 +1,22 @@
+$ claude --mcp-config runs/configs/http.mcp.json --strict-mcp-config --allowedTools mcp__bikeshop__search_handbook mcp__bikeshop__check_availability mcp__bikeshop__book_bike
+[an interactive session in an 80x45 pseudo-terminal; the screen as it was]
+
+ ▐▛███▛█   Claude Code v2.1.332
+▝▜██████▀  Opus 5.5 · Claude Ultra
+ ▝▝   ▝▝   ~/mcp-for-ai-engineers-code · /rc
+
+⚠ 1 MCP server needs authentication · run /mcp
+
+▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
+  bikeshop
+  MCP server
+
+  Status:           ⚠ needs sign-in
+  URL:              http://localhost:8000
+  Config location:  Dynamically configured
+
+  ❯ Authenticate
+    Disable in this project
+    Back
+
+  ↑/↓ to navigate · Enter to select · Esc to go back

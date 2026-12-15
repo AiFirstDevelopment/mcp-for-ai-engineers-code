@@ -1,0 +1,34 @@
+$ claude --mcp-config runs/configs/http.mcp.json --strict-mcp-config --allowedTools mcp__bikeshop__search_handbook mcp__bikeshop__check_availability mcp__bikeshop__book_bike
+[an interactive session in an 80x45 pseudo-terminal; the screen as it was]
+
+ ▐▛███▛█   Claude Code v2.1.332
+▝▜██████▀  Opus 5.5 · Claude Ultra
+ ▝▝   ▝▝   ~/mcp-for-ai-engineers-code · /rc
+
+❯ /mcp
+  ⎿  Signed in and connected to bikeshop.
+
+❯ Book a medium bike for Saturday for Sam, and tell me the refund rule.
+
+⏺ Saturday in the booking week is 2027-03-06.
+
+  Calling bikeshop 3 times · 8s…
+  ⎿  "refund rule"
+
+────────────────────────────────────────────────────────────────────────────────
+ ☐ MCP
+
+│ MCP server "bikeshop" needs additional permissions for this tool (it asked for
+│ the scope "bookings:read bookings:write"). Re-authenticate now?
+
+❯ 1. Re-authenticate in browser
+     Signs this server out until you finish authorizing in the browser (for the
+     scope above plus what it already has); if you do not finish, run /mcp to
+     sign back in. The tool call is retried once afterwards
+  2. Not now
+     The tool call fails with the permission error; other tools keep working
+  3. Type something.
+────────────────────────────────────────────────────────────────────────────────
+  4. Chat about this
+
+Enter to select · ↑/↓ to navigate · Esc to cancel
