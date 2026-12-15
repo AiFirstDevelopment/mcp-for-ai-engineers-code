@@ -14,6 +14,8 @@ The shop is Tailwind Bike Rental, the shop of *Kubernetes for AI Engineers*: its
   older Node. Claude Code starts the server with the `node` on the `PATH` of the terminal where you launched
   `claude`, so launch it where `node -v` says 22.18 or later.
 - [Claude Code](https://code.claude.com/docs/en/setup), signed in.
+- For the host of your own (chapter 4 on): an Anthropic API key, in a file named `.env` in this folder, one line:
+  `ANTHROPIC_API_KEY=` and then your key. Git ignores the file. A question costs a few cents.
 
 Written and tested on macOS (Apple silicon). Linux is expected to work; Windows is not supported.
 
@@ -101,6 +103,19 @@ steps to suggest a bike. In Claude Code, the prompt is the slash command `/mcp__
 node scripts/rpc-stdio.ts runs/steps/ch03-wire.json node --disable-warning=ExperimentalWarning src/stdio.ts
 npx -y @modelcontextprotocol/inspector@2.19.0 --cli --protocol-era modern --method resources/list node --disable-warning=ExperimentalWarning src/stdio.ts
 ```
+
+## Chapter 4: your own host
+
+`host/host.ts` (about 100 lines) is a host of your own: it starts the server over stdio, lists its tools, hands them to
+Claude, runs each tool call Claude makes through the MCP client, returns the results, and stops when Claude answers.
+Its client declares the `elicitation` capability, so a server may ask the person a question (chapter 7); the host asks
+it at the terminal and the SDK retries the call with the answers.
+
+```
+npm run host -- "Book a medium bike for Saturday for Sam, and tell me the refund rule."
+```
+
+Each run adds its cost to `runs/ledger.local.json`; the host refuses to start once your $10 cap is spent.
 
 ## The repository's own scripts
 

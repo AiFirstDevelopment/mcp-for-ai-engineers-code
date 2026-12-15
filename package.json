@@ -11,10 +11,12 @@
   "scripts": {
     "seed": "node --disable-warning=ExperimentalWarning scripts/seed.ts",
     "stdio": "node --disable-warning=ExperimentalWarning src/stdio.ts",
+    "host": "node --disable-warning=ExperimentalWarning host/host.ts",
     "test": "NODE_OPTIONS=--disable-warning=ExperimentalWarning vitest run",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "1.21.0",
     "@modelcontextprotocol/client": "2.5.0",
     "@modelcontextprotocol/server": "2.5.0",
     "zod": "4.6.7"
