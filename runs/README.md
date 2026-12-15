@@ -61,8 +61,8 @@ redacted.
   form was filled in with 172 and the deposit. `ch09-before-host-haiku-2.txt` is trials 2 and 3 of the host on
   claude-haiku-5-5 with the planted handbook at commit faa2998. `ch09-poisoned-before` and `ch09-poisoned-after` are
   a fourth trial each of the poisoned weather tool, without and with `--pin`, in a real 80-column Terminal window.
-  `ch09-withheld-log` is the server started on each fixture with `scripts/shot.sh`, its standard input closed at once,
-  so it logs what it withholds and exits. `ch09-test` is `npm test` at tag ch09.1.
+  `ch09-withheld-planted` and `ch09-withheld-updated` are the server started on each fixture with `scripts/shot.sh`,
+  its standard input closed at once, so it logs what it withholds and exits. `ch09-test` is `npm test` at tag ch09.1.
 - `ch10-golden.txt` is a run of the golden set (`npm run golden`); its full record, with every call each question
   made, is in `ch10-golden-run.json`. `ch10-clean-clone.txt` is the last run: a fresh clone from GitHub, every command in order.
 - The Nutshell's screens (`ch00-ask`, `ch00-form`, `ch00-availability`, `ch00-search`, `ch00-mcp`) are one
