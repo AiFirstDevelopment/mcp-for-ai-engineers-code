@@ -1,6 +1,6 @@
 {
   "cap_usd": 10,
-  "total_usd": 1.210188,
+  "total_usd": 1.698276,
   "runs": [
     {
       "run": "ch01-ask",
@@ -47,6 +47,24 @@
     {
       "run": "ch03-resource",
       "cost_usd": 0.146511,
+      "note": "Claude Code 2.1.332 -p on the author's Claude Code login: its total_cost_usd",
+      "date": "2026-12-15"
+    },
+    {
+      "run": "ch05-ask-stale-auth",
+      "cost_usd": 0.197731,
+      "note": "Claude Code 2.1.332 -p on the author's Claude Code login: its total_cost_usd; not kept: Claude Code skipped the server as 'cached needs-auth', state left from the feasibility check's OAuth run, cleared with claude mcp logout",
+      "date": "2026-12-15"
+    },
+    {
+      "run": "ch05-debug",
+      "cost_usd": 0.12224,
+      "note": "Claude Code 2.1.332 -p on the author's Claude Code login: a debug run to see why the HTTP server showed needs-auth (output not kept)",
+      "date": "2026-12-15"
+    },
+    {
+      "run": "ch05-ask",
+      "cost_usd": 0.168117,
       "note": "Claude Code 2.1.332 -p on the author's Claude Code login: its total_cost_usd",
       "date": "2026-12-15"
     }

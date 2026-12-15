@@ -32,6 +32,16 @@ export function makeServer(shop: Shop): McpServer {
         `The shop takes bookings for one week, Monday ${WEEK[0]} to Sunday ${WEEK[WEEK.length - 1]}; it is closed on Mondays.`,
         'Check availability before booking, and book only what the person asked for.',
       ].join(' '),
+      // How long a client may reuse each result (2026-07-28): the lists change only with a new
+      // version of the server, the bookings with every booking.
+      cacheHints: {
+        'server/discover': { ttlMs: 3_600_000, cacheScope: 'public' },
+        'tools/list': { ttlMs: 3_600_000, cacheScope: 'public' },
+        'prompts/list': { ttlMs: 3_600_000, cacheScope: 'public' },
+        'resources/templates/list': { ttlMs: 3_600_000, cacheScope: 'public' },
+        'resources/list': { ttlMs: 60_000, cacheScope: 'public' },
+        'resources/read': { ttlMs: 0, cacheScope: 'private' },
+      },
     },
   )
 
@@ -93,6 +103,7 @@ export function makeServer(shop: Shop): McpServer {
       title: `Handbook: ${file}`,
       description: `The staff handbook's ${file} file`,
       mimeType: 'text/markdown',
+      cacheHint: { ttlMs: 3_600_000, cacheScope: 'public' },
     }, async (uri) => ({ contents: [{ uri: uri.href, mimeType: 'text/markdown', text }] }))
   }
 

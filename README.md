@@ -43,9 +43,16 @@ Then start `claude` in this folder and ask:
 Book a medium bike for Saturday for Sam, and tell me the refund rule.
 ```
 
+Or serve it over Streamable HTTP (chapter 5), in a second terminal that it keeps, and register it by URL:
+
+```
+npm run http
+claude mcp add --transport http bikeshop-http http://localhost:8000/mcp
+```
+
 Claude Code checks which medium bikes are free on Saturday, books one for Sam and quotes `refunds.md`. `npm run seed`
-puts the bookings back as they were: run it between bookings, since the shop has two medium bikes for Saturday. To take the server away again:
-`claude mcp remove bikeshop`.
+puts the bookings back as they were: run it between bookings, since the shop has two medium bikes for Saturday. To take the servers away again:
+`claude mcp remove bikeshop` and `claude mcp remove bikeshop-http`.
 
 ## One chapter at a time
 
@@ -117,6 +124,24 @@ npm run host -- "Book a medium bike for Saturday for Sam, and tell me the refund
 
 Each run adds its cost to `runs/ledger.local.json`; the host refuses to start once your $10 cap is spent.
 
+## Chapter 5: over HTTP
+
+`src/http.ts` serves the same server over Streamable HTTP on `http://localhost:8000/mcp`, with the SDK's
+`createMcpHandler` and `toNodeHandler`. It keeps no session: every request carries its protocol version and
+capabilities, and `Mcp-Method` and `Mcp-Name` headers that must agree with the body (`HeaderMismatchError`, -32020).
+The lists and the handbook files carry cache fields (`ttlMs`, `cacheScope`). `WIRE_LOG=<file>` logs every request and
+response.
+
+```
+npm run http
+scripts/curl-mcp.sh server/discover
+MCP_NAME=book_bike scripts/curl-mcp.sh tools/call '{"name":"check_availability","arguments":{"day":"2027-03-06","size":"medium"}}'
+npm run host -- --url http://localhost:8000/mcp "Book a medium bike for Saturday for Sam, and tell me the refund rule."
+```
+
+The second `curl` is meant to fail: its `Mcp-Name` header names `book_bike` and its body names
+`check_availability`, so the server answers with the error -32020.
+
 ## The repository's own scripts
 
 - `scripts/commit.sh "<message>"` commits every change, and refuses when what it would commit holds a secret: a value
@@ -125,5 +150,6 @@ Each run adds its cost to `runs/ledger.local.json`; the host refuses to start on
   `node scripts/ledger.ts` prints the total. The book's own spend is `runs/author-ledger.json`.
 - `scripts/tap-stdio.ts` sits between a client and the server and logs every JSON-RPC line both ways;
   `runs/configs/stdio-tap.mcp.json` has Claude Code start the server through it.
-- `scripts/rpc-stdio.ts` sends JSON-RPC to the server by hand and prints both directions.
+- `scripts/rpc-stdio.ts` sends JSON-RPC to the server by hand and prints both directions; `scripts/curl-mcp.sh` does
+  the same over HTTP.
 - `scripts/shot.sh` takes a screenshot of a terminal at print size (macOS, Terminal.app).

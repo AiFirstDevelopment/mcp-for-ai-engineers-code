@@ -2,8 +2,9 @@
 // call Claude makes through the MCP client, and stops when Claude answers.
 //
 //   node host/host.ts "Book a medium bike for Saturday for Sam, and tell me the refund rule."
+//   node host/host.ts --url http://localhost:8000/mcp "..."     (the server over Streamable HTTP)
 import Anthropic from '@anthropic-ai/sdk'
-import { Client, type CallToolResult, type ElicitRequestFormParams, type ElicitResult } from '@modelcontextprotocol/client'
+import { Client, StreamableHTTPClientTransport, type CallToolResult, type ElicitRequestFormParams, type ElicitResult } from '@modelcontextprotocol/client'
 import { StdioClientTransport } from '@modelcontextprotocol/client/stdio'
 import { createInterface } from 'node:readline/promises'
 
@@ -82,11 +83,13 @@ if (import.meta.filename === process.argv[1]) {
   const { addToLedger, assertUnderCap, costOf } = await import('../scripts/ledger.ts')
   try { process.loadEnvFile() } catch {}
   assertUnderCap()
+  const args = process.argv.slice(2)
+  const url = args[0] === '--url' ? args.splice(0, 2)[1] : undefined
   const client = makeClient(askAtTerminal)
   const server = ['--disable-warning=ExperimentalWarning', new URL('../src/stdio.ts', import.meta.url).pathname]
-  await client.connect(new StdioClientTransport({ command: process.execPath, args: server }))
+  await client.connect(url ? new StreamableHTTPClientTransport(new URL(url)) : new StdioClientTransport({ command: process.execPath, args: server }))
   const anthropic = new Anthropic()
-  const { answer, usage } = await ask(client, { create: (p) => anthropic.messages.create(p) }, process.argv[2])
+  const { answer, usage } = await ask(client, { create: (p) => anthropic.messages.create(p) }, args[0])
   console.log(answer)
   await client.close()
   const cost = costOf(MODEL, usage.input, usage.output)

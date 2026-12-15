@@ -1,0 +1,7 @@
+$ claude mcp add --transport http bikeshop http://localhost:8000/mcp
+Added HTTP MCP server bikeshop with URL: http://localhost:8000/mcp to local config
+File modified: /private/tmp/claude-501/s/704698695837/scratchpad/mcpbook/ccconfig/.claude.json [project: /Users/joelstevick/mcp-for-ai-engineers-code]
+$ claude mcp list
+Checking MCP server health…
+
+bikeshop: http://localhost:8000/mcp (HTTP) - ✔ Connected

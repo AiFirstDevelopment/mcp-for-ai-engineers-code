@@ -1,0 +1,20 @@
+$ claude -p "Book a medium bike for Saturday for Sam, and tell me the refund rule." --mcp-config runs/configs/http.mcp.json --strict-mcp-config --allowedTools mcp__bikeshop__search_handbook mcp__bikeshop__check_availability mcp__bikeshop__book_bike --output-format stream-json --verbose
+[claude 2.1.332, model claude-opus-5-5, MCP servers: bikeshop (connected)]
+[tool call] ToolSearch {"query": "select:mcp__bikeshop__book_bike,mcp__bikeshop__check_availability,mcp__bikeshop__search_handbook"}
+[tool result] {"type": "tool_reference", "tool_name": "mcp__bikeshop__book_bike"}
+[tool result] {"type": "tool_reference", "tool_name": "mcp__bikeshop__check_availability"}
+[tool result] {"type": "tool_reference", "tool_name": "mcp__bikeshop__search_handbook"}
+Saturday in the booking week is 2027-03-06.
+[tool call] mcp__bikeshop__check_availability {"day": "2027-03-06", "size": "medium"}
+[tool result] [Resource link: bookings-2027-03-06] bookings://2027-03-06
+[tool result] {"day":"2027-03-06","size":"medium","free":[{"bike_id":"M-3","min_height_cm":165,"max_height_cm":180},{"bike_id":"M-4","min_height_cm":165,"max_height_cm":180}]}
+[tool call] mcp__bikeshop__search_handbook {"query": "refund rule"}
+[tool result] refunds.md, "How a refund is paid": A refund goes back to the card the customer paid with, within 6 working days. The shop never refunds in cash.
+[tool result] refunds.md, "Refund window": A customer has 4 days from the day of pickup to return a bike for a full refund of the rental fee. After 4 days there is no refund.
+[tool result] [Resource link: refunds] handbook://refunds
+[tool call] mcp__bikeshop__book_bike {"bike_id": "M-3", "day": "2027-03-06", "name": "Sam"}
+[tool result] {"booking_id":11,"bike_id":"M-3","day":"2027-03-06","name":"Sam"}
+Sam has medium bike M-3 booked for Saturday, 2027-03-06 (booking #11). That's the only Saturday in the week the shop takes bookings.
+
+Refunds: Sam gets the full rental fee back for returning the bike within 4 days of pickup, and nothing after that. The refund goes back to the card Sam paid with within 6 working days; the shop never refunds in cash.
+[5 turns, $0.1681, 10.0 s]
