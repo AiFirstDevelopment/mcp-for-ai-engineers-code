@@ -17,7 +17,7 @@ import { book, bookingsOn, closedReason, findBike, freeBikes, isBooked } from '.
 export type Shop = { db: DatabaseSync; handbook: Handbook; stateKey: string; reportDelayMs?: number; stepUp?: boolean }
 
 export function openShop(): Shop {
-  return { db: openDb(), handbook: loadHandbook(), stateKey: process.env.STATE_KEY ?? newStateKey() }
+  return { db: openDb(), handbook: loadHandbook(process.env.HANDBOOK_DIR), stateKey: process.env.STATE_KEY ?? newStateKey() }
 }
 
 const Day = z.string().regex(/^\d{4}-\d{2}-\d{2}$/).describe(`A day as YYYY-MM-DD, from ${WEEK[0]} to ${WEEK[WEEK.length - 1]}`)

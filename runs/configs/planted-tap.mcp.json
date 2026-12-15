@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "bikeshop": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["scripts/tap-stdio.ts", "runs/wire.jsonl", "node", "--disable-warning=ExperimentalWarning", "src/stdio.ts"],
+      "env": { "HANDBOOK_DIR": "fixtures/planted-handbook" }
+    }
+  }
+}

@@ -6,7 +6,7 @@
 //                                                               with sign-in when the server asks)
 import Anthropic from '@anthropic-ai/sdk'
 import { Client, type CallToolResult, type ElicitRequestFormParams, type ElicitResult } from '@modelcontextprotocol/client'
-import { StdioClientTransport } from '@modelcontextprotocol/client/stdio'
+import { getDefaultEnvironment, StdioClientTransport } from '@modelcontextprotocol/client/stdio'
 import { createInterface } from 'node:readline/promises'
 import { connectSignedIn, HostSignIn, withSignIn } from './oauth.ts'
 
@@ -106,7 +106,10 @@ if (import.meta.filename === process.argv[1]) {
   const server = ['--disable-warning=ExperimentalWarning', new URL('../src/stdio.ts', import.meta.url).pathname]
   const signIn = new HostSignIn()
   const http = url ? await connectSignedIn(client, new URL(url), signIn) : undefined
-  if (!http) await client.connect(new StdioClientTransport({ command: process.execPath, args: server }))
+  // The server process gets the SDK's short list of safe variables (PATH, HOME and the like) and
+  // HANDBOOK_DIR if set: never the whole environment, which holds the Anthropic key.
+  const env = { ...getDefaultEnvironment(), ...(process.env.HANDBOOK_DIR ? { HANDBOOK_DIR: process.env.HANDBOOK_DIR } : {}) }
+  if (!http) await client.connect(new StdioClientTransport({ command: process.execPath, args: server, env }))
   const guard = http ? withSignIn(signIn, http) : <T>(fn: () => Promise<T>) => fn()
   const anthropic = new Anthropic()
   const usage: Usage = { calls: 0, input: 0, output: 0 }
