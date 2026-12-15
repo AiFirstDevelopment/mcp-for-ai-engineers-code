@@ -3,9 +3,10 @@
 // for book_bike, and the form bound to the person who opened it. No Keycloak, no network.
 import { Client, InsufficientScopeError, StreamableHTTPClientTransport } from '@modelcontextprotocol/client'
 import { createLocalJWKSet, exportJWK, generateKeyPair, SignJWT } from 'jose'
-import { afterEach, beforeAll, expect, test } from 'vitest'
+import { afterEach, beforeAll, expect, test, vi } from 'vitest'
 import { READ, WRITE, type Auth } from '../src/auth.ts'
 import { makeHttpApp, MCP_URL } from '../src/http.ts'
+import { bookingsOn } from '../src/shop.ts'
 import { accepts, memoryShop, type AskPerson } from './connect.ts'
 
 const ISSUER = 'http://localhost:8080/realms/bikeshop'
@@ -134,4 +135,25 @@ test('a form opened by one person cannot be finished with another person\'s toke
   expect(other.error.code).toBe(-32602)
   const own = await rpc(a, await tokenFor({ scope: both, sub: 'rider-1' }), { arguments: args, requestState, inputResponses: answers })
   expect(own.result.structuredContent).toMatchObject({ bike_id: 'M-3', name: 'Sam' })
+})
+
+test('least privilege: a read-only token books nothing, whatever the model was told', async () => {
+  const shop = memoryShop()
+  const client = await connectWith(app(shop), await tokenFor(), accepts())
+  await expect(client.callTool({ name: 'book_bike', arguments: { bike_id: 'L-2', day: '2027-03-06', name: 'Mallory' } })).rejects.toBeInstanceOf(InsufficientScopeError)
+  expect(bookingsOn(shop.db, '2027-03-06').filter((b) => b.name === 'Mallory')).toHaveLength(0)
+})
+
+test('no token passthrough: serving a signed-in client, the server sends the client\'s token nowhere', async () => {
+  const token = await tokenFor({ scope: `${READ} ${WRITE}` })
+  const a = app()
+  const outbound = vi.spyOn(globalThis, 'fetch')
+  try {
+    const client = await connectWith(a, token, accepts())
+    await client.callTool({ name: 'search_handbook', arguments: { query: 'refund' } })
+    await client.callTool({ name: 'book_bike', arguments: { bike_id: 'M-3', day: '2027-03-06', name: 'Sam' } })
+    expect(outbound.mock.calls.filter((c) => JSON.stringify(c).includes(token))).toEqual([])
+  } finally {
+    outbound.mockRestore()
+  }
 })

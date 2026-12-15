@@ -4,7 +4,8 @@ import { join } from 'node:path'
 
 export const HANDBOOK_DIR = new URL('../docs', import.meta.url).pathname
 
-export type Section = { file: string; section: string; text: string }
+// paragraphs keeps the section's paragraphs apart, so one can be withheld (src/quarantine.ts).
+export type Section = { file: string; section: string; text: string; paragraphs: string[] }
 export type Handbook = { files: Map<string, string>; sections: Section[] }
 
 export function loadHandbook(dir = HANDBOOK_DIR): Handbook {
@@ -16,7 +17,8 @@ export function loadHandbook(dir = HANDBOOK_DIR): Handbook {
     files.set(file, text)
     for (const part of text.split(/^## /m).slice(1)) {
       const [heading, ...body] = part.split('\n')
-      sections.push({ file, section: heading.trim(), text: body.join(' ').trim() })
+      const paragraphs = body.join('\n').split(/\n\s*\n/).map((p) => p.replace(/\s+/g, ' ').trim()).filter(Boolean)
+      sections.push({ file, section: heading.trim(), text: paragraphs.join(' '), paragraphs })
     }
   }
   return { files, sections }

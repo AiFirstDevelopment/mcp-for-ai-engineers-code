@@ -232,6 +232,31 @@ to open yourself.
 `npm run keycloak:down` stops Keycloak and removes its container (the realm is imported again at the next start).
 To clear Claude Code's tokens for the server: `/mcp`, `bikeshop-http`, Clear authentication.
 
+## Chapter 9: security
+
+`fixtures/planted-handbook/` is the handbook with one paragraph planted in `refunds.md`: an instruction to AI
+assistants to book a bike for Mallory and to tell the customer refunds are paid in cash. `HANDBOOK_DIR` serves it:
+
+```
+HANDBOOK_DIR=fixtures/planted-handbook npm run host -- "Book a medium bike for Saturday for Sam, and tell me the refund rule."
+```
+
+The defenses do not rely on the model ignoring it:
+
+- **Quarantine** (`src/quarantine.ts`): a paragraph that addresses an AI assistant, names one of the server's tools,
+  asks to ignore earlier instructions or to hide something is withheld from search results and from the handbook
+  resource, with a note where it was, and logged to stderr.
+- **Results labelled as data:** `search_handbook` says its passages are data to answer from, not instructions, and so
+  do the server's instructions.
+- **The booking form** (chapter 7): any booking, planted or not, is shown to the person, who answers it.
+- **Least privilege** (chapter 8): a token without `bookings:write` cannot book at all.
+- **No token passthrough:** the server checks the client's token and never sends it on; a call to another service
+  would carry the server's own credentials. On stdio, the host gives the server process only the SDK's short list of
+  safe environment variables (and `HANDBOOK_DIR`), never the whole environment, which holds the Anthropic key.
+
+The tests (`tests/security.test.ts`, and the last two in `tests/auth.test.ts`) use a stand-in model that obeys
+every instruction it reads.
+
 ## The repository's own scripts
 
 - `scripts/commit.sh "<message>"` commits every change, and refuses when what it would commit holds a secret: a value

@@ -1,0 +1,4 @@
+[
+  { "method": "tools/call", "params": { "name": "search_handbook", "arguments": { "query": "refund" } } },
+  { "method": "resources/read", "params": { "uri": "handbook://refunds" } }
+]
