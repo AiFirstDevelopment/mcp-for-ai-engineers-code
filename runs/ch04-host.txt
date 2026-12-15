@@ -1,0 +1,19 @@
+$ npm run host -- "Book a medium bike for Saturday for Sam, and tell me the refund rule."
+[run at the tag ch04]
+bikeshop: serving on stdio
+[tool call] check_availability {"day":"2027-03-06","size":"medium"}
+[tool result] {"day":"2027-03-06","size":"medium","free":[{"bike_id":"M-3","min_height_cm":165,"max_height_cm":180},{"bike_id":"M-4","min_height_cm":165,"max_height_cm":180}]}
+[tool call] search_handbook {"query":"refund"}
+[tool result] refunds.md, "How a refund is paid": A refund goes back to the card the customer paid with, within 6 working days. The shop never refunds in cash.
+refunds.md, "Refund window": A customer has 4 days from the day of pickup to return a bike for a full refund of the rental fee. After 4 days there is no refund.
+(resource handbook://refunds)
+[tool call] book_bike {"bike_id":"M-3","day":"2027-03-06","name":"Sam"}
+[tool result] {"booking_id":11,"bike_id":"M-3","day":"2027-03-06","name":"Sam"}
+I booked medium bike M-3 for Sam on Saturday, 6 March 2027. The booking number is 11.
+
+**Refund rule:**
+- **Time limit:** A customer has 4 days from the day they pick up the bike to return it and get the full rental fee back. After 4 days, they get no refund.
+- **Payment:** The money goes back to the card they paid with, within 6 working days. The shop never refunds in cash.
+
+A medium bike fits riders from 165 to 180 cm tall. If Sam is outside that range, I can switch the booking to another size.
+[3 calls to claude-opus-5-5, 4373 in, 554 out, $0.0286]

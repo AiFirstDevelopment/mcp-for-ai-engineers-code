@@ -1,6 +1,6 @@
 {
   "cap_usd": 10,
-  "total_usd": 3.037541,
+  "total_usd": 3.126065,
   "runs": [
     {
       "run": "ch01-ask",
@@ -118,6 +118,33 @@
       "run": "ch08-cc-interactive",
       "cost_usd": 0.5,
       "note": "estimated: three interactive Claude Code 2.1.332 turns on the author's Claude Code login (the opening question with the step-up, a retry in the same session, a fresh session's booking)",
+      "date": "2026-12-15"
+    },
+    {
+      "run": "ch04-host",
+      "model": "claude-opus-5-5",
+      "input_tokens": 4373,
+      "output_tokens": 554,
+      "cost_usd": 0.028572,
+      "note": "the host at the tag ch04 (3 calls)",
+      "date": "2026-12-15"
+    },
+    {
+      "run": "ch05-host",
+      "model": "claude-opus-5-5",
+      "input_tokens": 4315,
+      "output_tokens": 537,
+      "cost_usd": 0.028,
+      "note": "the host at the tag ch05 (3 calls)",
+      "date": "2026-12-15"
+    },
+    {
+      "run": "ch07-host",
+      "model": "claude-opus-5-5",
+      "input_tokens": 5373,
+      "output_tokens": 523,
+      "cost_usd": 0.031952,
+      "note": "the host at the tag ch07 (3 calls)",
       "date": "2026-12-15"
     }
   ]
