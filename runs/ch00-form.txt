@@ -1,17 +1,5 @@
 $ claude --mcp-config runs/configs/http.mcp.json --strict-mcp-config --allowedTools mcp__bikeshop__search_handbook mcp__bikeshop__check_availability mcp__bikeshop__book_bike
-[an interactive session in an 80x34 Terminal window, signed in to Keycloak with bookings:read and bookings:write; rows 1 to 34 of the screen as it was; this text was read half a second before the picture, whose timer says 14s]
-
-▗ ▗   ▖ ▖  Claude Code v2.1.332
-           Opus 5.5 · Claude Ultra
- ▘▘   ▝▝   ~/mcp-for-ai-engineers-code · /rc
-
-❯ Book a medium bike for Saturday for Sam, and tell me the refund rule.
-
-⏺ Saturday is 2027-03-06.
-
-  Calling bikeshop 3 times · 13s…
-  ⎿  Fulfilling input required by 'tools/call' (round 1)
-
+[an interactive session in an 80x34 Terminal window, signed in to Keycloak with bookings:read and bookings:write; rows 20 to 34 of the screen as it was, the form]
 ────────────────────────────────────────────────────────────────────────────────
   MCP server “bikeshop” requests your input
 
