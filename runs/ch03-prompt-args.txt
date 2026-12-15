@@ -1,0 +1,3 @@
+$ claude --mcp-config runs/configs/stdio-tap.mcp.json --strict-mcp-config
+[the same session as ch03-prompt-menu, after Tab chose the menu's entry and 2027-03-06 172 was typed, before Enter; rows 30 to 30 of the screen as it was]
+❯ /mcp__bikeshop__plan_a_rental 2027-03-06 172
