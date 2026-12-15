@@ -8,7 +8,7 @@ $ npm test
 
 
  Test Files  6 passed (6)
-      Tests  35 passed (35)
-   Start at  04:17:15
-   Duration  2.01s (tests 76%, import 21%, transform 2%)
+      Tests  37 passed (37)
+   Start at  10:28:23
+   Duration  2.02s (tests 67%, import 24%, transform 8%, worker 1%)
 

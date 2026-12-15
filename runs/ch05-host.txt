@@ -7,13 +7,10 @@ refunds.md, "Refund window": A customer has 4 days from the day of pickup to ret
 (resource handbook://refunds)
 [tool call] book_bike {"bike_id":"M-3","day":"2027-03-06","name":"Sam"}
 [tool result] {"booking_id":11,"bike_id":"M-3","day":"2027-03-06","name":"Sam"}
-I've booked a medium bike for Sam on Saturday, 6 March 2027.
-
-- **Booking:** number 11, bike M-3
-- **Size:** medium bikes fit riders 165–180 cm. If Sam is outside that range, I can switch to a small or large bike.
+I booked Sam on medium bike M-3 for Saturday, 6 March 2027. The booking number is 11. Medium bikes fit riders 165–180 cm tall, so let me know if Sam's height is outside that range and I'll switch the size.
 
 **Refund rule:**
-- **Time limit:** Sam can get the full rental fee back by returning the bike within 4 days of picking it up. After 4 days there's no refund.
-- **How it's paid:** the refund goes back to the card used to pay, within 6 working days. The shop never refunds in cash.
-[3 calls to claude-opus-5-5, 4317 in, 535 out, $0.0280]
+- **Time limit:** The customer gets the full rental fee back if they return the bike within 4 days of pickup. After 4 days, there's no refund.
+- **How it's paid:** The money goes back to the card they paid with, within 6 working days. The shop never gives refunds in cash.
+[3 calls to claude-opus-5-5, 4319 in, 528 out, $0.0278]
 $

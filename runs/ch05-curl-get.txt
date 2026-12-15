@@ -2,7 +2,7 @@ $ curl -s -i -w '\n' -H 'Accept: text/event-stream' http://localhost:8000/mcp
 HTTP/1.1 405 Method Not Allowed
 allow: POST
 content-type: application/json
-Date: Tue, 15 Dec 2026 14:54:55 GMT
+Date: Tue, 15 Dec 2026 15:25:32 GMT
 Connection: keep-alive
 Keep-Alive: timeout=5
 Transfer-Encoding: chunked

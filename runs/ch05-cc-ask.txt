@@ -1,13 +1,15 @@
 $ claude
-[an interactive Claude Code 2.1.332 session in a real 80x34 Terminal window, driven through a pseudo-terminal, with the clean configuration directory of ch05-claude-mcp (bikeshop registered by URL; its settings allowed the three tools) and the author's API key, after `npm run seed`; rows 7 to 17 of the screen as it was, the rows the picture shows; the server's wire log is ch05-cc-ask-wire.jsonl; the session's /cost: $0.0804]
-❯ Book a medium bike for Saturday for Sam, and tell me the refund rule.
+[an interactive Claude Code 2.1.332 session in a real 80x34 Terminal window, driven through a pseudo-terminal, with the clean configuration directory of ch05-claude-mcp (bikeshop registered by URL; its settings allowed the three tools) and the author's API key, at tag ch05.1, after `npm run seed`; rows 7 to 19 of the screen as it was, the rows the picture shows; the server's wire log is ch05-cc-ask-wire.jsonl; the session's /cost: $0.0784]
+❯ Book a medium bike for Saturday for Sam, and tell me the refund rule.         
 
-  Called bikeshop 3 times
+⏺ Saturday is 2027-03-06.
 
-⏺ I booked bike M-3, a medium, for Sam on Saturday 2027-03-06 (booking #11).
+  Called bikeshop 3 times 
 
-  For a full refund of the rental fee, the bike has to come back within 4 days
-  of pickup. After that there's no refund. Refunds go back to the card used to
-  pay within 6 working days, and the shop never refunds in cash.
+⏺ I booked medium bike M-3 for Sam on Saturday 2027-03-06. The booking ID is 11.
 
-✻ Cogitated for 5s · done 9:50 AM
+  Refund rule: Sam gets a full refund of the rental fee if the bike comes back
+  within 4 days of pickup, and nothing after that. The money goes back to the
+  card used to pay within 6 working days, and the shop never refunds in cash.
+
+✻ Cogitated for 8s · done 10:26 AM

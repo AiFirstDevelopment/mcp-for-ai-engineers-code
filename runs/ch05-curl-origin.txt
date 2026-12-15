@@ -1,0 +1,13 @@
+$ scripts/curl-mcp.sh tools/list '{}' -H 'Origin: https://attacker.example'
+HTTP/1.1 403 Forbidden
+content-type: application/json
+Date: Tue, 15 Dec 2026 15:25:37 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"jsonrpc":"2.0","error":{"code":-32000,"message":"Invalid Origin: attacker.example"},"id":null}
+$ scripts/curl-mcp.sh tools/list '{}' -H 'Origin: http://localhost:3000' -o /dev/null -w '%{http_code}\n'
+200
+
+$
