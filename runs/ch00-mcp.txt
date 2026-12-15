@@ -1,9 +1,7 @@
 $ claude --mcp-config runs/configs/http.mcp.json --strict-mcp-config --allowedTools mcp__bikeshop__search_handbook mcp__bikeshop__check_availability mcp__bikeshop__book_bike
-[an interactive session in an 80x34 Terminal window, signed in to Keycloak, after the opening question; /mcp, then bikeshop; rows 16 to 23 and 25 of the screen as it was]
+[an interactive session in an 80x34 Terminal window, signed in to Keycloak, after the opening question; /mcp, then bikeshop; rows 16, 17, 20 to 23 and 25 of the screen as it was]
 ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
   bikeshop
-  MCP server
-
   Status:           ✔ connected
   Auth:             ✔ authenticated
   Protocol:         2026-07-28
