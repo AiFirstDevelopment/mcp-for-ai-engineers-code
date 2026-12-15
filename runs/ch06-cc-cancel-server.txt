@@ -1,2 +1,2 @@
 bikeshop: serving on http://localhost:8000/mcp
-bikeshop: availability_report cancelled after 5 of 7 days
+bikeshop: availability_report cancelled after 3 of 7 days

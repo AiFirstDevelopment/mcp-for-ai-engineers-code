@@ -93,3 +93,18 @@ redacted.
   `ch05-claude-mcp` were taken at tag ch05; every other chapter 5 run, with `ch05-curl-origin` (a request with a
   foreign `Origin`, then one from a page on localhost) and `ch05-curl-legacy` (a 2025-11-25 `initialize`), was
   taken again at tag ch05.1, which adds the `Origin` check and `legacy: 'reject'`; tag ch05 is kept as it was pushed.
+- Chapter 6's runs were taken at tag ch06.1 (tag ch06 with the fix of ch05.1: the `Origin` check, `legacy: 'reject'`
+  and `resources/list` cached one hour; tag ch06 is kept as it was pushed), in a checkout of that tag after
+  `npm run seed`. `ch06-progress-wire` and `ch06-pages-wire` are `scripts/rpc-stdio.ts` sending
+  `runs/steps/ch06-progress.json` and `runs/steps/ch06-pages.json` (each `.txt` is what the script printed; each
+  `.jsonl` is the same steps sent through `scripts/tap-stdio.ts`). `ch06-cc-progress`, `ch06-cc-cancel` and
+  `ch06-cc-report` are interactive Claude Code 2.1.332 sessions in a real 80x34 Terminal window driven through a
+  pseudo-terminal, started with `runs/configs/http.mcp.json`, no built-in tools (`--tools ''`), a clean configuration
+  directory whose settings allowed `availability_report`, and the author's API key, with the server (`src/http.ts`)
+  running with its wire log on: `ch06-cc-progress` during the call, after which the person pressed Esc
+  (`ch06-cc-progress-wire.jsonl`, `ch06-cc-progress-server.txt`); `ch06-cc-cancel` 4 seconds after Esc in a second
+  session, and `ch06-cc-report` that session's next question, which ran to the end (`ch06-cc-cancel-wire.jsonl`,
+  `ch06-cc-cancel-server.txt`). Each `.txt` names the rows its picture shows; their spend is each session's `/cost`.
+  `ch06-http-cancel` is `scripts/curl-mcp.sh` with `curl --max-time 2.5`, which closes the response stream, with
+  `scripts/shot.sh`, its wire log `ch06-http-cancel-wire.jsonl` and the server's stderr
+  `ch06-http-cancel-server.txt`. `ch06-test` is `npm test` at tag ch06.1.

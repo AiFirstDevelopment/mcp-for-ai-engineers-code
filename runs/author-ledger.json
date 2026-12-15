@@ -1,6 +1,6 @@
 {
   "cap_usd": 10,
-  "total_usd": 7.257891,
+  "total_usd": 7.500091,
   "runs": [
     {
       "run": "ch01-ask",
@@ -610,6 +610,30 @@
       "output_tokens": 528,
       "cost_usd": 0.0278,
       "note": "npm run host -- --url at tag ch05.1 on the author's API key: the host's own count; replaces the run at tag ch05",
+      "date": "2026-12-15"
+    },
+    {
+      "run": "ch06-cc-discarded-1",
+      "cost_usd": 0.1464,
+      "note": "Claude Code 2.1.332 interactive at tag ch06.1 on the author's API key: the session's /cost (estimated cost); the configuration did not load the server in a git worktree, so Claude ran the report with its own tools; nothing kept",
+      "date": "2026-12-15"
+    },
+    {
+      "run": "ch06-cc-discarded-2",
+      "cost_usd": 0.0525,
+      "note": "Claude Code 2.1.332 interactive over HTTP at tag ch06.1 on the author's API key: the session's /cost (estimated cost); its screen texts were lost before they were saved, so the session was taken again as ch06-cc-cancel; nothing kept",
+      "date": "2026-12-15"
+    },
+    {
+      "run": "ch06-cc-progress",
+      "cost_usd": 0.0133,
+      "note": "Claude Code 2.1.332 interactive over HTTP at tag ch06.1 on the author's API key: the session's /cost (estimated cost)",
+      "date": "2026-12-15"
+    },
+    {
+      "run": "ch06-cc-cancel",
+      "cost_usd": 0.03,
+      "note": "Claude Code 2.1.332 interactive over HTTP at tag ch06.1 on the author's API key, ch06-cc-cancel and ch06-cc-report: the session's /cost (estimated cost)",
       "date": "2026-12-15"
     }
   ]

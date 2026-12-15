@@ -1,18 +1,8 @@
-$ claude --mcp-config runs/configs/http.mcp.json --strict-mcp-config --allowedTools mcp__bikeshop__availability_report
-[an interactive session in an 80x45 pseudo-terminal; the screen as it was]
+$ claude --tools '' --mcp-config runs/configs/http.mcp.json --strict-mcp-config
+[an interactive Claude Code 2.1.332 session in a real 80x34 Terminal window, driven through a pseudo-terminal, with the configuration directory of ch06-cc-progress and the author's API key, at tag ch06.1, after npm run seed, with the server (src/http.ts) running with its wire log on; the person pressed Esc after the third progress notification; rows 7 to 12 of the screen 4 seconds after Esc, the rows the picture shows; the server's wire log is ch06-cc-cancel-wire.jsonl and its stderr ch06-cc-cancel-server.txt]
+❯ Run the availability report for the whole week.                               
 
- ▐▛███▛█   Claude Code v2.1.332
-▝▜██████▀  Opus 5.5 · Claude Ultra
- ▝▝   ▝▝   ~/mcp-for-ai-engineers-code · /rc
-
-❯ Run the availability report for the whole week.
-
-  No result recorded for 1 call
-  ⎿  bikeshop - availability_report (MCP)(from_day: "2027-03-01", to_day:
+  No result recorded for 1 call 
+  ⎿  bikeshop - availability_report (MCP)(from_day: "2027-03-01", to_day: 
      "2027-03-07")
   ⎿  Interrupted · What should Claude do instead?
-
-────────────────────────────────────────────────────────────────────────────────
-❯
-────────────────────────────────────────────────────────────────────────────────
-  ⏵⏵ auto mode on (shift+tab to cycle)

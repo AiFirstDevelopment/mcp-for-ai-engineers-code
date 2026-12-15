@@ -1,0 +1,14 @@
+$ claude --tools '' --mcp-config runs/configs/http.mcp.json --strict-mcp-config
+[the session of ch06-cc-cancel, its second question, which ran to the end; rows 14 to 25 of the screen as it was, the rows the picture shows; the server's wire log is ch06-cc-cancel-wire.jsonl, lines 36 to 42; the session's /cost for both questions: $0.0300]
+❯ Run the availability report from Friday 2027-03-05 to Sunday 2027-03-07.      
+
+  Called bikeshop 
+
+⏺ Here are the free bikes for Friday through Sunday:
+
+  - Fri 2027-03-05: 4 small, 3 medium, 4 large
+  - Sat 2027-03-06: 3 small, 2 medium, 3 large
+  - Sun 2027-03-07: 4 small, 3 medium, 3 large
+
+  The report also links each day's bookings, at bookings://2027-03-05 through
+  bookings://2027-03-07.
