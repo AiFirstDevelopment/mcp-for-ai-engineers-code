@@ -65,3 +65,12 @@ redacted.
   bike sizes in 3 of 3; with the descriptions of `src/server.ts`, in 0 of 3. Each `-wire.jsonl` is the first trial's.
   `ch02-vague-1` and `ch02-vague-2` are the earlier tries with other questions, where the model chose
   `check_availability` by its name.
+- Chapter 3's screens were taken in a checkout of tag ch03 after `npm run seed`, in interactive Claude Code 2.1.332
+  sessions in a real 80-column Terminal window driven through a pseudo-terminal, with a clean configuration directory
+  (`CLAUDE_CONFIG_DIR`) whose settings allowed `search_handbook` and `check_availability`, and the author's API key,
+  started with `runs/configs/stdio-tap.mcp.json`: `ch03-prompt-menu`, `ch03-plan` and `ch03-plan-calls` (the prompt
+  `plan_a_rental` as a slash command, its answer, then the detailed transcript, ctrl+o) with `ch03-plan-wire.jsonl`;
+  `ch03-mention-picker` and `ch03-mention` (a resource chosen with `@`, in a second session) with
+  `ch03-mention-wire.jsonl`. Their spend is each session's `/cost`. `ch03-inspector-templates` and
+  `ch03-inspector-missing` are the Inspector's command-line interface with `scripts/shot.sh`; `ch03-rpc-wire.jsonl` is
+  `scripts/rpc-stdio.ts` sending `runs/steps/ch03-wire.json` through `scripts/tap-stdio.ts`.
