@@ -1,10 +1,10 @@
 // The bike shop's MCP server. One factory makes a server for each connection, on any transport.
-import { McpServer } from '@modelcontextprotocol/server'
+import { McpServer, ResourceNotFoundError, ResourceTemplate } from '@modelcontextprotocol/server'
 import type { DatabaseSync } from 'node:sqlite'
 import { z } from 'zod'
 import { loadHandbook, search, type Handbook } from './handbook.ts'
 import { openDb, WEEK } from './db.ts'
-import { book, closedReason, findBike, freeBikes, isBooked } from './shop.ts'
+import { book, bookingsOn, closedReason, findBike, freeBikes, isBooked } from './shop.ts'
 
 export type Shop = { db: DatabaseSync; handbook: Handbook }
 
@@ -15,6 +15,11 @@ export function openShop(): Shop {
 const Day = z.string().regex(/^\d{4}-\d{2}-\d{2}$/).describe(`A day as YYYY-MM-DD, from ${WEEK[0]} to ${WEEK[WEEK.length - 1]}`)
 const Size = z.enum(['small', 'medium', 'large']).describe('small fits riders 150-165 cm, medium 165-180 cm, large 180-200 cm')
 const BikeOut = z.object({ bike_id: z.string(), min_height_cm: z.number(), max_height_cm: z.number() })
+
+const handbookLink = (file: string) =>
+  ({ type: 'resource_link' as const, uri: `handbook://${file}`, name: file, title: `The handbook's ${file} file`, mimeType: 'text/markdown' })
+const bookingsLink = (day: string) =>
+  ({ type: 'resource_link' as const, uri: `bookings://${day}`, name: `bookings-${day}`, title: `Bookings on ${day}`, mimeType: 'application/json' })
 
 const failed = (text: string) => ({ isError: true, content: [{ type: 'text' as const, text }] })
 
@@ -38,7 +43,13 @@ export function makeServer(shop: Shop): McpServer {
   }, async ({ query }) => {
     const hits = search(shop.handbook, query)
     if (hits.length === 0) return { content: [{ type: 'text', text: `Nothing in the handbook matches "${query}".` }] }
-    return { content: hits.map((h) => ({ type: 'text' as const, text: `${h.file}.md, "${h.section}": ${h.text}` })) }
+    const files = [...new Set(hits.map((h) => h.file))]
+    return {
+      content: [
+        ...hits.map((h) => ({ type: 'text' as const, text: `${h.file}.md, "${h.section}": ${h.text}` })),
+        ...files.map(handbookLink),
+      ],
+    }
   })
 
   server.registerTool('check_availability', {
@@ -53,7 +64,7 @@ export function makeServer(shop: Shop): McpServer {
     const free = freeBikes(shop.db, day, size).map((b) => ({ bike_id: b.id, min_height_cm: b.min_height_cm, max_height_cm: b.max_height_cm }))
     const out = { day, size, free }
     const text = free.length ? `Free ${size} bikes on ${day}: ${free.map((b) => b.bike_id).join(', ')}.` : `No ${size} bike is free on ${day}.`
-    return { content: [{ type: 'text', text }], structuredContent: out }
+    return { content: [{ type: 'text', text }, bookingsLink(day)], structuredContent: out }
   })
 
   server.registerTool('book_bike', {
@@ -75,6 +86,54 @@ export function makeServer(shop: Shop): McpServer {
     const out = { booking_id: b.id, bike_id, day, name }
     return { content: [{ type: 'text', text: `Booked ${bike_id} for ${name} on ${day} (booking ${b.id}).` }], structuredContent: out }
   })
+
+  // Resources: each handbook file, chosen by the application (or the person) to put in front of the model.
+  for (const [file, text] of shop.handbook.files) {
+    server.registerResource(file, `handbook://${file}`, {
+      title: `Handbook: ${file}`,
+      description: `The staff handbook's ${file} file`,
+      mimeType: 'text/markdown',
+    }, async (uri) => ({ contents: [{ uri: uri.href, mimeType: 'text/markdown', text }] }))
+  }
+
+  // One resource per day's bookings, listed for the week, and the template that names any day.
+  server.registerResource('bookings', new ResourceTemplate('bookings://{day}', {
+    list: async () => ({
+      resources: WEEK.map((day) => ({ uri: `bookings://${day}`, name: `bookings-${day}`, title: `Bookings on ${day}`, mimeType: 'application/json' })),
+    }),
+  }), {
+    title: 'Bookings for one day',
+    description: `Every booking on one day of the shop's week, ${WEEK[0]} to ${WEEK[WEEK.length - 1]}`,
+    mimeType: 'application/json',
+  }, async (uri, { day }) => {
+    const d = String(day)
+    if (!WEEK.includes(d)) throw new ResourceNotFoundError(uri.href, `No bookings resource for ${d}: the shop's week is ${WEEK[0]} to ${WEEK[WEEK.length - 1]}`)
+    const body = { day: d, open: closedReason(d) === undefined, bookings: bookingsOn(shop.db, d).map((b) => ({ bike_id: b.bike_id, name: b.name })) }
+    return { contents: [{ uri: uri.href, mimeType: 'application/json', text: JSON.stringify(body) }] }
+  })
+
+  // A prompt: messages the person picks from the host's menu, which steer the model through the tools.
+  server.registerPrompt('plan_a_rental', {
+    title: 'Plan a rental',
+    description: 'Suggest a bike for a rider on a day, after reading the shop\'s rules and checking what is free',
+    argsSchema: z.object({
+      day: z.string().describe('The day, as YYYY-MM-DD'),
+      height: z.string().describe('The rider\'s height in centimetres'),
+    }),
+  }, ({ day, height }) => ({
+    messages: [{
+      role: 'user' as const,
+      content: {
+        type: 'text' as const,
+        text: [
+          `A rider ${height} cm tall wants to rent a bike on ${day}.`,
+          'First search the handbook for the rules on deposits, helmets and refunds.',
+          `Then check availability on ${day} for the size that fits ${height} cm.`,
+          'Suggest one free bike, say what the rider pays as a deposit and what the refund rule is, and do not book anything.',
+        ].join(' '),
+      },
+    }],
+  }))
 
   return server
 }

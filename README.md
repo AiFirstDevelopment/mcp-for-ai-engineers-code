@@ -89,6 +89,19 @@ node scripts/rpc-stdio.ts runs/steps/ch02-wire.json node --disable-warning=Exper
 `runs/variants/ch02-vague-stdio.ts` serves the same tools with vague descriptions, for the experiment in
 `runs/ch02-vague-1.txt` and `runs/ch02-vague-2.txt`.
 
+## Chapter 3: resources and prompts
+
+Each handbook file is a resource (`handbook://refunds`), each day's bookings is one (`bookings://2027-03-06`), and the
+template `bookings://{day}` names any day; a day outside the shop's week is resource-not-found (-32602). Tool results
+carry `resource_link`s to the files and days they used. The prompt `plan_a_rental(day, height)` gives the model the
+steps to suggest a bike. In Claude Code, the prompt is the slash command `/mcp__bikeshop__plan_a_rental 2027-03-06
+172`, and a resource is mentioned with `@bikeshop:handbook://deposits`.
+
+```
+node scripts/rpc-stdio.ts runs/steps/ch03-wire.json node --disable-warning=ExperimentalWarning src/stdio.ts
+npx -y @modelcontextprotocol/inspector@2.19.0 --cli --protocol-era modern --method resources/list node --disable-warning=ExperimentalWarning src/stdio.ts
+```
+
 ## The repository's own scripts
 
 - `scripts/commit.sh "<message>"` commits every change, and refuses when what it would commit holds a secret: a value

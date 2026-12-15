@@ -1,6 +1,6 @@
 {
   "cap_usd": 10,
-  "total_usd": 0.901432,
+  "total_usd": 1.210188,
   "runs": [
     {
       "run": "ch01-ask",
@@ -35,6 +35,18 @@
     {
       "run": "ch02-vague-2",
       "cost_usd": 0.154385,
+      "note": "Claude Code 2.1.332 -p on the author's Claude Code login: its total_cost_usd",
+      "date": "2026-12-15"
+    },
+    {
+      "run": "ch03-prompt",
+      "cost_usd": 0.162245,
+      "note": "Claude Code 2.1.332 -p on the author's Claude Code login: its total_cost_usd",
+      "date": "2026-12-15"
+    },
+    {
+      "run": "ch03-resource",
+      "cost_usd": 0.146511,
       "note": "Claude Code 2.1.332 -p on the author's Claude Code login: its total_cost_usd",
       "date": "2026-12-15"
     }

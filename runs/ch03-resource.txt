@@ -1,0 +1,8 @@
+$ claude -p "Using @bikeshop:handbook://deposits, what deposit does a city bike need?" --mcp-config runs/configs/stdio-tap.mcp.json --strict-mcp-config --allowedTools mcp__bikeshop__search_handbook --output-format stream-json --verbose
+[claude 2.1.332, model claude-opus-5-5, MCP servers: bikeshop (connected)]
+[tool call] ToolSearch {"query": "select:ReadMcpResourceTool"}
+[tool result] {"type": "tool_reference", "tool_name": "ReadMcpResourceTool"}
+[tool call] ReadMcpResourceTool {"server": "bikeshop", "uri": "handbook://deposits"}
+[tool result] {"contents":[{"uri":"handbook://deposits","mimeType":"text/markdown","text":"# Deposits\n\n## Amount\n\nThe deposit is 120 dollars for a city bike and 300 dollars for an electric bike, held on the customer's card at pickup.\n\n## Release\n\nThe hold is released when the bike is checked in with no damage. The bank shows the release within 3 working days.\n\n## No card\n\nA customer without a card may leave a government photo ID and 120 dollars in cash for a city bike. Electric bikes are rented with a card only.\n"}]}
+A city bike needs a $120 deposit, held on the customer's card at pickup. A customer without a card can leave a government photo ID plus $120 in cash instead.
+[3 turns, $0.1465, 7.3 s]

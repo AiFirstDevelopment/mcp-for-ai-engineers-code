@@ -1,0 +1,10 @@
+[
+  { "method": "resources/list", "params": {} },
+  { "method": "resources/templates/list", "params": {} },
+  { "method": "resources/read", "params": { "uri": "handbook://refunds" } },
+  { "method": "resources/read", "params": { "uri": "bookings://2027-03-06" } },
+  { "method": "resources/read", "params": { "uri": "bookings://2027-04-01" } },
+  { "method": "tools/call", "params": { "name": "search_handbook", "arguments": { "query": "refund window" } } },
+  { "method": "prompts/list", "params": {} },
+  { "method": "prompts/get", "params": { "name": "plan_a_rental", "arguments": { "day": "2027-03-06", "height": "172" } } }
+]

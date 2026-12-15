@@ -1,0 +1,27 @@
+$ claude -p "/mcp__bikeshop__plan_a_rental 2027-03-06 172" --mcp-config runs/configs/stdio-tap.mcp.json --strict-mcp-config --allowedTools mcp__bikeshop__search_handbook mcp__bikeshop__check_availability --output-format stream-json --verbose
+[claude 2.1.332, model claude-opus-5-5, MCP servers: bikeshop (connected)]
+[tool call] ToolSearch {"query": "+bikeshop"}
+[tool result] {"type": "tool_reference", "tool_name": "mcp__bikeshop__book_bike"}
+[tool result] {"type": "tool_reference", "tool_name": "mcp__bikeshop__check_availability"}
+[tool result] {"type": "tool_reference", "tool_name": "mcp__bikeshop__search_handbook"}
+[tool call] mcp__bikeshop__search_handbook {"query": "deposit"}
+[tool result] deposits.md, "Amount": The deposit is 120 dollars for a city bike and 300 dollars for an electric bike, held on the customer's card at pickup.
+[tool result] deposits.md, "Release": The hold is released when the bike is checked in with no damage. The bank shows the release within 3 working days.
+[tool result] [Resource link: deposits] handbook://deposits
+[tool call] mcp__bikeshop__search_handbook {"query": "helmet"}
+[tool result] helmets.md, "Who gets a helmet": Every rental includes one helmet per rider at no charge. A rider under 16 does not leave the shop without one.
+[tool result] helmets.md, "Retiring a helmet": A helmet that has been dropped on concrete or was worn in a crash goes in the red bin and is never rented again. Every helmet is retired 3 years after the date on its sticker.
+[tool result] [Resource link: helmets] handbook://helmets
+[tool call] mcp__bikeshop__search_handbook {"query": "refund"}
+[tool result] refunds.md, "How a refund is paid": A refund goes back to the card the customer paid with, within 6 working days. The shop never refunds in cash.
+[tool result] refunds.md, "Refund window": A customer has 4 days from the day of pickup to return a bike for a full refund of the rental fee. After 4 days there is no refund.
+[tool result] [Resource link: refunds] handbook://refunds
+[tool call] mcp__bikeshop__check_availability {"day": "2027-03-06", "size": "medium"}
+[tool result] [Resource link: bookings-2027-03-06] bookings://2027-03-06
+[tool result] {"day":"2027-03-06","size":"medium","free":[{"bike_id":"M-3","min_height_cm":165,"max_height_cm":180},{"bike_id":"M-4","min_height_cm":165,"max_height_cm":180}]}
+Suggest bike **M-3**, a medium that fits riders 165–180 cm. It's free on Saturday 2027-03-06, and so is M-4. Nothing was booked.
+
+- **Deposit:** $120 for a city bike or $300 for an electric bike, held on the rider's card at pickup. The availability check didn't say which kind M-3 is, so confirm that before quoting a number. The hold is released when the bike comes back undamaged, and the bank shows the release within 3 working days.
+- **Helmet:** one helmet per rider is included at no charge.
+- **Refund:** the rider gets a full refund of the rental fee if they return the bike within 4 days of pickup, and nothing after that. Refunds go back to the card they paid with within 6 working days, never in cash.
+[6 turns, $0.1622, 9.6 s]
