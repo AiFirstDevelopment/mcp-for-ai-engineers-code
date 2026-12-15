@@ -74,3 +74,8 @@ redacted.
   `ch03-mention-wire.jsonl`. Their spend is each session's `/cost`. `ch03-inspector-templates` and
   `ch03-inspector-missing` are the Inspector's command-line interface with `scripts/shot.sh`; `ch03-rpc-wire.jsonl` is
   `scripts/rpc-stdio.ts` sending `runs/steps/ch03-wire.json` through `scripts/tap-stdio.ts`.
+- `ch04-ask` is the host of chapter 4 (`npm run -s host`) in a checkout of tag ch04 after `npm run seed`, with
+  `scripts/shot.sh` in a real 80-column Terminal window, on the author's API key (its cost is in
+  `author-ledger.json`). The window's first command, `nvm use 22 >/dev/null; clear; printf '\e[3J'`, chose the
+  Node.js version and cleared the window before the host ran, so neither the text nor the picture shows the command;
+  the picture's top 36 pixel rows, the rest of the title bar, were cut.

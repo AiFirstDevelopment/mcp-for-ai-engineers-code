@@ -1,6 +1,6 @@
 {
   "cap_usd": 10,
-  "total_usd": 7.014483,
+  "total_usd": 7.043323,
   "runs": [
     {
       "run": "ch01-ask",
@@ -568,6 +568,16 @@
       "run": "ch03-mention",
       "cost_usd": 0.0341,
       "note": "Claude Code 2.1.332 interactive, on the author's API key: the session's /cost (estimated cost)",
+      "date": "2026-12-15"
+    },
+    {
+      "run": "ch04-ask",
+      "model": "claude-opus-5-5",
+      "calls": 3,
+      "input_tokens": 4385,
+      "output_tokens": 565,
+      "cost_usd": 0.02884,
+      "note": "npm run host at tag ch04 on the author's API key: the host's own count",
       "date": "2026-12-15"
     }
   ]
