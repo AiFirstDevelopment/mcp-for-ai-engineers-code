@@ -1,0 +1,11 @@
+$ claude --mcp-config runs/configs/stdio-tap.mcp.json --strict-mcp-config
+[the same session as ch03-plan, its detailed transcript (ctrl+o) scrolled to the top; rows 7 to 15 of the screen as it was, the rows the picture shows]
+❯ /mcp__bikeshop__plan_a_rental 2027-03-06 172
+
+⏺ bikeshop - search_handbook (MCP)(query: "deposit")
+  ⎿  deposits.md, "Amount": The deposit is 120 dollars for a city bike and
+     300 dollars for an electric bike, held on the customer's card at
+     pickup.
+  ⎿  deposits.md, "Release": The hold is released when the bike is checked
+     in with no damage. The bank shows the release within 3 working days.
+  ⎿  [Resource link: deposits] handbook://deposits

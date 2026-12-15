@@ -1,0 +1,6 @@
+$ claude --mcp-config runs/configs/stdio-tap.mcp.json --strict-mcp-config
+[an interactive session in an 80x34 Terminal window, in a checkout of tag ch03 after `npm run seed`, with a clean configuration directory whose settings allowed search_handbook and check_availability; /mcp__bikeshop typed, before Enter; rows 27 to 30 of the screen as it was, the rows the picture shows]
+  ❯ /bikeshop:plan_a_rental (MCP)   Suggest a bike for a rider on a day, after
+                                    reading the shop's rules and checking wha…
+────────────────────────────────────────────────────────────────────────────────
+❯ /mcp__bikeshop

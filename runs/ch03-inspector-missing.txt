@@ -1,0 +1,4 @@
+$ npx -y @modelcontextprotocol/inspector@2.19.0 --cli --protocol-era modern --method resources/read --uri bookings://2027-04-01 node --disable-warning=ExperimentalWarning src/stdio.ts 2>&1 | grep -v 'npm warn'
+bikeshop: serving on stdio
+{"error":{"code":"server_error","message":"No bookings resource for 2027-04-01: the shop's week is 2027-03-01 to 2027-03-07","jsonRpcCode":-32602,"jsonRpcData":{"uri":"bookings://2027-04-01"}}}
+$

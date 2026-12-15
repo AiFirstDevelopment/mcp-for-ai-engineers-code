@@ -1,0 +1,10 @@
+$ claude --mcp-config runs/configs/stdio-tap.mcp.json --strict-mcp-config
+[the same session as ch03-mention-picker, after handbook://deposits was chosen from the list and the question typed and sent; rows 7 to 14 of the screen as it was, the rows the picture shows]
+❯ @bikeshop:handbook://deposits  What deposit does a city bike need?
+  ⎿  Read MCP resource deposits from bikeshop
+
+⏺ A city bike needs a $120 deposit, held on the customer's card at pickup. A
+  customer without a card can leave a government photo ID and $120 in cash
+  instead.
+
+✻ Baked for 1s · done 8:55 AM

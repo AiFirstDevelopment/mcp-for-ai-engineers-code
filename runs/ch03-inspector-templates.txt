@@ -1,0 +1,13 @@
+$ npx -y @modelcontextprotocol/inspector@2.19.0 --cli --protocol-era modern --method resources/templates/list node --disable-warning=ExperimentalWarning src/stdio.ts 2>/dev/null
+{
+  "resourceTemplates": [
+    {
+      "name": "bookings",
+      "title": "Bookings for one day",
+      "uriTemplate": "bookings://{day}",
+      "description": "Every booking on one day of the shop's week, 2027-03-01 to 2027-03-07",
+      "mimeType": "application/json"
+    }
+  ]
+}
+$

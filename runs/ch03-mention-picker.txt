@@ -1,0 +1,9 @@
+$ claude --mcp-config runs/configs/stdio-tap.mcp.json --strict-mcp-config
+[an interactive session in an 80x34 Terminal window, in a checkout of tag ch03 after `npm run seed`, with a clean configuration directory whose settings allowed search_handbook and check_availability; a second session, @bikeshop typed, before Enter; rows 24 to 30 of the screen as it was, the rows the picture shows]
+    ◇ bikeshop:bookings://             Every booking on one day of the shop's…
+    ◇ bikeshop:handbook://damage       The staff handbook's damage file
+    ◇ bikeshop:handbook://deposits     The staff handbook's deposits file
+    ◇ bikeshop:handbook://helmets      The staff handbook's helmets file
+    ◇ bikeshop:handbook://holidays     The staff handbook's holidays file
+────────────────────────────────────────────────────────────────────────────────
+❯ @bikeshop

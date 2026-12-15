@@ -1,0 +1,19 @@
+$ claude --mcp-config runs/configs/stdio-tap.mcp.json --strict-mcp-config
+[the same session as ch03-prompt-menu, after the command was completed with the day and the height and sent; rows 7 to 23 of the screen as it was, the rows the picture shows]
+❯ /mcp__bikeshop__plan_a_rental 2027-03-06 172
+
+  Called bikeshop 4 times
+
+⏺ Medium fits 172 cm. M-3 is free on 2027-03-06, and so is M-4. Nothing was
+  booked.
+
+  - Deposit: $120 for a city bike or $300 for an electric bike, held on the
+    rider's card at pickup. The availability check doesn't say which kind M-3
+    is. The hold is released when the bike comes back with no damage, and the
+    bank shows the release within 3 working days.
+  - Helmet: one per rider, included at no charge.
+  - Refund: the rider gets the full rental fee back if they return the bike
+    within 4 days of pickup, and nothing after that. The refund goes to the card
+    they paid with within 6 working days, never in cash.
+
+✻ Worked for 6s · done 8:53 AM
