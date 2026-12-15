@@ -39,7 +39,7 @@ export function makeServer(shop: Shop): McpServer {
         'tools/list': { ttlMs: 3_600_000, cacheScope: 'public' },
         'prompts/list': { ttlMs: 3_600_000, cacheScope: 'public' },
         'resources/templates/list': { ttlMs: 3_600_000, cacheScope: 'public' },
-        'resources/list': { ttlMs: 60_000, cacheScope: 'public' },
+        'resources/list': { ttlMs: 3_600_000, cacheScope: 'public' },
         'resources/read': { ttlMs: 0, cacheScope: 'private' },
       },
     },
