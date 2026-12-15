@@ -41,4 +41,5 @@ redacted.
   window and driven through a pseudo-terminal, after a fresh seed. Claude Code had signed in, and stepped up to
   `bookings:write`, in an earlier session, whose form Claude Code cancelled after the step-up, as in chapter 8. Each
   `.txt` file names the rows of the screen its picture shows. `ch00-ask-wire.jsonl` is the server's wire log of the
-  session.
+  session; `ch00-step-up-wire.jsonl` and `ch00-step-up-browser.txt` are the earlier session's (its 401s, the 403
+  `insufficient_scope` on `book_bike`, and both sign-ins).

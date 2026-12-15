@@ -1,0 +1,15 @@
+[Claude Code 2.1.332, the session before the Nutshell's screens; /mcp, bikeshop, Authenticate: the address Claude Code opened, its state and code_challenge removed]
+http://localhost:8080/realms/bikeshop/protocol/openid-connect/auth?response_type=code&client_id=https%3A%2F%2Fclaude.ai%2Foauth%2Fclaude-code-client-metadata&code_challenge=…&code_challenge_method=S256&redirect_uri=http%3A%2F%2Flocalhost%3A49334%2Fcallback&state=…&scope=bookings%3Aread+offline_access&prompt=consent&resource=http%3A%2F%2Flocalhost%3A8000%2Fmcp
+[what the Playwright driver saw on Keycloak's pages]
+[page] Sign in to Tailwind Bike Rental
+[signed in as] rider
+[consent page] TAILWIND BIKE RENTAL Grant Access to Claude Code Do you grant these access privileges? The client's hostname is claude.ai See the shop's bikes, bookings and handbook Offline Access 
+[final page] http://localhost:49334/callback?state=…&session_state=…&iss=http%3A%2F%2Flocalhost%3A8080%2Frealms%2Fbikeshop&code=…
+
+[then "Book M-3 for Sam on Saturday."; book_bike answered 403 insufficient_scope; Re-authenticate in browser: the address Claude Code opened]
+http://localhost:8080/realms/bikeshop/protocol/openid-connect/auth?response_type=code&client_id=https%3A%2F%2Fclaude.ai%2Foauth%2Fclaude-code-client-metadata&code_challenge=…&code_challenge_method=S256&redirect_uri=http%3A%2F%2Flocalhost%3A49334%2Fcallback&state=…&scope=bookings%3Aread+offline_access+bookings%3Awrite&prompt=consent&resource=http%3A%2F%2Flocalhost%3A8000%2Fmcp
+[what the Playwright driver saw on Keycloak's pages]
+[page] Sign in to Tailwind Bike Rental
+[signed in as] rider
+[consent page] TAILWIND BIKE RENTAL Grant Access to Claude Code Do you grant these access privileges? The client's hostname is claude.ai See the shop's bikes, bookings and handbook Offline Access Book bikes 
+[final page] http://localhost:49334/callback?state=…&session_state=…&iss=http%3A%2F%2Flocalhost%3A8080%2Frealms%2Fbikeshop&code=…
