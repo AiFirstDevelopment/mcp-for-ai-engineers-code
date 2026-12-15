@@ -50,3 +50,4 @@ redacted.
   `ch01-inspector-call` the Inspector 2.19.0's web page (`--web --protocol-era modern`) in headless Chromium driven
   by Playwright at an 800x900 viewport, device scale 2, light theme. The Inspector's page lays out 1280 pixels wide
   at any viewport; each picture is the part of the page its `.txt` file names.
+  `ch01-inspector-cli` is the Inspector's command-line interface making the same call, with `scripts/shot.sh`.

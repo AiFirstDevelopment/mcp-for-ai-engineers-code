@@ -1,0 +1,20 @@
+$ npx -y @modelcontextprotocol/inspector@2.19.0 --cli --protocol-era modern --method tools/call --tool-name search_handbook --tool-arg 'query=refund rule' node --disable-warning=ExperimentalWarning src/stdio.ts 2>/dev/null
+{
+  "_meta": {
+    "io.modelcontextprotocol/serverInfo": {
+      "name": "bikeshop",
+      "version": "1.0.0"
+    }
+  },
+  "content": [
+    {
+      "type": "text",
+      "text": "refunds.md, \"How a refund is paid\": A refund goes back to the card the customer paid with, within 6 working days. The shop never refunds in cash."
+    },
+    {
+      "type": "text",
+      "text": "refunds.md, \"Refund window\": A customer has 4 days from the day of pickup to return a bike for a full refund of the rental fee. After 4 days there is no refund."
+    }
+  ]
+}
+$
