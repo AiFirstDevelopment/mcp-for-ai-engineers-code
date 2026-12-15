@@ -1,0 +1,18 @@
+$ nvm use 22 >/dev/null
+$ npx -y @modelcontextprotocol/inspector@2.19.0 --cli --protocol-era modern --method tools/call --tool-name check_availability --tool-arg day=Saturday --tool-arg size=medium node --disable-warning=ExperimentalWarning src/stdio.ts 2>/dev/null
+{
+  "_meta": {
+    "io.modelcontextprotocol/serverInfo": {
+      "name": "bikeshop",
+      "version": "1.0.0"
+    }
+  },
+  "content": [
+    {
+      "type": "text",
+      "text": "Input validation error: Invalid arguments for tool check_availability: day: Invalid string: must match pattern /^\\d{4}-\\d{2}-\\d{2}$/"
+    }
+  ],
+  "isError": true
+}
+$

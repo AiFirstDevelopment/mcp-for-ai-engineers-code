@@ -1,0 +1,20 @@
+$ claude --mcp-config runs/configs/stdio-tap.mcp.json --strict-mcp-config --allowedTools mcp__bikeshop__search_handbook mcp__bikeshop__check_availability mcp__bikeshop__book_bike
+[the same session as ch02-recover after its second question, the detailed transcript (ctrl+o); rows 13 to 30 of the screen as it was, the rows the picture shows]
+❯ Book M-3 for Sam.
+
+⏺ bikeshop - book_bike (MCP)(bike_id: "M-3", day: "2027-03-06", name: "Sam")
+  ⎿  Error: M-3 is already booked on 2027-03-06. Call check_availability for the
+     bikes still free.
+
+⏺ bikeshop - check_availability (MCP)(day: "2027-03-06", size: "medium")
+  ⎿  {
+       "day": "2027-03-06",
+       "size": "medium",
+       "free": [
+         {
+           "bike_id": "M-4",
+           "min_height_cm": 165,
+           "max_height_cm": 180
+         }
+       ]
+     }

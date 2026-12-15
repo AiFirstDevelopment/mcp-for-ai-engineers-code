@@ -1,0 +1,17 @@
+$ claude --mcp-config runs/configs/stdio-tap.mcp.json --strict-mcp-config --allowedTools mcp__bikeshop__search_handbook mcp__bikeshop__check_availability mcp__bikeshop__book_bike
+[an interactive session in an 80x34 Terminal window, in a checkout of tag ch02 after `npm run seed`; rows 7 to 21 of the screen as it was, the rows the picture shows]
+❯ Book a medium bike for Saturday for Sam, and tell me the refund rule.
+
+⏺ Saturday in the booking week is 2027-03-06.
+
+  Called bikeshop 3 times
+
+⏺ I booked bike M-3, a medium, for Sam on Saturday 2027-03-06. The booking ID is
+  11.
+
+  The refund rule: a customer gets a full refund of the rental fee if they
+  return the bike within 4 days of pickup, and nothing after that. Refunds go
+  back to the card used to pay, within 6 working days, and the shop never
+  refunds in cash.
+
+✻ Cogitated for 8s · done 8:22 AM

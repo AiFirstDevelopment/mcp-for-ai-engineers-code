@@ -1,6 +1,6 @@
 {
   "cap_usd": 10,
-  "total_usd": 5.689367,
+  "total_usd": 6.902683,
   "runs": [
     {
       "run": "ch01-ask",
@@ -502,6 +502,60 @@
       "run": "ch01-question",
       "cost_usd": 0.13,
       "note": "estimated: one interactive Claude Code 2.1.332 turn on the author's Claude Code login (the refund question, one call to search_handbook over stdio), the screen ch01-question; the same question through claude -p cost $0.1299 (ch01-ask); interactive sessions report no cost",
+      "date": "2026-12-15"
+    },
+    {
+      "run": "ch02-trial-m3",
+      "cost_usd": 0.160946,
+      "note": "Claude Code 2.1.332 -p on the author's Claude Code login: its total_cost_usd; a trial (\"Is bike M-3 free on Saturday?\" with vague descriptions) whose output was not kept: the model chose check_availability by name",
+      "date": "2026-12-15"
+    },
+    {
+      "run": "ch02-vague-size-1",
+      "cost_usd": 0.160261,
+      "note": "Claude Code 2.1.332 -p on the author's Claude Code login: its total_cost_usd",
+      "date": "2026-12-15"
+    },
+    {
+      "run": "ch02-clear-size-1",
+      "cost_usd": 0.125642,
+      "note": "Claude Code 2.1.332 -p on the author's Claude Code login: its total_cost_usd",
+      "date": "2026-12-15"
+    },
+    {
+      "run": "ch02-vague-size-2",
+      "cost_usd": 0.147111,
+      "note": "Claude Code 2.1.332 -p on the author's Claude Code login: its total_cost_usd",
+      "date": "2026-12-15"
+    },
+    {
+      "run": "ch02-clear-size-2",
+      "cost_usd": 0.12473,
+      "note": "Claude Code 2.1.332 -p on the author's Claude Code login: its total_cost_usd",
+      "date": "2026-12-15"
+    },
+    {
+      "run": "ch02-vague-size-3",
+      "cost_usd": 0.153035,
+      "note": "Claude Code 2.1.332 -p on the author's Claude Code login: its total_cost_usd",
+      "date": "2026-12-15"
+    },
+    {
+      "run": "ch02-clear-size-3",
+      "cost_usd": 0.155791,
+      "note": "Claude Code 2.1.332 -p on the author's Claude Code login: its total_cost_usd",
+      "date": "2026-12-15"
+    },
+    {
+      "run": "ch02-ask",
+      "cost_usd": 0.0762,
+      "note": "Claude Code 2.1.332 interactive, on the author's API key: the session's /cost (estimated cost)",
+      "date": "2026-12-15"
+    },
+    {
+      "run": "ch02-recover",
+      "cost_usd": 0.1096,
+      "note": "Claude Code 2.1.332 interactive, on the author's API key: the session's /cost (estimated cost)",
       "date": "2026-12-15"
     }
   ]

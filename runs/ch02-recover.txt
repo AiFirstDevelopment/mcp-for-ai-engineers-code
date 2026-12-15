@@ -1,0 +1,28 @@
+$ claude --mcp-config runs/configs/stdio-tap.mcp.json --strict-mcp-config --allowedTools mcp__bikeshop__search_handbook mcp__bikeshop__check_availability mcp__bikeshop__book_bike
+[an interactive session in an 80x40 Terminal window, in a checkout of tag ch02 after `npm run seed`. Between the first and second questions, another process booked M-3 for Kim on 2027-03-06 with src/shop.ts's book() (runs/steps/ch02-other-booking.ts), which printed { id: 11, bike_id: 'M-3', day: '2027-03-06', name: 'Kim' }. Rows 7 to 32 of the screen after the third question, the rows the picture shows]
+❯ Which medium bikes are free on Saturday?
+
+  Called bikeshop
+
+⏺ On Saturday, 2027-03-06, two medium bikes are free: M-3 and M-4. Both fit
+  riders 165–180 cm.
+
+✻ Brewed for 6s · done 8:24 AM
+
+❯ Book M-3 for Sam.
+
+  Called bikeshop 2 times · 1 failed
+
+⏺ I couldn't book M-3: someone else took it for Saturday after I checked. M-4 is
+  still free and fits the same heights (165–180 cm). Do you want me to book M-4
+  for Sam?
+
+✻ Baked for 8s · done 8:25 AM
+
+❯ Yes.
+
+  Called bikeshop
+
+⏺ Booked M-4 for Sam on Saturday, 2027-03-06 (booking #12).
+
+✻ Brewed for 6s · done 8:25 AM

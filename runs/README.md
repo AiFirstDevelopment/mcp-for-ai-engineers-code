@@ -51,3 +51,17 @@ redacted.
   by Playwright at an 800x900 viewport, device scale 2, light theme. The Inspector's page lays out 1280 pixels wide
   at any viewport; each picture is the part of the page its `.txt` file names.
   `ch01-inspector-cli` is the Inspector's command-line interface making the same call, with `scripts/shot.sh`.
+- Chapter 2's screens were taken in a checkout of tag ch02 after `npm run seed`, in interactive Claude Code 2.1.332
+  sessions in a real 80-column Terminal window with a clean configuration directory (`CLAUDE_CONFIG_DIR`) and the
+  author's API key, started with `runs/configs/stdio-tap.mcp.json`: `ch02-ask` and `ch02-availability` (the book's
+  question, then the detailed transcript, ctrl+o, at the first call) with `ch02-ask-wire.jsonl`; `ch02-recover` and
+  `ch02-recover-calls`, where another process booked M-3 for Kim between the first and second questions
+  (`runs/steps/ch02-other-booking.ts`), with `ch02-recover-wire.jsonl`. Their spend is each session's `/cost`.
+  `ch02-inspector-invalid` is the Inspector's command-line interface calling `check_availability` with a day that
+  fails the input schema, with `scripts/shot.sh`.
+- `ch02-vague-size.txt` and `ch02-clear-size.txt` are the same question ("Which bike should Sam rent? Sam is 190 cm
+  tall."), three `claude -p` trials each, at tag ch02: with the second set of vague descriptions of
+  `runs/variants/ch02-vague-stdio.ts` (`runs/configs/vague-2-tap.mcp.json`), the model searched the handbook for
+  bike sizes in 3 of 3; with the descriptions of `src/server.ts`, in 0 of 3. Each `-wire.jsonl` is the first trial's.
+  `ch02-vague-1` and `ch02-vague-2` are the earlier tries with other questions, where the model chose
+  `check_availability` by its name.

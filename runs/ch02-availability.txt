@@ -1,0 +1,19 @@
+$ claude --mcp-config runs/configs/stdio-tap.mcp.json --strict-mcp-config --allowedTools mcp__bikeshop__search_handbook mcp__bikeshop__check_availability mcp__bikeshop__book_bike
+[the same session as ch02-ask, its detailed transcript (ctrl+o) scrolled to the first call, in the window at 80x42; rows 10 to 26 of the screen as it was, the rows the picture shows]
+⏺ bikeshop - check_availability (MCP)(day: "2027-03-06", size: "medium")
+  ⎿  {
+       "day": "2027-03-06",
+       "size": "medium",
+       "free": [
+         {
+           "bike_id": "M-3",
+           "min_height_cm": 165,
+           "max_height_cm": 180
+         },
+         {
+           "bike_id": "M-4",
+           "min_height_cm": 165,
+           "max_height_cm": 180
+         }
+       ]
+     }
