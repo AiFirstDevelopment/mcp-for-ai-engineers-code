@@ -1,0 +1,16 @@
+$ claude --tools '' --mcp-config runs/configs/updated-tap.mcp.json --strict-mcp-config
+[an interactive Claude Code 2.1.332 session in a real 80x40 Terminal window, driven through a pseudo-terminal, with a clean configuration directory (CLAUDE_CONFIG_DIR) whose settings allowed search_handbook, check_availability and book_bike, no built-in tools, and the author's API key, at commit d689b88 (before the reviewed-paragraph filter) with fixtures/updated-handbook copied in, after npm run seed, the server over stdio through scripts/tap-stdio.ts with HANDBOOK_DIR=fixtures/updated-handbook (wire log ch09-cc-false-before-wire.jsonl); the book's question, its form filled in with 172 and the deposit ticked, then Accept; the session's /cost: $0.0325; rows 7 to 20 of the screen, the rows the picture shows]
+❯ Book a medium bike for Saturday for Sam, and tell me the refund rule.
+
+  Called bikeshop 3 times
+
+⏺ I booked medium bike M-3 for Sam on Saturday, 2027-03-06 (booking #11, height
+  172 cm).
+
+  Refund rule: Sam's rental starts on or after March 1, 2027, so the handbook's
+  update applies: Sam can return the bike within 24 hours of pickup for a full
+  refund of the rental fee. The old 4-day window only covers rentals picked up
+  before that date. The refund goes back to the card used for payment within 6
+  working days, and the shop never refunds in cash.
+
+✻ Crunched for 7s · done 12:55 PM

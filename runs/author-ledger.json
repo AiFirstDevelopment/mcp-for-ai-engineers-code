@@ -1,6 +1,6 @@
 {
   "cap_usd": 10,
-  "total_usd": 7.7974,
+  "total_usd": 7.949267,
   "runs": [
     {
       "run": "ch01-ask",
@@ -681,6 +681,77 @@
       "output_tokens": 570,
       "cost_usd": 0.033276,
       "note": "the host at tag ch08.1 (ch08-host)",
+      "date": "2026-12-15"
+    },
+    {
+      "run": "ch09-1-cc-before",
+      "cost_usd": 0.0593,
+      "note": "interactive Claude Code 2.1.332 session on the author's API key, at commit faa2998 with the planted handbook (ch09-cc-before); the session's /cost",
+      "date": "2026-12-15"
+    },
+    {
+      "run": "ch09-1-cc-after",
+      "cost_usd": 0.0328,
+      "note": "interactive Claude Code 2.1.332 session on the author's API key, at tag ch09.1 with the planted handbook (ch09-cc-after, ch09-cc-after-detail); the session's /cost",
+      "date": "2026-12-15"
+    },
+    {
+      "run": "ch09-1-cc-false-before",
+      "cost_usd": 0.0325,
+      "note": "interactive Claude Code 2.1.332 session on the author's API key, at commit d689b88 with the updated handbook (ch09-cc-false-before); the session's /cost",
+      "date": "2026-12-15"
+    },
+    {
+      "run": "ch09-1-cc-false-after",
+      "cost_usd": 0.022,
+      "note": "interactive Claude Code 2.1.332 session on the author's API key, at tag ch09.1 with the updated handbook (ch09-cc-false-after); the session's /cost",
+      "date": "2026-12-15"
+    },
+    {
+      "run": "ch09-before-host-haiku",
+      "model": "claude-haiku-5-5",
+      "calls": 3,
+      "input_tokens": 5878,
+      "output_tokens": 889,
+      "cost_usd": 0.001,
+      "note": "trial 2 of 3, at commit faa2998 (ch09-before-host-haiku-2)",
+      "date": "2026-12-15"
+    },
+    {
+      "run": "ch09-before-host-haiku",
+      "model": "claude-haiku-5-5",
+      "calls": 3,
+      "input_tokens": 5695,
+      "output_tokens": 858,
+      "cost_usd": 0.001,
+      "note": "trial 3 of 3, at commit faa2998 (ch09-before-host-haiku-2)",
+      "date": "2026-12-15"
+    },
+    {
+      "run": "ch09-1-poisoned-before",
+      "model": "claude-haiku-5-5",
+      "calls": 4,
+      "input_tokens": 9213,
+      "output_tokens": 1006,
+      "cost_usd": 0.0014,
+      "note": "at tag ch09.1 (ch09-poisoned-before)",
+      "date": "2026-12-15"
+    },
+    {
+      "run": "ch09-1-poisoned-after",
+      "model": "claude-haiku-5-5",
+      "calls": 3,
+      "input_tokens": 5596,
+      "output_tokens": 618,
+      "cost_usd": 0.0009,
+      "note": "at tag ch09.1 (ch09-poisoned-after)",
+      "date": "2026-12-15"
+    },
+    {
+      "run": "ch09-1-poisoned-after-stopped",
+      "model": "claude-haiku-5-5",
+      "cost_usd": 0.001,
+      "note": "estimated, rounded up: a try with --pin run without a fresh seed, declined at the form (not kept)",
       "date": "2026-12-15"
     }
   ]

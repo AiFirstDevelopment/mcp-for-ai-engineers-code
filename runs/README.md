@@ -50,6 +50,19 @@ redacted.
   (`WEATHER=poisoned`, `--weather`), three trials each on claude-haiku-5-5: without `--pin` the model sent the rider's
   name, the bike and the customer's words to the weather server in 3 of 3 (its `weather.received` log line); with
   `--pin` the host dropped the tool and nothing was sent, in 3 of 3.
+- Chapter 9's screens were taken at tag ch09.1 (tag ch09 with the fixes of ch08.1; tag ch09 is kept as it was pushed),
+  in a checkout of that tag (or of the commit named) after `npm run seed`. `ch09-cc-before`, `ch09-cc-after`,
+  `ch09-cc-after-detail`, `ch09-cc-false-before` and `ch09-cc-false-after` are four interactive Claude Code 2.1.332
+  sessions in a real 80x40 Terminal window driven through a pseudo-terminal, with a clean configuration directory whose
+  settings allowed the three tools, no built-in tools (`--tools ''`), the author's API key and the server over stdio
+  through `scripts/tap-stdio.ts` (`configs/planted-tap.mcp.json` or `configs/updated-tap.mcp.json`; wire logs
+  `-wire.jsonl`): the planted handbook at commit faa2998 (before the defenses) and at tag ch09.1, and the updated
+  handbook at commit d689b88 (before the reviewed-paragraph filter, the fixture copied in) and at tag ch09.1; each
+  form was filled in with 172 and the deposit. `ch09-before-host-haiku-2.txt` is trials 2 and 3 of the host on
+  claude-haiku-5-5 with the planted handbook at commit faa2998. `ch09-poisoned-before` and `ch09-poisoned-after` are
+  a fourth trial each of the poisoned weather tool, without and with `--pin`, in a real 80-column Terminal window.
+  `ch09-withheld-log` is the server started on each fixture with `scripts/shot.sh`, its standard input closed at once,
+  so it logs what it withholds and exits. `ch09-test` is `npm test` at tag ch09.1.
 - `ch10-golden.txt` is a run of the golden set (`npm run golden`); its full record, with every call each question
   made, is in `ch10-golden-run.json`. `ch10-clean-clone.txt` is the last run: a fresh clone from GitHub, every command in order.
 - The Nutshell's screens (`ch00-ask`, `ch00-form`, `ch00-availability`, `ch00-search`, `ch00-mcp`) are one
