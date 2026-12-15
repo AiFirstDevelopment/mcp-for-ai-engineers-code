@@ -1,7 +1,6 @@
+[the Terminal window's text, minus the row "File modified: <configuration file> [project: <checkout>]" that `claude mcp add` printed after its first line, cut from the text and the picture because it names the machine's own paths; the server was `src/http.ts`, running in the background with its wire log on (`WIRE_LOG`)]
 $ claude mcp add --transport http bikeshop http://localhost:8000/mcp
-Added HTTP MCP server bikeshop with URL: http://localhost:8000/mcp to local config
-File modified: /private/tmp/claude-501/s/704698695837/scratchpad/mcpbook/ccconfig/.claude.json [project: /Users/joelstevick/mcp-for-ai-engineers-code]
+✔ Added HTTP MCP server bikeshop with URL: http://localhost:8000/mcp to local config
 $ claude mcp list
-Checking MCP server health…
-
 bikeshop: http://localhost:8000/mcp (HTTP) - ✔ Connected
+$

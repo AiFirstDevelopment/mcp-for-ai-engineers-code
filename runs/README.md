@@ -79,3 +79,14 @@ redacted.
   `author-ledger.json`). The window's first command, `nvm use 22 >/dev/null; clear; printf '\e[3J'`, chose the
   Node.js version and cleared the window before the host ran, so neither the text nor the picture shows the command;
   the picture's top 36 pixel rows, the rest of the title bar, were cut.
+- Chapter 5's screens were taken in a checkout of tag ch05 after `npm run seed`, with the server
+  (`src/http.ts`) running with its wire log on (`WIRE_LOG`): `ch05-http` is `npm run -s http` in a real 80-column
+  Terminal window, the first two rows; `ch05-claude-mcp` is `claude mcp add --transport http` and `claude mcp list`
+  with `scripts/shot.sh` and a clean configuration directory (`CLAUDE_CONFIG_DIR`); `ch05-cc-ask` is an interactive
+  Claude Code 2.1.332 session in a real 80x34 Terminal window driven through a pseudo-terminal, with that
+  configuration directory (the server registered by URL) and the author's API key, whose wire log is
+  `ch05-cc-ask-wire.jsonl` and whose spend is the session's `/cost`; `ch05-curl-discover`, `ch05-curl-mismatch` and
+  `ch05-curl-get` are raw requests with `scripts/curl-mcp.sh` and `curl`, with `scripts/shot.sh`; `ch05-host` is the
+  host (`npm run -s host -- --url`) after a fresh seed, with `scripts/shot.sh`, its first command
+  (`nvm use 22 >/dev/null; clear; printf '\e[3J'`) cleared from the window as for `ch04-ask`, and its wire log
+  `ch05-host-wire.jsonl`. `ch05-ask` and `ch05-curl` are the earlier headless runs of the same steps.

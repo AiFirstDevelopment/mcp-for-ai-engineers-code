@@ -579,6 +579,22 @@
       "cost_usd": 0.02884,
       "note": "npm run host at tag ch04 on the author's API key: the host's own count",
       "date": "2026-12-15"
+    },
+    {
+      "run": "ch05-cc-ask",
+      "cost_usd": 0.0804,
+      "note": "Claude Code 2.1.332 interactive over HTTP, on the author's API key: the session's /cost (estimated cost)",
+      "date": "2026-12-15"
+    },
+    {
+      "run": "ch05-host",
+      "model": "claude-opus-5-5",
+      "calls": 3,
+      "input_tokens": 4317,
+      "output_tokens": 535,
+      "cost_usd": 0.027968,
+      "note": "npm run host -- --url at tag ch05 on the author's API key: the host's own count",
+      "date": "2026-12-15"
     }
   ]
 }

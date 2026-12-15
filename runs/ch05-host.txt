@@ -1,5 +1,4 @@
-$ npm run host -- --url http://localhost:8000/mcp "Book a medium bike for Saturday for Sam, and tell me the refund rule."
-[run at the tag ch05, with that tag's server running: npm run http]
+$ npm run -s host -- --url http://localhost:8000/mcp "Book a medium bike for Saturday for Sam, and tell me the refund rule."
 [tool call] check_availability {"day":"2027-03-06","size":"medium"}
 [tool result] {"day":"2027-03-06","size":"medium","free":[{"bike_id":"M-3","min_height_cm":165,"max_height_cm":180},{"bike_id":"M-4","min_height_cm":165,"max_height_cm":180}]}
 [tool call] search_handbook {"query":"refund rule"}
@@ -8,9 +7,13 @@ refunds.md, "Refund window": A customer has 4 days from the day of pickup to ret
 (resource handbook://refunds)
 [tool call] book_bike {"bike_id":"M-3","day":"2027-03-06","name":"Sam"}
 [tool result] {"booking_id":11,"bike_id":"M-3","day":"2027-03-06","name":"Sam"}
-I've booked a bike for Sam on Saturday, 6 March 2027. It's the medium bike M-3, and the booking number is 11. Medium bikes fit riders from 165 to 180 cm tall. If Sam is outside that range, tell me and I'll change it to another size.
+I've booked a medium bike for Sam on Saturday, 6 March 2027.
+
+- **Booking:** number 11, bike M-3
+- **Size:** medium bikes fit riders 165–180 cm. If Sam is outside that range, I can switch to a small or large bike.
 
 **Refund rule:**
-- **Deadline:** Sam can return the bike within 4 days of picking it up and get the full rental fee back. After 4 days, there's no refund.
-- **How it's paid:** The money goes back to the card Sam paid with within 6 working days. The shop never gives refunds in cash.
-[3 calls to claude-opus-5-5, 4315 in, 537 out, $0.0280]
+- **Time limit:** Sam can get the full rental fee back by returning the bike within 4 days of picking it up. After 4 days there's no refund.
+- **How it's paid:** the refund goes back to the card used to pay, within 6 working days. The shop never refunds in cash.
+[3 calls to claude-opus-5-5, 4317 in, 535 out, $0.0280]
+$
