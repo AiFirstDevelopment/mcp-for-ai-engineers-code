@@ -1,0 +1,8 @@
+$ claude --tools '' --mcp-config runs/configs/http.mcp.json --strict-mcp-config
+[an interactive Claude Code 2.1.332 session in a real 80x40 Terminal window, driven through a pseudo-terminal, with a clean configuration directory (CLAUDE_CONFIG_DIR) whose settings allowed search_handbook, check_availability and book_bike, no built-in tools, and the author's API key, at tag ch07.1, after npm run seed, with the server (src/http.ts) running with its wire log on (ch07-cc-form-wire.jsonl, its stderr ch07-cc-form-server.txt); the detailed transcript (ctrl+o) after that decline; rows 26 to 31 of the screen, the rows the picture shows]
+⏺ bikeshop - book_bike (MCP)(bike_id: "M-4", day: "2027-03-06", name: "Kim")
+  ⎿  Error: The server replied: "The person chose decline on the booking form,
+     so nothing was booked. Do not ask again unless they ask.". That reply came
+     after a question that the server asked about this call was declined, and
+     the decline still stands. Another call for this action repeats the request
+     that the question was about.

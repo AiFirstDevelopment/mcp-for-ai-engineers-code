@@ -1,31 +1,24 @@
-$ npm run host -- "Book a medium bike for Saturday for Sam, and tell me the refund rule."
-[at the tag ch07, in an 80x45 pseudo-terminal, the answers typed at the form; the screen as it was]
+$ npm run -s host -- "Book a medium bike for Saturday for Sam, and tell me the refund rule."
+[at tag ch07.1, after npm run seed, in a real 80-column Terminal window, the answers 172 and yes typed at the server's questions, on the author's API key; the screen as it was; the picture shows the rows from [tool call] book_bike to the booking's result]
 bikeshop: serving on stdio
 [tool call] check_availability {"day":"2027-03-06","size":"medium"}
-[tool result] {"day":"2027-03-06","size":"medium","free":[{"bike_id":"M-3","min_
-height_cm":165,"max_height_cm":180},{"bike_id":"M-4","min_height_cm":165,"max_he
-ight_cm":180}]}
-[tool call] search_handbook {"query":"refund rule"}
-[tool result] refunds.md, "How a refund is paid": A refund goes back to the card
- the customer paid with, within 6 working days. The shop never refunds in cash.
-refunds.md, "Refund window": A customer has 4 days from the day of pickup to ret
-urn a bike for a full refund of the rental fee. After 4 days there is no refund.
+[tool result] {"day":"2027-03-06","size":"medium","free":[{"bike_id":"M-3","min_height_cm":165,"max_height_cm":180},{"bike_id":"M-4","min_height_cm":165,"max_height_cm":180}]}
+[tool call] search_handbook {"query":"refund"}
+[tool result] refunds.md, "How a refund is paid": A refund goes back to the card the customer paid with, within 6 working days. The shop never refunds in cash.
+refunds.md, "Refund window": A customer has 4 days from the day of pickup to return a bike for a full refund of the rental fee. After 4 days there is no refund.
 (resource handbook://refunds)
 [tool call] book_bike {"bike_id":"M-3","day":"2027-03-06","name":"Sam"}
 
-[the server asks] Book M-3 (a medium bike) on 2027-03-06 for Sam? The shop needs
- the rider's height and agreement to the deposit.
-  The rider's height in centimetres (integer, empty to decline): 172
-  I agree to the 120-dollar deposit, held on my card at pickup (boolean, empty t
-o decline): yes
-[tool result] {"booking_id":11,"bike_id":"M-3","day":"2027-03-06","name":"Sam","
-height_cm":172}
-Sam is booked on medium bike M-3 for Saturday, 6 March 2027. The booking number
-is 11. Sam's height of 172 cm fits the bike's 165–180 cm range.
+[the server asks] Book M-3 (a medium bike) on 2027-03-06 for Sam? The shop needs the rider's height and agreement to the deposit.
+  The rider's height in centimeters (integer, empty to decline): 172
+  I agree to the 120-dollar deposit, held on my card at pickup (yes/no, empty to decline): yes
+[tool result] {"booking_id":11,"bike_id":"M-3","day":"2027-03-06","name":"Sam","height_cm":172}
+I've booked a medium bike for Sam on Saturday, 6 March 2027.
+- **Booking number:** 11
+- **Bike:** M-3, which fits riders 165–180 cm. Sam's height of 172 cm is within that range.
 
 **Refund rule:**
-- **Time limit:** Sam can return the bike within 4 days of pickup and get the fu
-ll rental fee back. After 4 days, there's no refund.
-- **How it's paid:** The money goes back to the card Sam paid with, within 6 wor
-king days. The shop never refunds in cash.
-[3 calls to claude-opus-5-5, 5373 in, 523 out, $0.0320]
+- **Time limit:** Sam gets a full refund of the rental fee if the bike comes back within 4 days of pickup. After 4 days, there's no refund.
+- **How it's paid:** The money goes back to the card used to pay, within 6 working days. The shop never gives refunds in cash.
+[3 calls to claude-opus-5-5, 5447 in, 566 out, $0.0331]
+$

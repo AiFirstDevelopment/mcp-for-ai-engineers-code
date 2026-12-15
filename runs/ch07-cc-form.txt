@@ -1,15 +1,5 @@
-$ claude --mcp-config runs/configs/http.mcp.json --strict-mcp-config --allowedTools mcp__bikeshop__search_handbook mcp__bikeshop__check_availability mcp__bikeshop__book_bike
-[an interactive session in an 80x45 pseudo-terminal; the screen as it was]
-
- ▐▛███▛█   Claude Code v2.1.332
-▝▜██████▀  Opus 5.5 · Claude Ultra
- ▝▝   ▝▝   ~/mcp-for-ai-engineers-code · /rc
-
-❯ Book a medium bike for Saturday for Sam, and tell me the refund rule.
-
-⏺ Calling bikeshop 3 times · 5s…
-  ⎿  Fulfilling input required by 'tools/call' (round 1)
-
+$ claude --tools '' --mcp-config runs/configs/http.mcp.json --strict-mcp-config
+[an interactive Claude Code 2.1.332 session in a real 80x40 Terminal window, driven through a pseudo-terminal, with a clean configuration directory (CLAUDE_CONFIG_DIR) whose settings allowed search_handbook, check_availability and book_bike, no built-in tools, and the author's API key, at tag ch07.1, after npm run seed, with the server (src/http.ts) running with its wire log on (ch07-cc-form-wire.jsonl, its stderr ch07-cc-form-server.txt); the first question; rows 26 to 40 of the screen as it was when the form showed, the rows the picture shows; the session's /cost, for the whole session (with ch07-cc-filled, ch07-cc-booked, ch07-cc-declined and ch07-cc-declined-detail): $0.0731]
 ────────────────────────────────────────────────────────────────────────────────
   MCP server “bikeshop” requests your input
 
@@ -17,7 +7,7 @@ $ claude --mcp-config runs/configs/http.mcp.json --strict-mcp-config --allowedTo
   height and agreement to the deposit.
 
   ❯ * height_cm: Type something…
-        The rider's height in centimetres
+        The rider's height in centimeters
 
     * accept_deposit: not set
         I agree to the 120-dollar deposit, held on my card at pickup

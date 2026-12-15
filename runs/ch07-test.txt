@@ -4,11 +4,11 @@ $ npm test
 > NODE_OPTIONS=--disable-warning=ExperimentalWarning vitest run
 
 
- RUN  v5.1.2 /Users/joelstevick/mcp-for-ai-engineers-code
+ RUN  v5.1.2 ~/bikeshop
 
 
  Test Files  9 passed (9)
-      Tests  50 passed (50)
-   Start at  04:29:59
-   Duration  2.85s (tests 70%, import 26%, transform 4%)
+      Tests  52 passed (52)
+   Start at  11:21:04
+   Duration  3.01s (tests 79%, import 18%, transform 2%)
 

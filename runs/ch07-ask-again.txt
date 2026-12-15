@@ -1,0 +1,12 @@
+$ claude -p "Book bike M-3 for Sam on 2027-03-06." --tools '' --mcp-config runs/configs/ask-again-tap.mcp.json --strict-mcp-config --allowedTools mcp__bikeshop__book_bike --output-format stream-json --verbose
+[at tag ch07.1, after npm run seed, with runs/variants/ch07-book-stdio.ts in place of src/stdio.ts (book_bike answers every call with its form and never checks the client's capability), a clean configuration directory (CLAUDE_CONFIG_DIR) and the author's API key; the wire log is ch07-ask-again-wire.jsonl]
+[claude 2.1.332, model claude-opus-5-5, MCP servers: bikeshop (connected)]
+[tool call] mcp__bikeshop__check_availability {"day": "2027-03-06", "size": "medium"}
+[tool result] [Resource link: bookings-2027-03-06] bookings://2027-03-06
+[tool result] {"day":"2027-03-06","size":"medium","free":[{"bike_id":"M-3","min_height_cm":165,"max_height_cm":180},{"bike_id":"M-4","min_height_cm":165,"max_height_cm":180}]}
+[tool call] mcp__bikeshop__book_bike {"bike_id": "M-3", "day": "2027-03-06", "name": "Sam"}
+[tool result (error)] Multi-round-trip request 'tools/call' still required input after 10 rounds (inputRequired.maxRounds)
+I couldn't book M-3 for Sam. The booking stopped with an error after 10 rounds of the shop asking for input (`inputRequired.maxRounds`), so nothing was booked. The shop's form for Sam's height and the deposit agreement probably never got an answer that the shop accepted.
+
+M-3 is still free on 2027-03-06, and I haven't tried again. Do you want me to retry? If so, be ready to fill in that form when it appears.
+[3 turns, $0.0405, 4.5 s]

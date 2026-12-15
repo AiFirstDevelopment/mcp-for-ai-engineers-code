@@ -108,3 +108,20 @@ redacted.
   `ch06-http-cancel` is `scripts/curl-mcp.sh` with `curl --max-time 2.5`, which closes the response stream, with
   `scripts/shot.sh`, its wire log `ch06-http-cancel-wire.jsonl` and the server's stderr
   `ch06-http-cancel-server.txt`. `ch06-test` is `npm test` at tag ch06.1.
+- Chapter 7's runs were taken at tag ch07.1 (tag ch07 with the fix of ch06.1: the `Origin` check, `legacy: 'reject'`
+  and `resources/list` cached one hour; the form's height field says centimeters; tag ch07 is kept as it was
+  pushed), in a checkout of that tag after `npm run seed`. `ch07-cc-form`, `ch07-cc-filled`, `ch07-cc-booked`,
+  `ch07-cc-declined` and `ch07-cc-declined-detail` are one interactive Claude Code 2.1.332 session in a real 80x40
+  Terminal window driven through a pseudo-terminal, started with `runs/configs/http.mcp.json`, no built-in tools
+  (`--tools ''`), a clean configuration directory whose settings allowed the three tools, and the author's API key,
+  with the server (`src/http.ts`) running with its wire log on (`ch07-cc-form-wire.jsonl`,
+  `ch07-cc-form-server.txt`): the book's question, its form filled in and accepted, then a second booking whose form
+  the person declined, and the detailed transcript (ctrl+o). Each `.txt` names the rows its picture shows; their spend
+  is the session's `/cost`. `ch07-host` is the host (`npm run -s host`) in a real 80-column Terminal window, the
+  answers typed at its questions. `ch07-mrtr-wire` is `runs/steps/ch07-mrtr.sh` against `npm run http` with its wire
+  log `ch07-mrtr-wire.jsonl`. `ch07-no-elicitation-wire` is `scripts/rpc-stdio.ts` sending
+  `runs/steps/ch07-no-elicitation.json`, a call from a client that declared no capabilities; `ch07-no-check-wire` is
+  the same call to `runs/variants/ch07-book-stdio.ts`, whose `book_bike` sends the form without checking the
+  capability (each `.jsonl` through `scripts/tap-stdio.ts`). `ch07-ask-again` is `claude -p`, which cancels every
+  form, against that variant, which asks again on every retry (`runs/configs/ask-again-tap.mcp.json`), with its wire
+  log `ch07-ask-again-wire.jsonl`. `ch07-test` is `npm test` at tag ch07.1.

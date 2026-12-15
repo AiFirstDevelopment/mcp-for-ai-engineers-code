@@ -1,0 +1,4 @@
+$ node scripts/rpc-stdio.ts runs/steps/ch07-no-elicitation.json node --disable-warning=ExperimentalWarning runs/variants/ch07-book-stdio.ts
+-> {"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"book_bike","arguments":{"bike_id":"M-3","day":"2027-03-06","name":"Sam"},"_meta":{"io.modelcontextprotocol/protocolVersion":"2026-07-28","io.modelcontextprotocol/clientInfo":{"name":"rpc-stdio","version":"1.0.0"},"io.modelcontextprotocol/clientCapabilities":{}}}}
+!! bikeshop: serving on stdio, book_bike always asking
+<- {"jsonrpc":"2.0","id":1,"error":{"code":-32021,"message":"Cannot request input 'booking' (elicitation/create): the request's client capabilities do not declare the required capability","data":{"requiredCapabilities":{"elicitation":{"form":{}}}}}}

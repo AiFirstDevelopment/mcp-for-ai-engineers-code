@@ -1,25 +1,14 @@
-$ claude --mcp-config runs/configs/http.mcp.json --strict-mcp-config --allowedTools mcp__bikeshop__search_handbook mcp__bikeshop__check_availability mcp__bikeshop__book_bike
-[an interactive session in an 80x45 pseudo-terminal; the screen as it was]
-
- ▐▛███▛█   Claude Code v2.1.332
-▝▜██████▀  Opus 5.5 · Claude Ultra
- ▝▝   ▝▝   ~/mcp-for-ai-engineers-code · /rc
-
+$ claude --tools '' --mcp-config runs/configs/http.mcp.json --strict-mcp-config
+[an interactive Claude Code 2.1.332 session in a real 80x40 Terminal window, driven through a pseudo-terminal, with a clean configuration directory (CLAUDE_CONFIG_DIR) whose settings allowed search_handbook, check_availability and book_bike, no built-in tools, and the author's API key, at tag ch07.1, after npm run seed, with the server (src/http.ts) running with its wire log on (ch07-cc-form-wire.jsonl, its stderr ch07-cc-form-server.txt); after the person pressed Accept; rows 7 to 18 of the screen, the rows the picture shows]
 ❯ Book a medium bike for Saturday for Sam, and tell me the refund rule.
 
   Called bikeshop 3 times
 
-⏺ Sam is booked on medium bike M-3 for Saturday, 2027-03-06. The booking ID is
-  11, and Sam's height is recorded as 172 cm.
+⏺ I booked bike M-3, a medium, for Sam on Saturday 2027-03-06 (booking #11,
+  height entered as 172 cm).
 
-  Refund rule: Sam gets a full refund of the rental fee by returning the bike
-  within 4 days of pickup. After 4 days there is no refund. Refunds go back to
-  the card used to pay within 6 working days, and the shop never refunds in
-  cash.
+  For a full refund of the rental fee, the bike has to come back within 4 days
+  of pickup. After that there's no refund. The money goes back to the card used
+  to pay within 6 working days, and the shop never refunds in cash.
 
-✻ Sautéed for 10s · done 4:29 AM
-
-────────────────────────────────────────────────────────────────────────────────
-❯
-────────────────────────────────────────────────────────────────────────────────
-  ⏵⏵ auto mode on (shift+tab to cycle)
+✻ Sautéed for 5s · done 11:17 AM

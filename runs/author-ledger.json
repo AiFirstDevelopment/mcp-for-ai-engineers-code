@@ -1,6 +1,6 @@
 {
   "cap_usd": 10,
-  "total_usd": 7.500091,
+  "total_usd": 7.6468,
   "runs": [
     {
       "run": "ch01-ask",
@@ -634,6 +634,24 @@
       "run": "ch06-cc-cancel",
       "cost_usd": 0.03,
       "note": "Claude Code 2.1.332 interactive over HTTP at tag ch06.1 on the author's API key, ch06-cc-cancel and ch06-cc-report: the session's /cost (estimated cost)",
+      "date": "2026-12-15"
+    },
+    {
+      "run": "ch07-cc-form",
+      "cost_usd": 0.0731,
+      "note": "Claude Code 2.1.332 interactive over HTTP at tag ch07.1 on the author's API key, ch07-cc-form, ch07-cc-filled, ch07-cc-booked, ch07-cc-declined and ch07-cc-declined-detail: the session's /cost (estimated cost)",
+      "date": "2026-12-15"
+    },
+    {
+      "run": "ch07-host",
+      "cost_usd": 0.0331,
+      "note": "npm run host at tag ch07.1 on the author's API key: the host's own count",
+      "date": "2026-12-15"
+    },
+    {
+      "run": "ch07-ask-again",
+      "cost_usd": 0.0405,
+      "note": "Claude Code 2.1.332 -p at tag ch07.1 with runs/variants/ch07-book-stdio.ts on the author's API key: its total_cost_usd",
       "date": "2026-12-15"
     }
   ]
