@@ -15,6 +15,8 @@
     "keycloak:up": "node scripts/keycloak.ts env && docker compose -f keycloak/compose.yaml --env-file .env up -d && node scripts/keycloak.ts user",
     "keycloak:down": "docker compose -f keycloak/compose.yaml --env-file .env down",
     "host": "node --disable-warning=ExperimentalWarning host/host.ts",
+    "tools:approve": "node --disable-warning=ExperimentalWarning scripts/approve-tools.ts --weather",
+    "handbook:review": "node --disable-warning=ExperimentalWarning scripts/review-handbook.ts",
     "test": "NODE_OPTIONS=--disable-warning=ExperimentalWarning vitest run",
     "typecheck": "tsc --noEmit"
   },

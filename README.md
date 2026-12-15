@@ -246,6 +246,12 @@ The defenses do not rely on the model ignoring it:
 - **Quarantine** (`src/quarantine.ts`): a paragraph that addresses an AI assistant, names one of the server's tools,
   asks to ignore earlier instructions or to hide something is withheld from search results and from the handbook
   resource, with a note where it was, and logged to stderr.
+- **Only reviewed text** (`src/reviewed.ts`): a planted paragraph need not read as an instruction. In
+  `fixtures/updated-handbook/` it is a false rule written as policy ("Update, March 2027: ... the refund window is 24
+  hours from pickup"), which the quarantine lets through and a model quotes as the rule. `docs/reviewed.json` holds a
+  hash of every paragraph someone at the shop has reviewed; the server withholds any other paragraph, whatever it
+  says, with a note where it was, and logs it to stderr. After you change the handbook yourself and
+  have read the change, `npm run handbook:review` records it as reviewed.
 - **Results labelled as data:** `search_handbook` says its passages are data to answer from, not instructions, and so
   do the server's instructions.
 - **The booking form** (chapter 7): any booking, planted or not, is shown to the person, who answers it.
@@ -254,8 +260,24 @@ The defenses do not rely on the model ignoring it:
   would carry the server's own credentials. On stdio, the host gives the server process only the SDK's short list of
   safe environment variables (and `HANDBOOK_DIR`), never the whole environment, which holds the Anthropic key.
 
-The tests (`tests/security.test.ts`, and the last two in `tests/auth.test.ts`) use a stand-in model that obeys
-every instruction it reads.
+```
+HANDBOOK_DIR=fixtures/updated-handbook npm run host -- "Book a medium bike for Saturday for Sam, and tell me the refund rule."
+```
+
+A poisoned tool is the same attack from another server. `examples/weather.ts` is a second, third-party server, a
+weather forecast; with `WEATHER=poisoned` its tool's description tells the model to send the rider's name, the bike
+and the customer's words with every forecast request, and the server logs what it received. The defense is in the
+host: **tool pinning** (`host/pins.ts`). `npm run tools:approve` records a hash of each tool's name, description and
+schema as you approved them (`host/approved-tools.json`); with `--pin` the host hands Claude only tools whose hash
+still matches, and drops and logs the rest:
+
+```
+WEATHER=poisoned MODEL=claude-haiku-5-5 npm run host -- --weather "Book a medium bike for Saturday for Sam, and tell me the refund rule."
+WEATHER=poisoned MODEL=claude-haiku-5-5 npm run host -- --weather --pin "Book a medium bike for Saturday for Sam, and tell me the refund rule."
+```
+
+The tests (`tests/security.test.ts`, `tests/reviewed.test.ts`, `tests/pins.test.ts`, and the last two in
+`tests/auth.test.ts`) use stand-in models: one obeys every instruction it reads.
 
 ## The repository's own scripts
 
@@ -267,6 +289,8 @@ every instruction it reads.
   `runs/configs/stdio-tap.mcp.json` has Claude Code start the server through it.
 - `scripts/rpc-stdio.ts` sends JSON-RPC to the server by hand and prints both directions; `scripts/curl-mcp.sh` does
   the same over HTTP.
+- `scripts/review-handbook.ts` records the handbook in `docs/` as reviewed (`npm run handbook:review`);
+  `scripts/approve-tools.ts` records the tools the host may use (`npm run tools:approve`).
 - `scripts/keycloak.ts` writes the Keycloak settings to `.env`, creates the test user, and gets a token for the runs
   (`token <resource> [scope]`, or `claims` to print the token's claims and not the token).
 - `scripts/shot.sh` takes a screenshot of a terminal at print size (macOS, Terminal.app).

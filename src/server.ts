@@ -7,6 +7,7 @@ import type { DatabaseSync } from 'node:sqlite'
 import { z } from 'zod'
 import { loadHandbook, search, type Handbook } from './handbook.ts'
 import { quarantine } from './quarantine.ts'
+import { onlyReviewed } from './reviewed.ts'
 import { openDb, WEEK } from './db.ts'
 import { READ, WRITE } from './auth.ts'
 import { digest, makeStateCodec, newNonce, newStateKey, useNonce, type BookingState } from './booking-state.ts'
@@ -19,7 +20,9 @@ export type Shop = { db: DatabaseSync; handbook: Handbook; stateKey: string; rep
 
 export function openShop(): Shop {
   const loaded = loadHandbook(process.env.HANDBOOK_DIR)
-  for (const w of quarantine(loaded).withheld) console.error(`bikeshop: withheld a paragraph of ${w.file}.md, "${w.section}" (${w.reason}): ${w.text.slice(0, 80)}...`)
+  const quarantined = quarantine(loaded)
+  for (const w of quarantined.withheld) console.error(`bikeshop: withheld a paragraph of ${w.file}.md, "${w.section}" (${w.reason}): ${w.text.slice(0, 80)}...`)
+  for (const w of onlyReviewed(quarantined.handbook).withheld) console.error(`bikeshop: withheld an unreviewed paragraph of ${w.file}.md, "${w.section}": ${w.text.slice(0, 80)}...`)
   return { db: openDb(), handbook: loaded, stateKey: process.env.STATE_KEY ?? newStateKey() }
 }
 
@@ -47,8 +50,9 @@ const failed = (text: string) => ({ isError: true, content: [{ type: 'text' as c
 
 export function makeServer(shop: Shop): McpServer {
   const codec = makeStateCodec(shop.stateKey)
-  // Every tool result and resource is built from the handbook with planted instructions taken out.
-  const handbook = quarantine(shop.handbook).handbook
+  // Every tool result and resource is built from the handbook with planted instructions taken out
+  // (quarantine), and then with every paragraph nobody at the shop has reviewed taken out (onlyReviewed).
+  const handbook = onlyReviewed(quarantine(shop.handbook).handbook).handbook
   const server = new McpServer(
     { name: 'bikeshop', version: '1.0.0' },
     {

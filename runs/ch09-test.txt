@@ -2,10 +2,10 @@ $ npm test 2>&1 | grep -v "^$"
 > mcp-for-ai-engineers-code@1.0.0 test
 > NODE_OPTIONS=--disable-warning=ExperimentalWarning vitest run
  RUN  v5.1.2 /Users/joelstevick/mcp-for-ai-engineers-code
- Test Files  11 passed (11)
-      Tests  65 passed (65)
-   Start at  04:56:11
-   Duration  2.18s (tests 69%, import 27%, transform 4%)
+ Test Files  13 passed (13)
+      Tests  72 passed (72)
+   Start at  06:50:12
+   Duration  2.34s (tests 61%, import 27%, transform 12%)
 $ npm run typecheck
 
 > mcp-for-ai-engineers-code@1.0.0 typecheck
