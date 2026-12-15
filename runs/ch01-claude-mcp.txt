@@ -1,6 +1,6 @@
+[the Terminal window's text, minus the row "File modified: <configuration file> [project: <checkout>]" that `claude mcp add` printed after its first line, cut from the text and the picture because it names the machine's own paths]
 $ claude mcp add bikeshop -- node --disable-warning=ExperimentalWarning src/stdio.ts
 ✔ Added stdio MCP server bikeshop with command: node --disable-warning=ExperimentalWarning src/stdio.ts to local config
-File modified: /private/tmp/claude-501/s/704698695837/scratchpad/cc/.claude.json [project: /Users/joelstevick/mcp-for-ai-engineers-code]
 $ claude mcp list
 bikeshop: node --disable-warning=ExperimentalWarning src/stdio.ts - ✔ Connected
 $
