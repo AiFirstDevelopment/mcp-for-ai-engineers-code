@@ -1,0 +1,27 @@
+$ claude --tools '' --mcp-config runs/configs/http.mcp.json --strict-mcp-config
+[an interactive Claude Code 2.1.332 session in a real 80x40 Terminal window, driven through a pseudo-terminal, with a clean configuration directory (CLAUDE_CONFIG_DIR) whose settings allowed search_handbook, check_availability and book_bike, no built-in tools, and the author's API key, at tag ch08.1, after npm run seed, with the server (AUTH=1 npm run http, src/http.ts with sign-in through Keycloak) running with its wire log on (ch08-cc-wire.jsonl, its stderr ch08-cc-server.txt); the second session: the form, before it was filled in; the screen as it was]
+
+▗ ▗   ▖ ▖  Claude Code v2.1.332
+           Opus 5.5 · API Usage Billing
+ ▘▘   ▝▝   ~/bikeshop
+
+❯ Book a medium bike for Saturday for Sam, and tell me the refund rule.
+
+⏺ Calling bikeshop 3 times · 3s…
+  ⎿  Fulfilling input required by 'tools/call' (round 1)
+
+────────────────────────────────────────────────────────────────────────────────
+  MCP server “bikeshop” requests your input
+
+  Book M-3 (a medium bike) on 2027-03-06 for Sam? The shop needs the rider's
+  height and agreement to the deposit.
+
+  ❯ * height_cm: Type something…
+        The rider's height in centimeters
+
+    * accept_deposit: not set
+        I agree to the 120-dollar deposit, held on my card at pickup
+
+    Accept    Decline
+
+  Esc to cancel · ↑/↓ to navigate · Backspace to unset

@@ -1,13 +1,13 @@
-$ claude --mcp-config runs/configs/http.mcp.json --strict-mcp-config --allowedTools mcp__bikeshop__search_handbook mcp__bikeshop__check_availability mcp__bikeshop__book_bike
-[an interactive session in an 80x45 pseudo-terminal; the screen as it was]
+$ claude --tools '' --mcp-config runs/configs/http.mcp.json --strict-mcp-config
+[an interactive Claude Code 2.1.332 session in a real 80x40 Terminal window, driven through a pseudo-terminal, with a clean configuration directory (CLAUDE_CONFIG_DIR) whose settings allowed search_handbook, check_availability and book_bike, no built-in tools, and the author's API key, at tag ch08.1, after npm run seed, with the server (AUTH=1 npm run http, src/http.ts with sign-in through Keycloak) running with its wire log on (ch08-cc-wire.jsonl, its stderr ch08-cc-server.txt); the first session; the screen as it was]
 
- ▐▛███▛█   Claude Code v2.1.332
-▝▜██████▀  Opus 5.5 · Claude Ultra
- ▝▝   ▝▝   ~/mcp-for-ai-engineers-code · /rc
+▗ ▗   ▖ ▖  Claude Code v2.1.332
+           Opus 5.5 · API Usage Billing
+ ▘▘   ▝▝   ~/bikeshop
 
 ⚠ 1 MCP server needs authentication · run /mcp
 
 ────────────────────────────────────────────────────────────────────────────────
-❯ Try "create a util logging.py that…"
+❯ Try "write a test for <filepath>"
 ────────────────────────────────────────────────────────────────────────────────
   ⏵⏵ auto mode on (shift+tab to cycle)

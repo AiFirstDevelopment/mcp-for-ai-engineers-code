@@ -1,0 +1,1 @@
+bikeshop: serving on http://localhost:8000/mcp, sign-in through http://localhost:8080/realms/bikeshop

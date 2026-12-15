@@ -1,0 +1,12 @@
+$ curl -s http://localhost:8080/realms/bikeshop/.well-known/oauth-authorization-server | jq -M '{issuer, authorization_endpoint, code_challenge_methods_supported, client_id_metadata_document_supported, authorization_response_iss_parameter_supported}'
+{
+  "issuer": "http://localhost:8080/realms/bikeshop",
+  "authorization_endpoint": "http://localhost:8080/realms/bikeshop/protocol/openid-connect/auth",
+  "code_challenge_methods_supported": [
+    "plain",
+    "S256"
+  ],
+  "client_id_metadata_document_supported": true,
+  "authorization_response_iss_parameter_supported": true
+}
+$

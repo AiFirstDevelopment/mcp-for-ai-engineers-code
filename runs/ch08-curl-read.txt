@@ -1,0 +1,12 @@
+$ node scripts/keycloak.ts claims http://localhost:8000/mcp
+{
+  "iss": "http://localhost:8080/realms/bikeshop",
+  "aud": "http://localhost:8000/mcp",
+  "azp": "bikeshop-test",
+  "scope": "bookings:read",
+  "sub": "018c45e7-3a92-4be8-ade8-63e07b3614d7",
+  "exp": 1797354966
+}
+$ export TOKEN=$(node scripts/keycloak.ts token http://localhost:8000/mcp); scripts/curl-mcp.sh tools/list | head -1
+HTTP/1.1 200 OK
+$

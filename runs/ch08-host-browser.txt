@@ -1,0 +1,4 @@
+[the host's step-up sign-in, in headless Chromium driven by Playwright, as the test user from .env, at the address the host passed to the stand-in open command (the log of the host's first sign-in was written over by this one); the page titles and texts the driver saw, the code and session state removed]
+[page] Sign in to Tailwind Bike Rental
+[signed in as] rider
+[final page] http://127.0.0.1:8976/callback?session_state=…&iss=http%3A%2F%2Flocalhost%3A8080%2Frealms%2Fbikeshop&code=… :: The bike shop host has your sign-in. You can close this tab.

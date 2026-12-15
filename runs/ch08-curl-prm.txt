@@ -1,0 +1,12 @@
+$ curl -s http://localhost:8000/.well-known/oauth-protected-resource/mcp | jq -M
+{
+  "resource": "http://localhost:8000/mcp",
+  "authorization_servers": [
+    "http://localhost:8080/realms/bikeshop"
+  ],
+  "scopes_supported": [
+    "bookings:read"
+  ],
+  "resource_name": "Bike shop"
+}
+$

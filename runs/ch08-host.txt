@@ -1,8 +1,7 @@
-[sign in] http://localhost:8080/realms/bikeshop/protocol/openid-connect/auth?response_type=code&client_id=bikeshop-host&code_challenge=…&code_challenge_method=S256&redirect_uri=http%3A%2F%2F127.0.0.1%3A8976%2Fcallback&scope=bookings%3Aread+offline_access&prompt=consent&resource=http%3A%2F%2Flocalhost%3A8000%2Fmcp
-[page] Sign in to Tailwind Bike Rental
-[signed in as] rider
+$ npm run -s host -- --url http://localhost:8000/mcp 'Book a medium bike for Saturday for Sam, and tell me the refund rule.'
+[at tag ch08.1, after npm run seed, with the server (AUTH=1 npm run http) running with its wire log on (ch08-host-wire.jsonl, its stderr ch08-host-server.txt), in a real 80-column Terminal window, the command typed with RUN=ch08-host in front (the name of its ledger entry), the answers 172 and yes typed at the server's questions, on the author's API key; each sign-in in Keycloak's pages by headless Chromium as the test user, from the address the host passed to a stand-in open command; the screen as it was; the picture shows the rows from [tool call] book_bike to the booking's result]
+[sign in] http://localhost:8080/realms/bikeshop/protocol/openid-connect/auth?response_type=code&client_id=bikeshop-host&code_challenge=WWejWWEI0Jj1VNwp0soiPCKfSDDlYOjC0bApl2CQf3w&code_challenge_method=S256&redirect_uri=http%3A%2F%2F127.0.0.1%3A8976%2Fcallback&scope=bookings%3Aread+offline_access&prompt=consent&resource=http%3A%2F%2Flocalhost%3A8000%2Fmcp
 [signed in]
-[final page] http://127.0.0.1:8976/callback?session_state=…&iss=http%3A%2F%2Flocalhost%3A8080%2Frealms%2Fbikeshop&code=… :: Signed in to the bike shop. You can close this tab.
 [tool call] check_availability {"day":"2027-03-06","size":"medium"}
 [tool result] {"day":"2027-03-06","size":"medium","free":[{"bike_id":"M-3","min_height_cm":165,"max_height_cm":180},{"bike_id":"M-4","min_height_cm":165,"max_height_cm":180}]}
 [tool call] search_handbook {"query":"refund rule"}
@@ -10,19 +9,17 @@
 refunds.md, "Refund window": A customer has 4 days from the day of pickup to return a bike for a full refund of the rental fee. After 4 days there is no refund.
 (resource handbook://refunds)
 [tool call] book_bike {"bike_id":"M-3","day":"2027-03-06","name":"Sam"}
-[sign in] http://localhost:8080/realms/bikeshop/protocol/openid-connect/auth?response_type=code&client_id=bikeshop-host&code_challenge=…&code_challenge_method=S256&redirect_uri=http%3A%2F%2F127.0.0.1%3A8976%2Fcallback&scope=offline_access+bookings%3Aread+bookings%3Awrite&prompt=consent&resource=http%3A%2F%2Flocalhost%3A8000%2Fmcp
-[page] Sign in to Tailwind Bike Rental
-[signed in as] rider
+[sign in] http://localhost:8080/realms/bikeshop/protocol/openid-connect/auth?response_type=code&client_id=bikeshop-host&code_challenge=Nc2y1FnYH7meWRsf07EQi-nyr9QvXEW_1XYZF5qg5eo&code_challenge_method=S256&redirect_uri=http%3A%2F%2F127.0.0.1%3A8976%2Fcallback&scope=bookings%3Aread+offline_access+bookings%3Awrite&prompt=consent&resource=http%3A%2F%2Flocalhost%3A8000%2Fmcp
 [signed in again]
 
 [the server asks] Book M-3 (a medium bike) on 2027-03-06 for Sam? The shop needs the rider's height and agreement to the deposit.
-  The rider's height in centimetres (integer, empty to decline): 172
-  I agree to the 120-dollar deposit, held on my card at pickup (boolean, empty to decline): yes
+  The rider's height in centimeters (integer, empty to decline): 172
+  I agree to the 120-dollar deposit, held on my card at pickup (yes/no, empty to decline): yes
 [tool result] {"booking_id":11,"bike_id":"M-3","day":"2027-03-06","name":"Sam","height_cm":172}
-[final page] http://127.0.0.1:8976/callback?session_state=…&iss=http%3A%2F%2Flocalhost%3A8080%2Frealms%2Fbikeshop&code=… :: Signed in to the bike shop. You can close this tab.
-**Booking done:** Sam has medium bike **M-3** for Saturday, 6 March 2027. The booking number is **11**. Sam's height was given as 172 cm, which is within the 165–180 cm range for a medium bike.
+Sam is booked on medium bike M-3 for Saturday, March 6, 2027. The booking number is 11. Sam's height of 172 cm is within the bike's 165–180 cm range.
 
 **Refund rule:**
-- **Time limit:** Sam can return the bike within 4 days of pickup and get the full rental fee back. After 4 days, there's no refund.
+- **Deadline:** Sam has 4 days from the day of pickup to return the bike and get the full rental fee back. After that, there's no refund.
 - **How it's paid:** The money goes back to the card used to pay, within 6 working days. The shop never gives refunds in cash.
-[3 calls to claude-opus-5-5, 5441 in, 567 out, $0.0331]
+[3 calls to claude-opus-5-5, 5469 in, 570 out, $0.0333]
+

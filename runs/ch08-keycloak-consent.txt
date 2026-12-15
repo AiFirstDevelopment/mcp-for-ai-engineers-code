@@ -1,0 +1,2 @@
+[Keycloak's consent page in headless Chromium driven by Playwright (800x900 viewport, device scale 2, light color scheme), during the sign-in of ch08-cc-signin-browser.txt; the picture is the page's card, cut from the screenshot]
+[consent page] TAILWIND BIKE RENTAL Grant Access to Claude Code Do you grant these access privileges? See the shop's bikes, bookings and handbook Offline Access The client's hostname is claude.ai 

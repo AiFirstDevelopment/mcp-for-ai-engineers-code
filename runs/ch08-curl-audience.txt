@@ -1,0 +1,20 @@
+$ node scripts/keycloak.ts claims http://localhost:9000/mcp
+{
+  "iss": "http://localhost:8080/realms/bikeshop",
+  "aud": "http://localhost:9000/mcp",
+  "azp": "bikeshop-test",
+  "scope": "bookings:read",
+  "sub": "018c45e7-3a92-4be8-ade8-63e07b3614d7",
+  "exp": 1797354959
+}
+$ export TOKEN=$(node scripts/keycloak.ts token http://localhost:9000/mcp); scripts/curl-mcp.sh tools/list
+HTTP/1.1 401 Unauthorized
+content-type: application/json
+www-authenticate: Bearer error="invalid_token", error_description="Token was not issued for this resource", scope="bookings:read", resource_metadata="http://localhost:8000/.well-known/oauth-protected-resource/mcp"
+Date: Tue, 15 Dec 2026 17:01:00 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"error":"invalid_token","error_description":"Token was not issued for this resource"}
+$

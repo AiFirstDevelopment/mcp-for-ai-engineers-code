@@ -1,6 +1,7 @@
+[the first sign-in from Claude Code, in headless Chromium driven by Playwright (800x900 viewport, device scale 2), as the test user from .env; the stand-in open command passed it the address; the iss of Keycloak's redirect rewritten before Claude Code saw it; the page titles and texts the driver saw, the code and session state removed]
 [page] Sign in to Tailwind Bike Rental
 [signed in as] rider
-[consent page] TAILWIND BIKE RENTAL Grant Access to Claude Code Do you grant these access privileges? Offline Access The client's hostname is claude.ai See the shop's bikes, bookings and handbook 
+[consent page] TAILWIND BIKE RENTAL Grant Access to Claude Code Do you grant these access privileges? See the shop's bikes, bookings and handbook Offline Access The client's hostname is claude.ai 
 [redirect as sent by Keycloak] iss=http://localhost:8080/realms/bikeshop
 [redirect as delivered] iss=http://localhost:8080/realms/other
-[final page] http://localhost:59334/callback?state=f-cP28wT8NzIJl2kJSV8rYO0kE9ljy-slH187oPDbGs&session_state=…&iss=http%3A%2F%2Flocalhost%3A8080%2Frealms%2Fother&code=… :: Authentication successful You can close this tab and return to Claude Code.
+[final page] http://localhost:64954/callback?state=QGH9xSjAhxO4eEfYPb1Z-PlDIKgi8OYS-PXZg3M1psI&session_state=…&iss=http%3A%2F%2Flocalhost%3A8080%2Frealms%2Fother&code=… :: Authentication successful You can close this tab and return to Claude Code.

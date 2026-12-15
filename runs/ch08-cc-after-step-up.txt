@@ -1,16 +1,6 @@
-$ claude --mcp-config runs/configs/http.mcp.json --strict-mcp-config --allowedTools mcp__bikeshop__search_handbook mcp__bikeshop__check_availability mcp__bikeshop__book_bike
-[an interactive session in an 80x45 pseudo-terminal; the screen as it was]
-
- ▐▛███▛█   Claude Code v2.1.332
-▝▜██████▀  Opus 5.5 · Claude Ultra
- ▝▝   ▝▝   ~/mcp-for-ai-engineers-code · /rc
-
-❯ /mcp
-  ⎿  Signed in and connected to bikeshop.
-
+$ claude --tools '' --mcp-config runs/configs/http.mcp.json --strict-mcp-config
+[an interactive Claude Code 2.1.332 session in a real 80x40 Terminal window, driven through a pseudo-terminal, with a clean configuration directory (CLAUDE_CONFIG_DIR) whose settings allowed search_handbook, check_availability and book_bike, no built-in tools, and the author's API key, at tag ch08.1, after npm run seed, with the server (AUTH=1 npm run http, src/http.ts with sign-in through Keycloak) running with its wire log on (ch08-cc-wire.jsonl, its stderr ch08-cc-server.txt); the first session, after Re-authenticate in browser and the second sign-in (ch08-cc-step-up-browser.txt); the screen as it was when Claude answered; the session's /cost: $0.0563; rows 10 to 31 of the screen, the rows the picture shows]
 ❯ Book a medium bike for Saturday for Sam, and tell me the refund rule.
-
-⏺ Saturday in the booking week is 2027-03-06.
 
   Called bikeshop 3 times · 1 failed
 
@@ -18,24 +8,17 @@ $ claude --mcp-config runs/configs/http.mcp.json --strict-mcp-config --allowedTo
   doesn't open, use this link to the server's sign-in page:
   http://localhost:8080/realms/bikeshop/protocol/openid-connect/auth?res
   ponse_type=code&client_id=https%3A%2F%2Fclaude.ai%2Foauth%2Fclaude-cod
-  e-client-metadata&code_challenge=Em1dd_aqMhnryO0p8qqWsRG4rk0jPmF4Q8A5Y
-  xi7i2I&code_challenge_method=S256&redirect_uri=http%3A%2F%2Flocalhost%
-  3A59334%2Fcallback&state=iqkLcwtJSmUZHROooaGcH3-IOHqUmyL8avuDNiuq1AA&s
-  cope=offline_access+bookings%3Aread+bookings%3Awrite&prompt=consent&re
+  e-client-metadata&code_challenge=3nPbPpcp5JAmSKXYkY7BDq55EUdtaxQnJMHZW
+  uD23wQ&code_challenge_method=S256&redirect_uri=http%3A%2F%2Flocalhost%
+  3A64954%2Fcallback&state=HWIil-AuVx2fvsgUJwwCeX7cyqm3dvvbzVDBjXEXN4U&s
+  cope=bookings%3Aread+offline_access+bookings%3Awrite&prompt=consent&re
   source=http%3A%2F%2Flocalhost%3A8000%2Fmcp
 
-⏺ Nothing is booked. You cancelled the shop's form (rider height and deposit
-  agreement), so I didn't retry. Bike M-3 and M-4 are both free on Saturday
-  2027-03-06 if you want me to try again.
+⏺ I didn't book Sam's bike because the booking form was cancelled. Medium bikes
+  M-3 and M-4 are still free on Saturday, 2027-03-06, if you want to try again.
 
-  Refund rule: you get a full refund of the rental fee if you return the bike
-  within 4 days of pickup. After 4 days there's no refund. The money goes back
-  to the card you paid with within 6 working days, and the shop never refunds in
-  cash.
+  Refund rule: Sam can return the bike within 4 days of pickup for a full refund
+  of the rental fee, and after that there's no refund. The money goes back to
+  the card used to pay, within 6 working days. The shop never refunds in cash.
 
-✻ Cooked for 12s · done 4:46 AM
-
-────────────────────────────────────────────────────────────────────────────────
-❯ try again, book M-3 for Sam
-────────────────────────────────────────────────────────────────────────────────
-  ⏵⏵ auto mode on (shift+tab to cycle)
+✻ Cogitated for 15s · done 11:58 AM

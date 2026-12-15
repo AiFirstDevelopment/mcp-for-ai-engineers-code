@@ -1,4 +1,5 @@
+[the step-up sign-in from Claude Code, in headless Chromium driven by Playwright (800x900 viewport, device scale 2), as the test user from .env, at the address the stand-in open command recorded; the page titles and texts the driver saw, the code and session state removed]
 [page] Sign in to Tailwind Bike Rental
 [signed in as] rider
-[consent page] TAILWIND BIKE RENTAL Grant Access to Claude Code Do you grant these access privileges? Offline Access The client's hostname is claude.ai See the shop's bikes, bookings and handbook Book bikes 
-[final page] http://localhost:59334/callback?state=iqkLcwtJSmUZHROooaGcH3-IOHqUmyL8avuDNiuq1AA&session_state=…&iss=http%3A%2F%2Flocalhost%3A8080%2Frealms%2Fbikeshop&code=… :: Authentication successful You can close this tab and return to Claude Code.
+[consent page] TAILWIND BIKE RENTAL Grant Access to Claude Code Do you grant these access privileges? See the shop's bikes, bookings and handbook Offline Access Book bikes The client's hostname is claude.ai 
+[final page] http://localhost:64954/callback?state=HWIil-AuVx2fvsgUJwwCeX7cyqm3dvvbzVDBjXEXN4U&session_state=…&iss=http%3A%2F%2Flocalhost%3A8080%2Frealms%2Fbikeshop&code=… :: Authentication successful You can close this tab and return to Claude Code.

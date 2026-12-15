@@ -17,11 +17,27 @@ redacted.
   are estimates.
 - `author-ledger.json` is the spend on Claude, run by run, on the author's API key and Claude Code login. Nothing
   writes to it now: a reader's runs count in `ledger.local.json`, which git ignores.
-- Chapter 8's sign-ins went through Keycloak's real pages, driven by Playwright (headless Chromium) with the
-  generated test user from `.env`. Claude Code's call to open the browser was caught by a stand-in `open` command,
-  which recorded the address; the address is also on the screen. Each `-browser.txt` file is what that driver saw
-  (the page titles, the consent page's text, and the redirect, with its code removed). For the `iss` runs the driver
-  rewrote the `iss` in Keycloak's redirect before the client saw it.
+- Chapter 8's runs were taken at tag ch08.1 (tag ch08 with the fixes of ch07.1: the `Origin` check, `legacy: 'reject'`,
+  `resources/list` cached one hour, the form's height field in centimeters; tag ch08 is kept as it was pushed), in a
+  checkout of that tag after `npm run seed`, with Keycloak started by `npm run keycloak:up` and the server by
+  `AUTH=1 npm run http`. `ch08-curl-prm`, `ch08-curl-as`, `ch08-curl-401`, `ch08-curl-audience`, `ch08-curl-read`,
+  `ch08-curl-scope` and `ch08-cimd` are `curl` and `scripts/curl-mcp.sh` with `scripts/shot.sh` (the tokens from
+  `node scripts/keycloak.ts token`, for the test user through the `bikeshop-test` client; the server's wire log
+  `ch08-curl-wire.jsonl`, with each `Authorization` header redacted). `ch08-cc-*` are two interactive Claude Code
+  2.1.332 sessions in a real 80x40 Terminal window driven through a pseudo-terminal, started with
+  `runs/configs/http.mcp.json`, no built-in tools (`--tools ''`), a clean configuration directory whose settings
+  allowed the three tools, and the author's API key, with the server's wire log `ch08-cc-wire.jsonl`: the first
+  signs in (after a try whose `iss` was rewritten, `ch08-cc-iss`), asks the book's question and steps up, after which
+  Claude Code answered the form with cancel without showing it; the second, started after, with the stored token,
+  shows the form and books (`ch08-cc-form`, `ch08-cc-booked`). Each sign-in went through Keycloak's real pages in
+  headless Chromium driven by Playwright with the test user from `.env`: Claude Code's and the host's call to open
+  the browser was caught by a stand-in `open` command, which passed the address to the driver (or, for
+  `ch08-cc-signin` and `ch08-cc-step-up`, recorded it, and the driver was started with it). Each `-browser.txt` file
+  is what the driver saw (the page titles, the consent page's text, and the redirect, with its code removed); for the
+  `iss` runs the driver rewrote the `iss` in Keycloak's redirect before the client saw it. `ch08-keycloak-signin`,
+  `ch08-keycloak-consent` and `ch08-keycloak-step-up` are those pages, cut to Keycloak's card. `ch08-host` is the host
+  over HTTP in a real 80-column Terminal window (wire log `ch08-host-wire.jsonl`), and `ch08-host-iss` the host with
+  the rewritten `iss`. `ch08-test` is `npm test` at tag ch08.1.
 - Chapter 9's second attack, a false rule written as policy (`fixtures/updated-handbook`), ran three times each way,
   each trial after a fresh seed. Through the host: `ch09-updated-before-host.txt` at commit d689b88, the last commit
   before the reviewed-paragraph filter, with the fixture copied in, and `ch09-updated-after-host.txt` at tag ch09.

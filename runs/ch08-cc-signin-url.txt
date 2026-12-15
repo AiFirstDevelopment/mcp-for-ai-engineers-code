@@ -1,13 +1,5 @@
-$ claude --mcp-config runs/configs/http.mcp.json --strict-mcp-config --allowedTools mcp__bikeshop__search_handbook mcp__bikeshop__check_availability mcp__bikeshop__book_bike
-[an interactive session in an 80x45 pseudo-terminal; the screen as it was]
-
- ▐▛███▛█   Claude Code v2.1.332
-▝▜██████▀  Opus 5.5 · Claude Ultra
- ▝▝   ▝▝   ~/mcp-for-ai-engineers-code · /rc
-
-⚠ 1 MCP server needs authentication · run /mcp
-
-▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
+$ claude --tools '' --mcp-config runs/configs/http.mcp.json --strict-mcp-config
+[an interactive Claude Code 2.1.332 session in a real 80x40 Terminal window, driven through a pseudo-terminal, with a clean configuration directory (CLAUDE_CONFIG_DIR) whose settings allowed search_handbook, check_availability and book_bike, no built-in tools, and the author's API key, at tag ch08.1, after npm run seed, with the server (AUTH=1 npm run http, src/http.ts with sign-in through Keycloak) running with its wire log on (ch08-cc-wire.jsonl, its stderr ch08-cc-server.txt); the first session, Authenticate chosen again; the stand-in open command recorded the address and opened nothing, and ch08-cc-signin-browser.txt is the sign-in that followed; the screen as it was while Claude Code waited; rows 19 to 30 of the screen, the rows the picture shows]
   Authenticate with bikeshop
 
   ✢ Waiting for you to sign in with your browser…
@@ -16,18 +8,7 @@ $ claude --mcp-config runs/configs/http.mcp.json --strict-mcp-config --allowedTo
 
 http://localhost:8080/realms/bikeshop/protocol/openid-connect/auth?response_type
 =code&client_id=https%3A%2F%2Fclaude.ai%2Foauth%2Fclaude-code-client-metadata&co
-de_challenge=5ibAK0m5Sb01l1DA5IjxhCASqtLJ78s2wc703IfG1v8&code_challenge_method=S
-256&redirect_uri=http%3A%2F%2Flocalhost%3A59334%2Fcallback&state=f-cP28wT8NzIJl2
-kJSV8rYO0kE9ljy-slH187oPDbGs&scope=bookings%3Aread+offline_access&prompt=consent
+de_challenge=y27NGJle89c0lYUARsoDekw23C9x_s4X-X5luDFXyhY&code_challenge_method=S
+256&redirect_uri=http%3A%2F%2Flocalhost%3A64954%2Fcallback&state=Z-99ZMQI5KtbyZf
+Srr_5h-ZybjeD61pHTFdNnFvXsKs&scope=bookings%3Aread+offline_access&prompt=consent
 &resource=http%3A%2F%2Flocalhost%3A8000%2Fmcp
-
-  Hold Shift (Option in iTerm2, Fn in Terminal.app) while selecting to use
-  your terminal's native copy
-
-  If the redirect page shows a connection error, paste the URL from your
-  browser's address bar
-  ╭──────────────────────────────────────────────────────────────────────────╮
-  │                                                                          │
-  ╰──────────────────────────────────────────────────────────────────────────╯
-
-  Enter to submit · Esc to go back

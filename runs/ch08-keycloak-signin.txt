@@ -1,0 +1,2 @@
+[Keycloak's sign-in page, the test user filled in, in headless Chromium driven by Playwright (800x900 viewport, device scale 2, light color scheme), during the sign-in of ch08-cc-signin-browser.txt; the picture is the page's card, cut from the screenshot]
+[page] Sign in to Tailwind Bike Rental

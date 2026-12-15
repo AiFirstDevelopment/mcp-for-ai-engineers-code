@@ -1,22 +1,14 @@
-$ claude --mcp-config runs/configs/http.mcp.json --strict-mcp-config --allowedTools mcp__bikeshop__search_handbook mcp__bikeshop__check_availability mcp__bikeshop__book_bike
-[an interactive session in an 80x45 pseudo-terminal; the screen as it was]
+$ claude --tools '' --mcp-config runs/configs/http.mcp.json --strict-mcp-config
+[an interactive Claude Code 2.1.332 session in a real 80x40 Terminal window, driven through a pseudo-terminal, with a clean configuration directory (CLAUDE_CONFIG_DIR) whose settings allowed search_handbook, check_availability and book_bike, no built-in tools, and the author's API key, at tag ch08.1, after npm run seed, with the server (AUTH=1 npm run http, src/http.ts with sign-in through Keycloak) running with its wire log on (ch08-cc-wire.jsonl, its stderr ch08-cc-server.txt); a second session, started after the first, whose stored token held both scopes; the book's question, its form (ch08-cc-form.txt) filled in with 172 and the deposit ticked, then Accept; the session's /cost: $0.0310; rows 7 to 18 of the screen, the rows the picture shows]
+❯ Book a medium bike for Saturday for Sam, and tell me the refund rule.
 
- ▐▛███▛█   Claude Code v2.1.332
-▝▜██████▀  Opus 5.5 · Claude Ultra
- ▝▝   ▝▝   ~/mcp-for-ai-engineers-code · /rc
+  Called bikeshop 3 times
 
-❯ Book M-3 for Sam on Saturday.
+⏺ I booked medium bike M-3 for Sam on Saturday, 2027-03-06 (booking #11, height
+  recorded as 172 cm).
 
-⏺ Saturday in the booking week is 2027-03-06.
+  Refunds: A customer gets a full refund of the rental fee if they return the
+  bike within 4 days of pickup. After that there's no refund. Refunds go back to
+  the card they paid with within 6 working days, never in cash.
 
-  Called bikeshop 2 times
-
-⏺ I booked M-3 for Sam on Saturday 2027-03-06 (booking #11). The shop recorded
-  Sam's height as 172 cm, which is within the bike's 165–180 cm range.
-
-✻ Sautéed for 9s · done 4:47 AM
-
-────────────────────────────────────────────────────────────────────────────────
-❯
-────────────────────────────────────────────────────────────────────────────────
-  ⏵⏵ auto mode on (shift+tab to cycle)
+✻ Cogitated for 7s · done 11:59 AM
