@@ -1,0 +1,4 @@
+$ node scripts/rpc-stdio.ts runs/steps/ch07-no-elicitation.json node --disable-warning=ExperimentalWarning src/stdio.ts
+-> {"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"book_bike","arguments":{"bike_id":"M-3","day":"2027-03-06","name":"Sam"},"_meta":{"io.modelcontextprotocol/protocolVersion":"2026-07-28","io.modelcontextprotocol/clientInfo":{"name":"rpc-stdio","version":"1.0.0"},"io.modelcontextprotocol/clientCapabilities":{}}}}
+!! bikeshop: serving on stdio
+<- {"result":{"content":[{"type":"text","text":"This client cannot show the booking form (it did not declare the elicitation capability), so nothing was booked. Book at the shop, or through a host that can ask the person."}],"isError":true,"resultType":"complete","_meta":{"io.modelcontextprotocol/serverInfo":{"name":"bikeshop","version":"1.0.0"}}},"jsonrpc":"2.0","id":1}

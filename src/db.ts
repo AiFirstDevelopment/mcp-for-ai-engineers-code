@@ -13,6 +13,7 @@ export function openDb(path = DB_PATH): DatabaseSync {
 
 export function seed(db: DatabaseSync): void {
   db.exec(`
+    DROP TABLE IF EXISTS used_nonces;
     DROP TABLE IF EXISTS bookings;
     DROP TABLE IF EXISTS bikes;
     CREATE TABLE bikes (
@@ -27,6 +28,10 @@ export function seed(db: DatabaseSync): void {
       day TEXT NOT NULL,
       name TEXT NOT NULL,
       UNIQUE (bike_id, day)
+    );
+    CREATE TABLE used_nonces (
+      nonce TEXT PRIMARY KEY,
+      used_at TEXT NOT NULL
     );
   `)
   const heights = { small: [150, 165], medium: [165, 180], large: [180, 200] } as const

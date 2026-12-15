@@ -68,7 +68,7 @@ export const askAtTerminal: AskPerson = async (form) => {
   console.error(`\n[the server asks] ${form.message}`)
   const content: Record<string, string | number | boolean> = {}
   for (const [key, field] of Object.entries(form.requestedSchema.properties)) {
-    const answer = (await rl.question(`  ${field.description ?? key} (${field.type}, empty to decline): `)).trim()
+    const answer = (await rl.question(`  ${field.description ?? key} (${field.type === 'boolean' ? 'yes/no' : field.type}, empty to decline): `)).trim()
     if (answer === '') {
       rl.close()
       return { action: 'decline' }

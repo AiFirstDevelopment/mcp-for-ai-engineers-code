@@ -19,7 +19,7 @@ test('the host hands the server\'s tools to the model', async () => {
 })
 
 test('the host runs each tool call, returns the result, and stops at the answer', async () => {
-  const { client, shop, close: c } = await hostOn()
+  const { client, shop, close: c } = await hostOn(undefined, async () => ({ action: 'accept', content: { height_cm: 172, accept_deposit: true } }))
   close = c
   const model = scripted([
     toolUse('t1', 'check_availability', { day: '2027-03-06', size: 'medium' }),

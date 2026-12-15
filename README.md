@@ -43,6 +43,9 @@ Then start `claude` in this folder and ask:
 Book a medium bike for Saturday for Sam, and tell me the refund rule.
 ```
 
+Ask it in an interactive `claude` session. From chapter 7 on, booking shows a form, and `claude -p` answers every
+form with cancel, so `claude -p` never books.
+
 Or serve it over Streamable HTTP (chapter 5), in a second terminal that it keeps, and register it by URL:
 
 ```
@@ -50,7 +53,8 @@ npm run http
 claude mcp add --transport http bikeshop-http http://localhost:8000/mcp
 ```
 
-Claude Code checks which medium bikes are free on Saturday, books one for Sam and quotes `refunds.md`. `npm run seed`
+Claude Code checks which medium bikes are free on Saturday, shows the shop's booking form (the rider's height, and
+agreement to the deposit; from chapter 7 on), books the bike for Sam and quotes `refunds.md`. `npm run seed`
 puts the bookings back as they were: run it between bookings, since the shop has two medium bikes for Saturday. To take the servers away again:
 `claude mcp remove bikeshop` and `claude mcp remove bikeshop-http`.
 
@@ -123,6 +127,8 @@ npm run host -- "Book a medium bike for Saturday for Sam, and tell me the refund
 ```
 
 Each run adds its cost to `runs/ledger.local.json`; the host refuses to start once your $10 cap is spent.
+When the server asks a question, the host asks it at the terminal: type a number for a number, and `yes` or `no` for
+a yes/no field; an empty answer declines.
 
 ## Chapter 5: over HTTP
 
@@ -156,6 +162,24 @@ node scripts/rpc-stdio.ts runs/steps/ch06-pages.json node --disable-warning=Expe
 ```
 
 In Claude Code, ask for "the availability report for the whole week", watch the progress, and press Esc.
+
+## Chapter 7: asking the person
+
+`book_bike` no longer books at once. Its first call returns `resultType: "input_required"` with a form in elicitation's
+form mode, asking only what the call lacks: the rider's height and agreement to the deposit. The client shows the form
+and retries the call with the answers (`inputResponses`) and the `requestState` the server gave it. The server treats
+that state as attacker-controlled (`src/booking-state.ts`): the SDK's codec signs it with an HMAC, binds it to the
+method and expires it in five minutes; a digest binds it to the call's arguments; and a nonce, stored once used, makes
+it good for one booking. A decline or a cancel ends the call with an error result, and the server never asks again. A
+client that did not declare the `elicitation` capability gets an error result instead of a form (the SDK would refuse
+to send it the form, with -32021). Set `STATE_KEY` in `.env` to keep one signing key across restarts.
+
+```
+npm run http
+runs/steps/ch07-mrtr.sh
+```
+
+`claude -p` answers every form with "cancel"; the form shows in an interactive session.
 
 ## The repository's own scripts
 

@@ -1,12 +1,12 @@
 import { afterEach, expect, test } from 'vitest'
 import { bookingsOn } from '../src/shop.ts'
-import { connect } from './connect.ts'
+import { accepts, connect, type AskPerson } from './connect.ts'
 
 let close = async () => {}
 afterEach(() => close())
 
-async function open() {
-  const c = await connect()
+async function open(askPerson?: AskPerson) {
+  const c = await connect(undefined, askPerson)
   close = c.close
   return c
 }
@@ -49,7 +49,7 @@ test('a malformed day is refused by the input schema', async () => {
 })
 
 test('book_bike books a free bike once, and refuses it the second time', async () => {
-  const { client, shop } = await open()
+  const { client, shop } = await open(accepts())
   const args = { bike_id: 'M-3', day: '2027-03-06', name: 'Sam' }
   const first = await client.callTool({ name: 'book_bike', arguments: args })
   expect(first.structuredContent).toMatchObject({ bike_id: 'M-3', day: '2027-03-06', name: 'Sam' })

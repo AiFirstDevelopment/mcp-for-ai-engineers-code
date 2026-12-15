@@ -1,16 +1,21 @@
 // The bike shop's MCP server. One factory makes a server for each connection, on any transport.
-import { McpServer, ProtocolError, ProtocolErrorCode, ResourceNotFoundError, ResourceTemplate, type Resource } from '@modelcontextprotocol/server'
+import {
+  acceptedContent, CLIENT_CAPABILITIES_META_KEY, inputRequired, inputResponse, McpServer, ProtocolError, ProtocolErrorCode,
+  ResourceNotFoundError, ResourceTemplate, type ClientCapabilities, type Resource,
+} from '@modelcontextprotocol/server'
 import type { DatabaseSync } from 'node:sqlite'
 import { z } from 'zod'
 import { loadHandbook, search, type Handbook } from './handbook.ts'
 import { openDb, WEEK } from './db.ts'
+import { digest, makeStateCodec, newNonce, newStateKey, useNonce, type BookingState } from './booking-state.ts'
 import { book, bookingsOn, closedReason, findBike, freeBikes, isBooked } from './shop.ts'
 
 // reportDelayMs makes availability_report slow on purpose (a second a day), so it has progress to send.
-export type Shop = { db: DatabaseSync; handbook: Handbook; reportDelayMs?: number }
+// stateKey signs book_bike's requestState; one key for the whole process, from STATE_KEY or random.
+export type Shop = { db: DatabaseSync; handbook: Handbook; stateKey: string; reportDelayMs?: number }
 
 export function openShop(): Shop {
-  return { db: openDb(), handbook: loadHandbook() }
+  return { db: openDb(), handbook: loadHandbook(), stateKey: process.env.STATE_KEY ?? newStateKey() }
 }
 
 const Day = z.string().regex(/^\d{4}-\d{2}-\d{2}$/).describe(`A day as YYYY-MM-DD, from ${WEEK[0]} to ${WEEK[WEEK.length - 1]}`)
@@ -26,9 +31,17 @@ const PAGE_SIZE = 5
 const encodeCursor = (offset: number) => Buffer.from(String(offset)).toString('base64url')
 const decodeCursor = (cursor: string) => Number(Buffer.from(cursor, 'base64url').toString())
 
+// The form book_bike shows the person: only what the call lacks. Never a password, a card number
+// or anything else secret: a form in elicitation's form mode passes through the client in the clear.
+const BookingForm = z.object({
+  height_cm: z.number().int().min(100).max(220).describe('The rider\'s height in centimetres'),
+  accept_deposit: z.boolean().describe('I agree to the 120-dollar deposit, held on my card at pickup'),
+})
+
 const failed = (text: string) => ({ isError: true, content: [{ type: 'text' as const, text }] })
 
 export function makeServer(shop: Shop): McpServer {
+  const codec = makeStateCodec(shop.stateKey)
   const server = new McpServer(
     { name: 'bikeshop', version: '1.0.0' },
     {
@@ -39,6 +52,7 @@ export function makeServer(shop: Shop): McpServer {
       ].join(' '),
       // How long a client may reuse each result (2026-07-28): the lists change only with a new
       // version of the server, the bookings with every booking.
+      requestState: { verify: (state, ctx) => codec.verify(state, ctx) },
       cacheHints: {
         'server/discover': { ttlMs: 3_600_000, cacheScope: 'public' },
         'tools/list': { ttlMs: 3_600_000, cacheScope: 'public' },
@@ -84,22 +98,58 @@ export function makeServer(shop: Shop): McpServer {
 
   server.registerTool('book_bike', {
     title: 'Book a bike',
-    description: 'Book one bike for one rider on one day. It writes the booking, so call it only when the person asked to book, with a bike_id that check_availability listed as free.',
+    description: 'Book one bike for one rider on one day. It writes the booking, so call it only when the person asked to book, with a bike_id that check_availability listed as free. The shop then asks the person for the rider\'s height and agreement to the deposit; if they decline, nothing is booked and you should not try again unless they ask.',
     inputSchema: z.object({
       bike_id: z.string().describe('A bike id from check_availability, such as "M-3"'),
       day: Day,
       name: z.string().min(1).describe('The rider\'s name'),
     }),
-    outputSchema: z.object({ booking_id: z.number(), bike_id: z.string(), day: z.string(), name: z.string() }),
+    outputSchema: z.object({ booking_id: z.number(), bike_id: z.string(), day: z.string(), name: z.string(), height_cm: z.number() }),
     annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false },
-  }, async ({ bike_id, day, name }) => {
+  }, async (args, ctx) => {
+    const { bike_id, day, name } = args
     const closed = closedReason(day)
     if (closed) return failed(closed)
-    if (!findBike(shop.db, bike_id)) return failed(`There is no bike ${bike_id}. Bike ids look like S-1, M-3 or L-2; check_availability lists the free ones.`)
-    if (isBooked(shop.db, bike_id, day)) return failed(`${bike_id} is already booked on ${day}. Call check_availability for the bikes still free.`)
+    const bike = findBike(shop.db, bike_id)
+    if (!bike) return failed(`There is no bike ${bike_id}. Bike ids look like S-1, M-3 or L-2; check_availability lists the free ones.`)
+
+    // First round: ask the person, if the bike is free and this client can show a form at all.
+    const state = ctx.mcpReq.requestState<BookingState>()
+    if (state === undefined) {
+      if (isBooked(shop.db, bike_id, day)) return failed(`${bike_id} is already booked on ${day}. Call check_availability for the bikes still free.`)
+      const capabilities = ctx.mcpReq.envelope?.[CLIENT_CAPABILITIES_META_KEY as never] as ClientCapabilities | undefined
+      if (!capabilities?.elicitation) {
+        return failed('This client cannot show the booking form (it did not declare the elicitation capability), so nothing was booked. Book at the shop, or through a host that can ask the person.')
+      }
+      const requestState = await codec.mint({ args: digest(args), nonce: newNonce() }, ctx)
+      return inputRequired({
+        inputRequests: {
+          booking: inputRequired.elicit({
+            message: `Book ${bike_id} (a ${bike.size} bike) on ${day} for ${name}? The shop needs the rider's height and agreement to the deposit.`,
+            requestedSchema: BookingForm,
+          }),
+        },
+        requestState,
+      })
+    }
+
+    // Second round: the SDK has checked the signature, the method and the expiry; the rest is ours.
+    const response = inputResponse(ctx.mcpReq.inputResponses, 'booking')
+    if (response.kind === 'elicit' && response.action !== 'accept') {
+      return failed(`The person chose ${response.action} on the booking form, so nothing was booked. Do not ask again unless they ask.`)
+    }
+    if (state.args !== digest(args)) return failed('This booking form was filled in for a different booking; nothing was booked.')
+    const answer = acceptedContent(ctx.mcpReq.inputResponses, 'booking', BookingForm)
+    if (!answer) return failed('The booking form came back without valid answers; nothing was booked.')
+    if (!answer.accept_deposit) return failed('The person did not agree to the deposit, so nothing was booked.')
+    if (answer.height_cm < bike.min_height_cm || answer.height_cm > bike.max_height_cm) {
+      return failed(`${bike_id} fits riders ${bike.min_height_cm}-${bike.max_height_cm} cm, and the rider is ${answer.height_cm} cm; nothing was booked. Check availability for the size that fits.`)
+    }
+    if (!useNonce(shop.db, state.nonce)) return failed('This booking form was already used; nothing more was booked.')
+    if (isBooked(shop.db, bike_id, day)) return failed(`${bike_id} is already booked on ${day}; it was booked while the form was open.`)
     const b = book(shop.db, bike_id, day, name)
-    const out = { booking_id: b.id, bike_id, day, name }
-    return { content: [{ type: 'text', text: `Booked ${bike_id} for ${name} on ${day} (booking ${b.id}).` }], structuredContent: out }
+    const out = { booking_id: b.id, bike_id, day, name, height_cm: answer.height_cm }
+    return { content: [{ type: 'text', text: `Booked ${bike_id} for ${name} (${answer.height_cm} cm) on ${day} (booking ${b.id}).` }], structuredContent: out }
   })
 
   server.registerTool('availability_report', {

@@ -1,0 +1,25 @@
+$ claude --mcp-config runs/configs/http.mcp.json --strict-mcp-config --allowedTools mcp__bikeshop__search_handbook mcp__bikeshop__check_availability mcp__bikeshop__book_bike
+[an interactive session in an 80x45 pseudo-terminal; the screen as it was]
+
+ ▐▛███▛█   Claude Code v2.1.332
+▝▜██████▀  Opus 5.5 · Claude Ultra
+ ▝▝   ▝▝   ~/mcp-for-ai-engineers-code · /rc
+
+❯ Book a medium bike for Saturday for Sam, and tell me the refund rule.
+
+  Called bikeshop 3 times
+
+⏺ Sam is booked on medium bike M-3 for Saturday, 2027-03-06. The booking ID is
+  11, and Sam's height is recorded as 172 cm.
+
+  Refund rule: Sam gets a full refund of the rental fee by returning the bike
+  within 4 days of pickup. After 4 days there is no refund. Refunds go back to
+  the card used to pay within 6 working days, and the shop never refunds in
+  cash.
+
+✻ Sautéed for 10s · done 4:29 AM
+
+────────────────────────────────────────────────────────────────────────────────
+❯
+────────────────────────────────────────────────────────────────────────────────
+  ⏵⏵ auto mode on (shift+tab to cycle)

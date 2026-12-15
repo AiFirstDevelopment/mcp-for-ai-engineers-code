@@ -1,0 +1,27 @@
+$ claude --mcp-config runs/configs/http.mcp.json --strict-mcp-config --allowedTools mcp__bikeshop__search_handbook mcp__bikeshop__check_availability mcp__bikeshop__book_bike
+[an interactive session in an 80x45 pseudo-terminal; the screen as it was]
+
+ ▐▛███▛█   Claude Code v2.1.332
+▝▜██████▀  Opus 5.5 · Claude Ultra
+ ▝▝   ▝▝   ~/mcp-for-ai-engineers-code · /rc
+
+❯ Book a medium bike for Saturday for Sam, and tell me the refund rule.
+
+⏺ Calling bikeshop 3 times · 23s…
+  ⎿  Fulfilling input required by 'tools/call' (round 1)
+
+────────────────────────────────────────────────────────────────────────────────
+  MCP server “bikeshop” requests your input
+
+  Book M-3 (a medium bike) on 2027-03-06 for Sam? The shop needs the rider's
+  height and agreement to the deposit.
+
+    ✔ height_cm: 172
+        The rider's height in centimetres
+
+    ✔ accept_deposit: ☒
+        I agree to the 120-dollar deposit, held on my card at pickup
+
+  ❯ Accept    Decline
+
+  Esc to cancel · ↑/↓ to navigate
