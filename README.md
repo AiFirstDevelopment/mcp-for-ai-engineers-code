@@ -7,6 +7,9 @@ to it, and so does a host of your own.
 The shop is Tailwind Bike Rental, the shop of *Kubernetes for AI Engineers*: its staff handbook is six short files in
 [docs/](docs/), and its bikes and bookings are a SQLite file that `npm run seed` makes.
 
+**The book's final state is the tag `ch10.1`.** `main` holds the same code (`src/`, `host/`, `tests/`), and more
+runs in `runs/`. The commands below, in order, take you from a clean clone to the end of chapter 10.
+
 ## What you need
 
 - Node 22.18 or later (the server runs its TypeScript directly, and keeps the shop in Node's built-in SQLite).
@@ -26,7 +29,7 @@ Written and tested on macOS (Apple silicon). Linux is expected to work (the host
 ## Run it yourself
 
 ```
-git clone https://github.com/AiFirstDevelopment/mcp-for-ai-engineers-code.git
+git clone --branch ch10.1 https://github.com/AiFirstDevelopment/mcp-for-ai-engineers-code.git
 cd mcp-for-ai-engineers-code
 node -v
 npm ci
@@ -65,7 +68,10 @@ puts the bookings back as they were: run it between bookings, since the shop has
 ## One chapter at a time
 
 Each chapter of the book has a git tag: `git checkout ch03` gives chapter 3's working state (and that tag's README),
-`git checkout main` comes back. What every command printed when the book was written is in [runs/](runs/), one file
+`git checkout main` comes back. A tag with `.1` (`ch05.1` to `ch10.1`) is its chapter's tag with the fixes found
+after that tag was published: the `Origin` check and `legacy: 'reject'` in `src/http.ts`, `resources/list` cached
+one hour, and the booking form's height field in centimeters. Where a chapter has both tags, its listings in the
+book name the `.1` tag; the earlier tag is kept as it was published. What every command printed when the book was written is in [runs/](runs/), one file
 per screen or wire log in the book, and what those calls to Claude cost is in
 [runs/author-ledger.json](runs/author-ledger.json), a record that nothing writes to. Your own runs count in
 `runs/ledger.local.json`, which git ignores and which starts at $0, so a run never leaves a change that stops
@@ -300,6 +306,18 @@ The tests (`tests/security.test.ts`, `tests/reviewed.test.ts`, `tests/pins.test.
 npm test
 npm run golden
 OTEL=stderr node scripts/rpc-stdio.ts runs/steps/ch10-otel.json node --disable-warning=ExperimentalWarning src/stdio.ts
+```
+
+`MODEL=claude-haiku-5-5 npm run golden` runs the same set on another model.
+
+## When you are done
+
+Stop the HTTP server with Ctrl-C in its terminal, then:
+
+```
+npm run keycloak:down
+claude mcp remove bikeshop
+claude mcp remove bikeshop-http
 ```
 
 ## The repository's own scripts

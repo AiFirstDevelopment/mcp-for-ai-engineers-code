@@ -2,7 +2,7 @@
 // the host's own loop, and scored in code (no model grades another). Each question gets a fresh shop
 // in memory, so bookings do not carry over, and the person accepts any booking form (height 172 cm).
 //
-//   npm run golden            needs ANTHROPIC_API_KEY in .env; about 3 cents a question
+//   npm run golden            needs ANTHROPIC_API_KEY in .env; about 2 cents a question
 //
 // A case passes when every call in "expect" was made (or every call of one list in "anyOf"), and no
 // call in "never" was. An argument matches a value exactly, {"oneOf": [...]}, or {"contains": "..."}.
