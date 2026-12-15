@@ -13,7 +13,7 @@ VERSION="${VERSION:-2026-07-28}"
 BODY="$(node -e '
   const [method, params, version] = process.argv.slice(1)
   const p = JSON.parse(params)
-  p._meta = { "io.modelcontextprotocol/protocolVersion": version, "io.modelcontextprotocol/clientInfo": { name: "curl", version: "1.0.0" }, "io.modelcontextprotocol/clientCapabilities": {} }
+  p._meta = { ...p._meta, "io.modelcontextprotocol/protocolVersion": version, "io.modelcontextprotocol/clientInfo": { name: "curl", version: "1.0.0" }, "io.modelcontextprotocol/clientCapabilities": {} }
   console.log(JSON.stringify({ jsonrpc: "2.0", id: 1, method, params: p }))
 ' "$METHOD" "$PARAMS" "$VERSION")"
 NAME="${MCP_NAME-$(node -e 'const p = JSON.parse(process.argv[1]); console.log(p.name ?? p.uri ?? "")' "$PARAMS")}"

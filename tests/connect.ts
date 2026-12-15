@@ -8,7 +8,7 @@ import { makeServer, type Shop } from '../src/server.ts'
 export function memoryShop(): Shop {
   const db = openDb(':memory:')
   seed(db)
-  return { db, handbook: loadHandbook() }
+  return { db, handbook: loadHandbook(), reportDelayMs: 20 }
 }
 
 export async function connect(shop = memoryShop()) {

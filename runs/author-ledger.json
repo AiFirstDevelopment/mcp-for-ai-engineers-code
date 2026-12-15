@@ -1,6 +1,6 @@
 {
   "cap_usd": 10,
-  "total_usd": 1.698276,
+  "total_usd": 2.098276,
   "runs": [
     {
       "run": "ch01-ask",
@@ -66,6 +66,12 @@
       "run": "ch05-ask",
       "cost_usd": 0.168117,
       "note": "Claude Code 2.1.332 -p on the author's Claude Code login: its total_cost_usd",
+      "date": "2026-12-15"
+    },
+    {
+      "run": "ch06-cc-interactive",
+      "cost_usd": 0.4,
+      "note": "estimated: four interactive Claude Code 2.1.332 turns on the author's Claude Code login (one tool call each, interrupted); interactive sessions report no cost",
       "date": "2026-12-15"
     }
   ]

@@ -142,6 +142,21 @@ npm run host -- --url http://localhost:8000/mcp "Book a medium bike for Saturday
 The second `curl` is meant to fail: its `Mcp-Name` header names `book_bike` and its body names
 `check_availability`, so the server answers with the error -32020.
 
+## Chapter 6: long calls and long lists
+
+`availability_report(from_day, to_day)` is slow on purpose (a second a day) and sends a progress notification a day.
+The client cancels it: over stdio with `notifications/cancelled`, over Streamable HTTP by closing the response stream;
+either way the handler's abort signal fires and the report stops. Its result links each day's bookings instead of
+listing them. `resources/list` comes in pages of five with a cursor (the server replaces McpServer's handler, which
+lists everything in one page); the SDK's client walks every page unless it is given a cursor.
+
+```
+node scripts/rpc-stdio.ts runs/steps/ch06-progress.json node --disable-warning=ExperimentalWarning src/stdio.ts
+node scripts/rpc-stdio.ts runs/steps/ch06-pages.json node --disable-warning=ExperimentalWarning src/stdio.ts
+```
+
+In Claude Code, ask for "the availability report for the whole week", watch the progress, and press Esc.
+
 ## The repository's own scripts
 
 - `scripts/commit.sh "<message>"` commits every change, and refuses when what it would commit holds a secret: a value

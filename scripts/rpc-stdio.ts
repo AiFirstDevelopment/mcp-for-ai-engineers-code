@@ -5,7 +5,7 @@
 // steps.json is a list of messages to send in order: {"method", "params"} for a request
 // (an id is added, and the next step waits for its answer), {"notify": true, ...} for a
 // notification, {"sleep": ms} to wait. Every request gets the 2026-07-28 _meta envelope
-// unless the step says "noMeta": true.
+// unless the step says "noMeta": true. What the server writes to stderr is printed after "!! ".
 import { spawn } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 import { createInterface } from 'node:readline'
@@ -14,7 +14,8 @@ type Step = { method?: string; params?: Record<string, unknown>; notify?: boolea
 
 const [stepsFile, cmd, ...args] = process.argv.slice(2)
 const steps: Step[] = JSON.parse(readFileSync(stepsFile, 'utf8'))
-const child = spawn(cmd, args, { stdio: ['pipe', 'pipe', 'ignore'] })
+const child = spawn(cmd, args, { stdio: ['pipe', 'pipe', 'pipe'] })
+createInterface({ input: child.stderr }).on('line', (line) => console.log(`!! ${line}`))
 const waiting = new Map<number, () => void>()
 
 createInterface({ input: child.stdout }).on('line', (line) => {

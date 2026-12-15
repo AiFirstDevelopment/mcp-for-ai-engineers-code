@@ -1,0 +1,7 @@
+[
+  { "method": "tools/call", "params": { "name": "availability_report", "arguments": { "from_day": "2027-03-05", "to_day": "2027-03-07" }, "_meta": { "progressToken": "report-1" } } },
+  { "id": 2, "nowait": true, "method": "tools/call", "params": { "name": "availability_report", "arguments": { "from_day": "2027-03-01", "to_day": "2027-03-07" }, "_meta": { "progressToken": "report-2" } } },
+  { "sleep": 2500 },
+  { "notify": true, "method": "notifications/cancelled", "params": { "requestId": 2, "reason": "The person pressed Esc" } },
+  { "sleep": 1500 }
+]

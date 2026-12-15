@@ -1,12 +1,13 @@
 // The bike shop's MCP server. One factory makes a server for each connection, on any transport.
-import { McpServer, ResourceNotFoundError, ResourceTemplate } from '@modelcontextprotocol/server'
+import { McpServer, ProtocolError, ProtocolErrorCode, ResourceNotFoundError, ResourceTemplate, type Resource } from '@modelcontextprotocol/server'
 import type { DatabaseSync } from 'node:sqlite'
 import { z } from 'zod'
 import { loadHandbook, search, type Handbook } from './handbook.ts'
 import { openDb, WEEK } from './db.ts'
 import { book, bookingsOn, closedReason, findBike, freeBikes, isBooked } from './shop.ts'
 
-export type Shop = { db: DatabaseSync; handbook: Handbook }
+// reportDelayMs makes availability_report slow on purpose (a second a day), so it has progress to send.
+export type Shop = { db: DatabaseSync; handbook: Handbook; reportDelayMs?: number }
 
 export function openShop(): Shop {
   return { db: openDb(), handbook: loadHandbook() }
@@ -20,6 +21,10 @@ const handbookLink = (file: string) =>
   ({ type: 'resource_link' as const, uri: `handbook://${file}`, name: file, title: `The handbook's ${file} file`, mimeType: 'text/markdown' })
 const bookingsLink = (day: string) =>
   ({ type: 'resource_link' as const, uri: `bookings://${day}`, name: `bookings-${day}`, title: `Bookings on ${day}`, mimeType: 'application/json' })
+
+const PAGE_SIZE = 5
+const encodeCursor = (offset: number) => Buffer.from(String(offset)).toString('base64url')
+const decodeCursor = (cursor: string) => Number(Buffer.from(cursor, 'base64url').toString())
 
 const failed = (text: string) => ({ isError: true, content: [{ type: 'text' as const, text }] })
 
@@ -97,6 +102,34 @@ export function makeServer(shop: Shop): McpServer {
     return { content: [{ type: 'text', text: `Booked ${bike_id} for ${name} on ${day} (booking ${b.id}).` }], structuredContent: out }
   })
 
+  server.registerTool('availability_report', {
+    title: 'Availability report',
+    description: 'Count the free bikes of each size on every day from from_day to to_day. It is slow (about a second a day) and sends progress; the result links each day\'s bookings instead of listing them. It changes nothing.',
+    inputSchema: z.object({ from_day: Day, to_day: Day }),
+    annotations: { readOnlyHint: true, openWorldHint: false },
+  }, async ({ from_day, to_day }, ctx) => {
+    const days = WEEK.filter((d) => d >= from_day && d <= to_day)
+    if (days.length === 0) return failed(`No day of the shop's week, ${WEEK[0]} to ${WEEK[WEEK.length - 1]}, is between ${from_day} and ${to_day}.`)
+    const progressToken = ctx.mcpReq._meta?.progressToken
+    const lines: string[] = []
+    for (const [i, day] of days.entries()) {
+      await new Promise((r) => setTimeout(r, shop.reportDelayMs ?? 1000))
+      if (ctx.mcpReq.signal.aborted) {
+        console.error(`bikeshop: availability_report cancelled after ${i} of ${days.length} days`)
+        return failed('Cancelled.')
+      }
+      const counts = (['small', 'medium', 'large'] as const).map((size) => `${freeBikes(shop.db, day, size).length} ${size}`)
+      lines.push(closedReason(day) ? `${day}: closed` : `${day}: ${counts.join(', ')} free`)
+      if (progressToken !== undefined) {
+        await ctx.mcpReq.notify({
+          method: 'notifications/progress',
+          params: { progressToken, progress: i + 1, total: days.length, message: `${day} (day ${i + 1} of ${days.length})` },
+        })
+      }
+    }
+    return { content: [{ type: 'text', text: lines.join('\n') }, ...days.map(bookingsLink)] }
+  })
+
   // Resources: each handbook file, chosen by the application (or the person) to put in front of the model.
   for (const [file, text] of shop.handbook.files) {
     server.registerResource(file, `handbook://${file}`, {
@@ -145,6 +178,23 @@ export function makeServer(shop: Shop): McpServer {
       },
     }],
   }))
+
+  // resources/list in pages of five, with a cursor. McpServer returns every resource in one page,
+  // so the chapter replaces its handler on the low-level Server with one that pages.
+  const allResources = (): Resource[] => [
+    ...[...shop.handbook.files.keys()].map((file) => ({ uri: `handbook://${file}`, name: file, title: `Handbook: ${file}`, mimeType: 'text/markdown' })),
+    ...WEEK.map((day) => ({ uri: `bookings://${day}`, name: `bookings-${day}`, title: `Bookings on ${day}`, mimeType: 'application/json' })),
+  ]
+  server.server.setRequestHandler('resources/list', async (request) => {
+    const all = allResources()
+    const cursor = request.params?.cursor
+    const start = cursor === undefined ? 0 : decodeCursor(cursor)
+    if (cursor !== undefined && !(Number.isInteger(start) && start > 0 && start < all.length)) {
+      throw new ProtocolError(ProtocolErrorCode.InvalidParams, 'Invalid cursor')
+    }
+    const next = start + PAGE_SIZE
+    return { resources: all.slice(start, next), ...(next < all.length ? { nextCursor: encodeCursor(next) } : {}) }
+  })
 
   return server
 }

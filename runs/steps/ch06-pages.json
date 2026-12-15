@@ -1,0 +1,6 @@
+[
+  { "method": "resources/list", "params": {} },
+  { "method": "resources/list", "params": { "cursor": "NQ" } },
+  { "method": "resources/list", "params": { "cursor": "MTA" } },
+  { "method": "resources/list", "params": { "cursor": "bogus" } }
+]

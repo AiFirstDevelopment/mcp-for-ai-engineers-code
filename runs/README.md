@@ -12,5 +12,8 @@ redacted.
   the cost Claude Code reported. Claude Code's auto-updater was off (`DISABLE_AUTOUPDATER=1`).
 - `claude mcp add` and `claude mcp list` ran with a clean configuration directory (`CLAUDE_CONFIG_DIR`), so the list
   shows only the book's server; its path is in the output.
+- An interactive Claude Code session (a form, a sign-in, progress, Esc) was driven in an 80x45 pseudo-terminal; its
+  `.txt` file is the screen as it was at that moment. Interactive sessions report no cost, so their ledger entries
+  are estimates.
 - `author-ledger.json` is the spend on Claude, run by run, on the author's API key and Claude Code login. Nothing
   writes to it now: a reader's runs count in `ledger.local.json`, which git ignores.

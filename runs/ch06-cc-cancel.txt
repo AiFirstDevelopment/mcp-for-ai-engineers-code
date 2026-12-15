@@ -1,0 +1,18 @@
+$ claude --mcp-config runs/configs/http.mcp.json --strict-mcp-config --allowedTools mcp__bikeshop__availability_report
+[an interactive session in an 80x45 pseudo-terminal; the screen as it was]
+
+ ▐▛███▛█   Claude Code v2.1.332
+▝▜██████▀  Opus 5.5 · Claude Ultra
+ ▝▝   ▝▝   ~/mcp-for-ai-engineers-code · /rc
+
+❯ Run the availability report for the whole week.
+
+  No result recorded for 1 call
+  ⎿  bikeshop - availability_report (MCP)(from_day: "2027-03-01", to_day:
+     "2027-03-07")
+  ⎿  Interrupted · What should Claude do instead?
+
+────────────────────────────────────────────────────────────────────────────────
+❯
+────────────────────────────────────────────────────────────────────────────────
+  ⏵⏵ auto mode on (shift+tab to cycle)

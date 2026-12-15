@@ -12,11 +12,11 @@ async function open() {
 }
 const text = (r: { content?: unknown }) => (r.content as { text: string }[]).map((b) => b.text).join('\n')
 
-test('the three tools are listed with their annotations', async () => {
+test('the tools are listed with their annotations', async () => {
   const { client } = await open()
   const { tools } = await client.listTools()
   const byName = Object.fromEntries(tools.map((t) => [t.name, t]))
-  expect(Object.keys(byName).sort()).toEqual(['book_bike', 'check_availability', 'search_handbook'])
+  expect(Object.keys(byName).sort()).toEqual(['availability_report', 'book_bike', 'check_availability', 'search_handbook'])
   expect(byName.check_availability.annotations?.readOnlyHint).toBe(true)
   expect(byName.book_bike.annotations).toMatchObject({ readOnlyHint: false, destructiveHint: false, idempotentHint: false })
   expect(byName.check_availability.outputSchema).toBeDefined()

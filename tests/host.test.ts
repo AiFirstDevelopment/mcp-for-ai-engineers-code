@@ -14,7 +14,7 @@ test('the host hands the server\'s tools to the model', async () => {
   const model = scripted([says('Hello.')])
   await ask(client, model, 'Hi', () => {})
   const names = model.requests[0].tools?.map((t) => (t as Anthropic.Tool).name).sort()
-  expect(names).toEqual(['book_bike', 'check_availability', 'search_handbook'])
+  expect(names).toEqual(['availability_report', 'book_bike', 'check_availability', 'search_handbook'])
   expect((model.requests[0].tools?.[0] as Anthropic.Tool).input_schema.type).toBe('object')
 })
 

@@ -17,17 +17,27 @@ export function withWireLog(app: FetchApp, file: string): FetchApp {
       const response = await app.fetch(request)
       write({ id, dir: 'response', status: response.status, headers: headers(response.headers) })
       if (!response.body) return response
-      const [toClient, toLog] = response.body.tee()
-      ;(async () => {
-        const decoder = new TextDecoder()
-        try {
-          for await (const chunk of toLog) write({ id, dir: 'response-body', data: decoder.decode(chunk, { stream: true }) })
-          write({ id, dir: 'response-end' })
-        } catch (e) {
-          write({ id, dir: 'response-aborted', reason: String(e) })
-        }
-      })()
-      return new Response(toClient, { status: response.status, statusText: response.statusText, headers: response.headers })
+      // Log each chunk as it passes, and pass a cancel back: a client that closes the stream
+      // still cancels the server's side of it, and with it the tool call.
+      const reader = response.body.getReader()
+      const decoder = new TextDecoder()
+      const logged = new ReadableStream<Uint8Array>({
+        async pull(controller) {
+          const { done, value } = await reader.read()
+          if (done) {
+            write({ id, dir: 'response-end' })
+            controller.close()
+          } else {
+            write({ id, dir: 'response-body', data: decoder.decode(value, { stream: true }) })
+            controller.enqueue(value)
+          }
+        },
+        cancel(reason) {
+          write({ id, dir: 'response-cancelled', reason: String(reason) })
+          return reader.cancel(reason)
+        },
+      })
+      return new Response(logged, { status: response.status, statusText: response.statusText, headers: response.headers })
     },
   }
 }
