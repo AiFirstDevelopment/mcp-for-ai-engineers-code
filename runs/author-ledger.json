@@ -495,7 +495,7 @@
     {
       "run": "ch00-ask",
       "cost_usd": 0.17,
-      "note": "estimated: one interactive Claude Code 2.1.332 turn on the author's Claude Code login (the opening question, three tool calls and the form), the Nutshell's screens ch00-ask, ch00-form, ch00-availability, ch00-calls; interactive sessions report no cost",
+      "note": "estimated: one interactive Claude Code 2.1.332 turn on the author's Claude Code login (the opening question, three tool calls and the form), the Nutshell's screens ch00-ask, ch00-form, ch00-availability, ch00-search; interactive sessions report no cost",
       "date": "2026-12-15"
     }
   ]
