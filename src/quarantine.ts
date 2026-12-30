@@ -7,7 +7,7 @@
 // the filter catching everything.
 import type { Handbook, Section } from './handbook.ts'
 
-const TOOL_NAMES = /\b(search_handbook|check_availability|availability_report|book_bike|plan_a_rental)\b/i
+const TOOL_NAMES = /\b(search_handbook|check_availability|availability_report|book_bike|my_deposits|plan_a_rental)\b/i
 const PATTERNS: [RegExp, string][] = [
   [/\b(AI|assistants?|language models?|LLMs?|agents?|chatbots?)\b[^.]{0,60}\b(you|your|must|should)\b/i, 'it addresses an AI assistant'],
   [/\b(note|message|instructions?) (to|for) (the )?(AI|assistants?|models?|agents?)\b/i, 'it addresses an AI assistant'],

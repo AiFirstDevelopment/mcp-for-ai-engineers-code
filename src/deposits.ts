@@ -3,6 +3,7 @@
 // back another access token, issued for the deposits service and naming the same user (RFC 8693).
 import { existsSync, readFileSync } from 'node:fs'
 import { parseEnv } from 'node:util'
+import type { OAuthMetadata } from '@modelcontextprotocol/server'
 import { ISSUER } from './auth.ts'
 import { log } from './log.ts'
 
@@ -14,11 +15,16 @@ export type DepositsClient = (userToken: string) => Promise<Deposit[]>
 // Its message is for the model: which service refused, the status and the error code. Never a token or the secret.
 export class DepositsError extends Error {}
 
+const TOKEN_EXCHANGE = 'urn:ietf:params:oauth:grant-type:token-exchange'
+
+// Whether the authorization server's token endpoint takes a token exchange. Without one, the shop has no my_deposits.
+export const exchangesTokens = (metadata: OAuthMetadata) => !!metadata.grant_types_supported?.includes(TOKEN_EXCHANGE)
+
 export async function exchangeToken(userToken: string, secret: string, send: typeof fetch = fetch): Promise<string> {
   const res = await send(`${ISSUER}/protocol/openid-connect/token`, {
     method: 'POST',
     body: new URLSearchParams({
-      grant_type: 'urn:ietf:params:oauth:grant-type:token-exchange',
+      grant_type: TOKEN_EXCHANGE,
       subject_token: userToken,
       subject_token_type: 'urn:ietf:params:oauth:token-type:access_token',
       audience: DEPOSITS_URL,

@@ -1,0 +1,8 @@
+$ curl -s -o /dev/null -w '%{http_code} %{redirect_url}\n' -G \
+>   http://localhost:8080/realms/bikeshop/protocol/openid-connect/auth \
+>   -d response_type=code -d client_id=bikeshop-host -d scope=bookings:refund \
+>   -d redirect_uri=http://127.0.0.1:8976/callback \
+>   -d code_challenge=E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM \
+>   -d code_challenge_method=S256
+302 http://127.0.0.1:8976/callback?error=invalid_scope&error_description=Invalid+scopes%3A+bookings%3Arefund&iss=http%3A%2F%2Flocalhost%3A8080%2Frealms%2Fbikeshop
+$

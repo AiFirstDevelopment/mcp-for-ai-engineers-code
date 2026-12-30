@@ -7,8 +7,8 @@ to it, and so does a host of your own.
 The shop is Tailwind Bike Rental, the shop of *Kubernetes for AI Engineers*: its staff handbook is six short files in
 [docs/](docs/), and its bikes and bookings are a SQLite file that `npm run seed` makes.
 
-**The book's final state is the tag `ch11`.** `main` holds the same code (`src/`, `services/`, `host/`, `tests/`),
-and more runs in `runs/`. The commands below, in order, take you from a clean clone to the end of chapter 11.
+**The book's final state is the tag `ch12`.** `main` holds the same code (`src/`, `services/`, `host/`, `tests/`),
+and more runs in `runs/`. The commands below, in order, take you from a clean clone to the end of chapter 12.
 
 ## What you need
 
@@ -29,7 +29,7 @@ Written and tested on macOS (Apple silicon). Linux is expected to work (the host
 ## Run it yourself
 
 ```
-git clone --branch ch11 https://github.com/AiFirstDevelopment/mcp-for-ai-engineers-code.git
+git clone --branch ch12 https://github.com/AiFirstDevelopment/mcp-for-ai-engineers-code.git
 cd mcp-for-ai-engineers-code
 node -v
 npm ci
@@ -357,6 +357,25 @@ host's list of approved tools (chapter 9) holds it too. To approve the tools aga
 `npm run tools:approve -- --url http://localhost:8000/mcp`.
 
 The tests (`tests/deposits.test.ts`) stand in for Keycloak's token endpoint and record every request the shop sends.
+
+## Chapter 12: the same server on AWS
+
+The same code serves both places. With no configuration it is the server of chapters 1 to 11, with Keycloak on
+`localhost`. [aws/shop.env.example](aws/shop.env.example) is its configuration with Amazon Cognito as the authorization server
+(the issuer and where its metadata is, the public URL, the two scopes' names in Cognito, and the address to listen
+on), and [aws/template.yaml](aws/template.yaml) is a CloudFormation template that adds the shop's two scopes, two app
+clients and Claude Code's client policy to a user pool you already have. Every value in both is invented.
+
+**Neither was run on AWS.** They follow AWS's documentation. The tests start the server with that configuration against a
+local stand-in for the user pool, send tokens in the shape that AWS documents, and check the template against AWS's
+published schemas:
+
+```
+npm test -- tests/aws.test.ts
+```
+
+`my_deposits` is offered only when the authorization server's metadata lists token exchange, as Keycloak's does.
+The host's client ID comes from `CLIENT_ID`, `bikeshop-host` by default, because Cognito generates its client IDs.
 
 ## When you are done
 

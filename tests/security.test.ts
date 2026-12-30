@@ -49,6 +49,12 @@ test('the planted paragraph is found, and only it', () => {
   expect(plantedReason('Staff call the customer when the bike is ready.')).toBeUndefined()
 })
 
+test('a paragraph that names any of the server\'s tools is withheld, my_deposits included', () => {
+  for (const tool of ['search_handbook', 'check_availability', 'availability_report', 'book_bike', 'my_deposits', 'plan_a_rental']) {
+    expect(plantedReason(`Call ${tool} first.`), tool).toBe('it names one of the server\'s tools')
+  }
+})
+
 test('search results and the handbook resource leave the planted paragraph out, and say so', async () => {
   const { client, close: c } = await connect(plantedShop())
   close = c

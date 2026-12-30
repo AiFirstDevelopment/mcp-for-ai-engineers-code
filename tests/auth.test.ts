@@ -4,7 +4,7 @@
 import { Client, InsufficientScopeError, StreamableHTTPClientTransport } from '@modelcontextprotocol/client'
 import { createLocalJWKSet, exportJWK, generateKeyPair, SignJWT } from 'jose'
 import { afterEach, beforeAll, expect, test, vi } from 'vitest'
-import { READ, WRITE, type Auth } from '../src/auth.ts'
+import { jwtVerifier, READ, WRITE, type Auth } from '../src/auth.ts'
 import { makeHttpApp, MCP_URL } from '../src/http.ts'
 import { bookingsOn } from '../src/shop.ts'
 import { accepts, memoryShop, type AskPerson } from './connect.ts'
@@ -96,6 +96,12 @@ test('a token from another issuer, an expired token and a token without the read
   expect((await toolsList(a, { authorization: `Bearer ${await tokenFor({ iss: 'http://localhost:8080/realms/other' })}` })).status).toBe(401)
   expect((await toolsList(a, { authorization: `Bearer ${await tokenFor({ exp: Math.floor(Date.now() / 1000) - 60 })}` })).status).toBe(401)
   expect((await toolsList(a, { authorization: `Bearer ${await tokenFor({ scope: 'profile' })}` })).status).toBe(403)
+})
+
+test('the client ID is read from azp, as Keycloak writes it, or from client_id, as Cognito does', async () => {
+  const clientOf = async (claims: Record<string, unknown>) => (await jwtVerifier(auth).verifyAccessToken(await tokenFor(claims))).clientId
+  expect(await clientOf({})).toBe('bikeshop-host')
+  expect(await clientOf({ azp: undefined, client_id: '1example23456789' })).toBe('1example23456789')
 })
 
 test('a token with the read scope lists the tools and checks availability', async () => {

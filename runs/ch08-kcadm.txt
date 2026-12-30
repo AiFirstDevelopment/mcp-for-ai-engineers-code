@@ -1,0 +1,24 @@
+$ docker exec bikeshop-keycloak sh -c '/opt/keycloak/bin/kcadm.sh config \
+>   credentials --server http://localhost:8080 --realm master --user admin \
+>   --password "$KC_BOOTSTRAP_ADMIN_PASSWORD"'
+Logging into http://localhost:8080 as user admin of realm master
+$ kcadm() { docker exec bikeshop-keycloak /opt/keycloak/bin/kcadm.sh "$@"; }
+$ kcadm create client-scopes -r bikeshop -s name=bookings:refund \
+>   -s protocol=openid-connect -s 'attributes."include.in.token.scope"=true' \
+>   -s 'attributes."consent.screen.text"=Refund deposits'
+Created new client-scope with id '5bd6e441-8606-4fb0-a1b8-e1390f172833'
+$ kcadm get clients -r bikeshop -q clientId=bikeshop-host --fields id
+[ {
+  "id" : "59b3febe-21c1-4a24-bb77-0166b5789f89"
+} ]
+$ kcadm update -r bikeshop \
+>   clients/59b3febe-21c1-4a24-bb77-0166b5789f89/optional-client-scopes/5bd6e441
+-8606-4fb0-a1b8-e1390f172833
+$ curl -s -o /dev/null -w '%{http_code} %{redirect_url}\n' -G \
+>   http://localhost:8080/realms/bikeshop/protocol/openid-connect/auth \
+>   -d response_type=code -d client_id=bikeshop-host -d scope=bookings:refund \
+>   -d redirect_uri=http://127.0.0.1:8976/callback \
+>   -d code_challenge=E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM \
+>   -d code_challenge_method=S256
+200 
+$

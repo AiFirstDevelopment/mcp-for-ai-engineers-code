@@ -1,0 +1,74 @@
+# This template was not deployed. It follows AWS's documentation, and the tests check it against the
+# resource schemas that AWS publishes. The user pool must already have:
+#   - the Essentials or Plus feature plan;
+#   - a domain whose branding version is managed login;
+#   - after this template makes the two app clients, a managed login style for each of them.
+# Put your server's own URL in place of https://shop.example.com/mcp.
+AWSTemplateFormatVersion: "2010-09-09"
+Description: The bike shop's scopes and MCP clients in an existing Amazon Cognito user pool
+
+Parameters:
+  UserPoolId:
+    Type: String
+
+Resources:
+  # The bike shop, with the two scopes that it checks. The identifier is the shop's URL, which
+  # MCP clients send as the resource parameter.
+  ShopScopes:
+    Type: AWS::Cognito::UserPoolResourceServer
+    Properties:
+      UserPoolId: !Ref UserPoolId
+      Identifier: https://shop.example.com/mcp
+      Name: Bike shop
+      Scopes:
+        - ScopeName: bookings:read
+          ScopeDescription: See the shop's bikes, bookings and handbook
+        - ScopeName: bookings:write
+          ScopeDescription: Book bikes
+
+  # The book's own host (host/host.ts). Cognito generates its client ID: pass it to the host as CLIENT_ID.
+  BookHost:
+    Type: AWS::Cognito::UserPoolClient
+    DependsOn: ShopScopes
+    Properties:
+      UserPoolId: !Ref UserPoolId
+      ClientName: bikeshop-host
+      GenerateSecret: false
+      SupportedIdentityProviders: [COGNITO]
+      AllowedOAuthFlowsUserPoolClient: true
+      AllowedOAuthFlows: [code]
+      AllowedOAuthScopes:
+        - https://shop.example.com/mcp/bookings:read
+        - https://shop.example.com/mcp/bookings:write
+      CallbackURLs:
+        - http://127.0.0.1:8976/callback
+
+  # Claude Code. The policy below maps Claude Code's Client ID Metadata Document to this app client.
+  ClaudeCode:
+    Type: AWS::Cognito::UserPoolClient
+    DependsOn: ShopScopes
+    Properties:
+      UserPoolId: !Ref UserPoolId
+      ClientName: claude-code
+      GenerateSecret: false
+      SupportedIdentityProviders: [COGNITO]
+      AllowedOAuthFlowsUserPoolClient: true
+      AllowedOAuthFlows: [code]
+      AllowedOAuthScopes:
+        - https://shop.example.com/mcp/bookings:read
+        - https://shop.example.com/mcp/bookings:write
+      CallbackURLs:
+        - http://localhost/callback
+
+  ClaudeCodeDocument:
+    Type: AWS::Cognito::CIMDPolicy
+    Properties:
+      UserPoolId: !Ref UserPoolId
+      ClientId: !Ref ClaudeCode
+      PolicyName: claude-code
+      URLPatterns:
+        - https://claude.ai/oauth/claude-code-client-metadata
+
+Outputs:
+  BookHostClientId:
+    Value: !Ref BookHost

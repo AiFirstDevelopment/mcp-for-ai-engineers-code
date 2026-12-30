@@ -1,6 +1,7 @@
 // Sign-in for the host over HTTP: an OAuth client with PKCE, the resource parameter and a localhost
 // redirect. The host has no Client ID Metadata Document of its own, so it uses a client registered
 // in Keycloak ahead of time: bikeshop-host, a public client (no secret) whose one redirect is CALLBACK.
+// Another authorization server gives the client an ID of its own: CLIENT_ID names it.
 // The SDK does the protocol (discovery from the 401, PKCE, the token request, the iss check on the
 // redirect, step-up on a 403); this file keeps the tokens in memory and catches the redirect.
 import { StreamableHTTPClientTransport, UnauthorizedError, type Client, type OAuthClientMetadata, type OAuthClientProvider, type OAuthDiscoveryState, type StoredOAuthTokens } from '@modelcontextprotocol/client'
@@ -8,7 +9,7 @@ import { execFile } from 'node:child_process'
 import { createServer } from 'node:http'
 
 export const CALLBACK = new URL('http://127.0.0.1:8976/callback')
-export const CLIENT_ID = 'bikeshop-host'
+export const CLIENT_ID = process.env.CLIENT_ID ?? 'bikeshop-host'
 
 export class HostSignIn implements OAuthClientProvider {
   private saved?: StoredOAuthTokens
