@@ -5,6 +5,7 @@ import { createMcpHandler, localhostAllowedOrigins, originValidationResponse, ty
 import { toNodeHandler } from '@modelcontextprotocol/node'
 import { createServer } from 'node:http'
 import { keycloakAuth, withAuth, type Auth } from './auth.ts'
+import { depositsClient, shopSecret } from './deposits.ts'
 import { log } from './log.ts'
 import { startTelemetry } from './telemetry.ts'
 import { makeServer, openShop, type Shop } from './server.ts'
@@ -29,7 +30,8 @@ export function makeHttpApp(shop: Shop, auth?: Auth) {
 if (import.meta.filename === process.argv[1]) {
   const telemetry = startTelemetry()
   const auth = process.env.AUTH ? await keycloakAuth(MCP_URL) : undefined
-  const app = makeHttpApp(openShop(), auth)
+  const secret = auth && shopSecret()
+  const app = makeHttpApp({ ...openShop(), deposits: secret ? depositsClient(secret) : undefined }, auth)
   const logged = process.env.WIRE_LOG ? withWireLog(app, process.env.WIRE_LOG) : app
   createServer(toNodeHandler(logged)).listen(PORT, 'localhost', () => log('server.start', `serving on ${MCP_URL.href}`, {
     signIn: auth?.issuer ?? 'off', telemetry: telemetry ? (process.env.OTEL_EXPORTER_OTLP_ENDPOINT ?? 'stderr') : 'off',

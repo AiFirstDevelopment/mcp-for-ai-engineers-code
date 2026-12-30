@@ -1,6 +1,7 @@
 node_modules/
 .env
 *.db
+services/deposits.json
 dist/
 runs/ledger.local.json
 runs/wire.jsonl
