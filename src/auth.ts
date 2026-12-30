@@ -26,8 +26,8 @@ export function jwtVerifier(auth: Auth): OAuthTokenVerifier {
           clientId: String(payload.azp ?? payload.client_id ?? ''),
           scopes: String(payload.scope ?? '').split(' ').filter(Boolean),
           expiresAt: payload.exp,
-          // The SDK compares this with the server's own URL and refuses any other audience.
-          resource: aud.includes(auth.resource.href) ? auth.resource : aud[0] ? new URL(aud[0], auth.resource) : undefined,
+          // Set only when aud holds this server's whole URL; the SDK refuses a token without it.
+          resource: aud.includes(auth.resource.href) ? auth.resource : undefined,
           extra: { sub: payload.sub },
         }
       } catch (e) {
