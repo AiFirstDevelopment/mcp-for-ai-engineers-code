@@ -6,14 +6,21 @@ $ kcadm() { docker exec bikeshop-keycloak /opt/keycloak/bin/kcadm.sh "$@"; }
 $ kcadm create client-scopes -r bikeshop -s name=bookings:refund \
 >   -s protocol=openid-connect -s 'attributes."include.in.token.scope"=true' \
 >   -s 'attributes."consent.screen.text"=Refund deposits'
-Created new client-scope with id '5bd6e441-8606-4fb0-a1b8-e1390f172833'
+Created new client-scope with id '12706cd8-c14a-46b9-bd6a-a096e7aeb6c1'
+$ curl -s -o /dev/null -w '%{http_code} %{redirect_url}\n' -G \
+>   http://localhost:8080/realms/bikeshop/protocol/openid-connect/auth \
+>   -d response_type=code -d client_id=bikeshop-host -d scope=bookings:refund \
+>   -d redirect_uri=http://127.0.0.1:8976/callback \
+>   -d code_challenge=E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM \
+>   -d code_challenge_method=S256
+302 http://127.0.0.1:8976/callback?error=invalid_scope&error_description=Invalid+scopes%3A+bookings%3Arefund&iss=http%3A%2F%2Flocalhost%3A8080%2Frealms%2Fbikeshop
 $ kcadm get clients -r bikeshop -q clientId=bikeshop-host --fields id
 [ {
-  "id" : "59b3febe-21c1-4a24-bb77-0166b5789f89"
+  "id" : "568c56cd-a29b-44c1-8eb8-3ddd71684a2d"
 } ]
 $ kcadm update -r bikeshop \
->   clients/59b3febe-21c1-4a24-bb77-0166b5789f89/optional-client-scopes/5bd6e441
--8606-4fb0-a1b8-e1390f172833
+>   clients/568c56cd-a29b-44c1-8eb8-3ddd71684a2d/optional-client-scopes/12706cd8
+-c14a-46b9-bd6a-a096e7aeb6c1
 $ curl -s -o /dev/null -w '%{http_code} %{redirect_url}\n' -G \
 >   http://localhost:8080/realms/bikeshop/protocol/openid-connect/auth \
 >   -d response_type=code -d client_id=bikeshop-host -d scope=bookings:refund \
