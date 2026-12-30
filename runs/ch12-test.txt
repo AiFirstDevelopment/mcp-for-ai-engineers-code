@@ -1,0 +1,8 @@
+$ npm test 2>&1 | grep -v "^$"
+> mcp-for-ai-engineers-code@1.0.0 test
+> NODE_OPTIONS=--disable-warning=ExperimentalWarning vitest run --silent=passed-only
+ RUN  v5.1.2 /Users/joelstevick/bikeshop
+ Test Files  17 passed (17)
+      Tests  100 passed (100)
+   Start at  08:22:51
+   Duration  2.28s (tests 60%, import 35%, transform 4%)

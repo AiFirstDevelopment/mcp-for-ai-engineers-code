@@ -178,3 +178,10 @@ redacted.
   to a server started with a wrong `SHOP_CLIENT_SECRET`. `ch11-test` is `npm test` at tag ch11. `ch11-clean-clone` is
   a new clone of tag ch11 from GitHub into an empty folder, every command of the README in order, as its first line
   describes.
+- `ch08-import`, `ch08-invalid-scope` and `ch08-kcadm` were taken on 2026-12-30 at tag ch08.2, in the same headless
+  terminal: Keycloak's log at the first start, after `docker restart` and after `keycloak:down` and `keycloak:up`; the
+  authorization request for a scope the realm does not have; and `kcadm.sh` creating the scope, which Keycloak refuses until
+  the scope is on the client's list.
+- `ch12-test` is `npm test` at tag ch12; nothing in it reaches AWS. `ch12-clean-clone` is a new clone of tag ch12 from
+  GitHub into an empty folder, every command of the README in order, as its first line describes, with no variable of
+  `aws/shop.env.example` set. Nothing of chapter 12 was run on AWS.
