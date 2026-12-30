@@ -1,0 +1,8 @@
+$ export TOKEN=$(node scripts/keycloak.ts token http://localhost:8000/mcp)
+$ scripts/curl-mcp.sh tools/call '{"name":"my_deposits"}' | tail -1
+{"result":{"content":[{"type":"text","text":"{\"deposits\":[{\"day\":\"2027-03-06\",\"dollars\":120}]}"}],"structuredContent":{"deposits":[{"day":"2027-03-06","dollars":120}]},"resultType":"complete","_meta":{"io.modelcontextprotocol/serverInfo":{"name":"bikeshop","version":"1.0.0"}}},"jsonrpc":"2.0","id":1}
+$ export TOKEN=$(node scripts/keycloak.ts token http://localhost:8000/mcp bookin
+gs:read sam)
+$ scripts/curl-mcp.sh tools/call '{"name":"my_deposits"}' | tail -1
+{"result":{"content":[{"type":"text","text":"{\"deposits\":[{\"day\":\"2027-03-03\",\"dollars\":120},{\"day\":\"2027-03-07\",\"dollars\":120}]}"}],"structuredContent":{"deposits":[{"day":"2027-03-03","dollars":120},{"day":"2027-03-07","dollars":120}]},"resultType":"complete","_meta":{"io.modelcontextprotocol/serverInfo":{"name":"bikeshop","version":"1.0.0"}}},"jsonrpc":"2.0","id":1}
+$

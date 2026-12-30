@@ -1,0 +1,9 @@
+$ claude --tools '' --mcp-config runs/configs/http.mcp.json --strict-mcp-config
+[an interactive Claude Code 2.1.332 session in an 80x40 headless terminal (xterm.js on a pseudo-terminal), with a clean configuration directory (CLAUDE_CONFIG_DIR) whose settings allowed my_deposits, no built-in tools, and the author's API key, at tag ch11, after npm run seed, with the deposits service (npm run deposits) and the server (AUTH=1 npm run http) running, the server with its wire log on (ch11-cc-wire.jsonl); signed in through /mcp as the test user (ch11-cc-browser.txt); the session's /cost: $0.0042; the question and the answer; rows 15 to 21 of the screen, the rows the picture shows]
+❯ What deposits have I paid?                                                    
+
+  Called bikeshop 
+
+⏺ You've paid one deposit: $120 for Saturday 2027-03-06.
+
+✻ Crunched for 3s · done 6:52 AM

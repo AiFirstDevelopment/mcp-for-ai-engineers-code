@@ -1,0 +1,12 @@
+$ node runs/steps/ch11-answer.ts
+200 {
+  "access_token": "[removed]",
+  "expires_in": 900,
+  "refresh_expires_in": 0,
+  "token_type": "Bearer",
+  "not-before-policy": 0,
+  "session_state": "Wxo5FOl77Hi9sp53Cps6PtaM",
+  "scope": "deposits:read",
+  "issued_token_type": "urn:ietf:params:oauth:token-type:access_token"
+}
+$

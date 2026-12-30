@@ -1,0 +1,4 @@
+$ export TOKEN=$(node scripts/keycloak.ts token http://localhost:8000/mcp)
+$ scripts/curl-mcp.sh tools/call '{"name":"my_deposits"}' | tail -1
+{"result":{"content":[{"type":"text","text":"Keycloak refused the token exchange (401 unauthorized_client); the deposits service got no request."}],"isError":true,"resultType":"complete","_meta":{"io.modelcontextprotocol/serverInfo":{"name":"bikeshop","version":"1.0.0"}}},"jsonrpc":"2.0","id":1}
+$

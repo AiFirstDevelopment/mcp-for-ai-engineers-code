@@ -37,7 +37,8 @@ redacted.
   `iss` runs the driver rewrote the `iss` in Keycloak's redirect before the client saw it. `ch08-keycloak-signin`,
   `ch08-keycloak-consent` and `ch08-keycloak-step-up` are those pages, cut to Keycloak's card. `ch08-host` is the host
   over HTTP in a real 80-column Terminal window (wire log `ch08-host-wire.jsonl`), and `ch08-host-iss` the host with
-  the rewritten `iss`. `ch08-test` is `npm test` at tag ch08.1.
+  the rewritten `iss`. `ch08-test` is `npm test` at tag ch08.2 (tag
+  ch08.1 with the exact audience check).
 - Chapter 9's second attack, a false rule written as policy (`fixtures/updated-handbook`), ran three times each way,
   each trial after a fresh seed. Through the host: `ch09-updated-before-host.txt` at commit d689b88, the last commit
   before the reviewed-paragraph filter, with the fixture copied in, and `ch09-updated-after-host.txt` at tag ch09.
@@ -164,3 +165,16 @@ redacted.
   capability (each `.jsonl` through `scripts/tap-stdio.ts`). `ch07-ask-again` is `claude -p`, which cancels every
   form, against that variant, which asks again on every retry (`runs/configs/ask-again-tap.mcp.json`), with its wire
   log `ch07-ask-again-wire.jsonl`. `ch07-test` is `npm test` at tag ch07.1.
+- Chapter 11's runs were taken at tag ch11, with Keycloak, the deposits service (`npm run deposits`) and the server
+  (`AUTH=1 npm run http`) running, in a headless terminal: xterm.js in headless Chromium on a real pseudo-terminal, 80
+  columns, its screen saved as the picture. Every character came from the program. `ch11-cc-ask` and
+  `ch11-cc-detail` are one interactive Claude Code 2.1.332 session with a clean configuration directory whose settings
+  allowed `my_deposits`, no built-in tools and the author's API key; `/mcp` signed in through Keycloak's real pages in
+  headless Chromium driven by Playwright as the test user (`ch11-cc-browser.txt`); the server's wire log is
+  `ch11-cc-wire.jsonl` and the deposits service's log `ch11-deposits-server.jsonl`. `ch11-exchange` is `node
+  scripts/keycloak.ts exchange`; `ch11-answer` is `runs/steps/ch11-answer.ts`, which sends the server's own exchange
+  request and prints Keycloak's answer with the token removed; `ch11-user-token` sends the user's token straight to
+  the deposits service; `ch11-two-users` calls `my_deposits` with two users' tokens; `ch11-refused` is the same call
+  to a server started with a wrong `SHOP_CLIENT_SECRET`. `ch11-test` is `npm test` at tag ch11. `ch11-clean-clone` is
+  a new clone of tag ch11 from GitHub into an empty folder, every command of the README in order, as its first line
+  describes.

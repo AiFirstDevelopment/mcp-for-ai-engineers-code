@@ -1,0 +1,5 @@
+{"t":"2026-12-30T11:51:52.456Z","level":"info","event":"deposits.start","msg":"serving on http://localhost:8001/deposits"}
+{"t":"2026-12-30T11:52:20.534Z","level":"info","event":"deposits.read","msg":"read one user's deposits","aud":"http://localhost:8001/deposits","azp":"http://localhost:8000/mcp","scope":"deposits:read","sub":"c7a476d8-40bb-43cc-b4dc-74c484961a07"}
+{"t":"2026-12-30T11:52:37.119Z","level":"info","event":"deposits.refused","msg":"unexpected \"aud\" claim value","status":401,"error":"invalid_token"}
+{"t":"2026-12-30T11:52:39.143Z","level":"info","event":"deposits.read","msg":"read one user's deposits","aud":"http://localhost:8001/deposits","azp":"http://localhost:8000/mcp","scope":"deposits:read","sub":"c7a476d8-40bb-43cc-b4dc-74c484961a07"}
+{"t":"2026-12-30T11:52:40.544Z","level":"info","event":"deposits.read","msg":"read one user's deposits","aud":"http://localhost:8001/deposits","azp":"http://localhost:8000/mcp","scope":"deposits:read","sub":"0ecd8782-f9b7-4930-9623-562a378860ca"}

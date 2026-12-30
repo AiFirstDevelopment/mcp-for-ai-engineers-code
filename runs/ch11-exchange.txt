@@ -1,0 +1,16 @@
+$ node scripts/keycloak.ts exchange
+the user's token, for the shop:
+{
+  "aud": "http://localhost:8000/mcp",
+  "azp": "bikeshop-test",
+  "scope": "bookings:read",
+  "sub": "c7a476d8-40bb-43cc-b4dc-74c484961a07"
+}
+the exchanged token, for the deposits service:
+{
+  "aud": "http://localhost:8001/deposits",
+  "azp": "http://localhost:8000/mcp",
+  "scope": "deposits:read",
+  "sub": "c7a476d8-40bb-43cc-b4dc-74c484961a07"
+}
+$
