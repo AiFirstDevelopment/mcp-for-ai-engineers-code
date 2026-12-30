@@ -1,7 +1,8 @@
 // The server as an OAuth protected resource (HTTP only; on stdio there is no sign-in).
-// Keycloak is the authorization server: it signs the access tokens, and this file checks them on
-// every request: the signature against Keycloak's published keys, the issuer, the expiry and the
-// audience, which must be this server's URL (the resource the client named, RFC 8707).
+// The authorization server is Keycloak on this machine, or the one the environment names
+// (aws/shop.env.example): it signs the access tokens, and this file checks them on every request:
+// the signature against its published keys, the issuer, the expiry and the audience, which must be
+// this server's URL (the resource the client named, RFC 8707).
 import {
   getOAuthProtectedResourceMetadataUrl, OAuthError, OAuthErrorCode, oauthMetadataResponse, requireBearerAuth,
   type AuthInfo, type OAuthMetadata, type OAuthTokenVerifier,
@@ -9,8 +10,9 @@ import {
 import { createRemoteJWKSet, jwtVerify, type JWTVerifyGetKey } from 'jose'
 
 export const ISSUER = process.env.ISSUER ?? 'http://localhost:8080/realms/bikeshop'
-export const READ = 'bookings:read'
-export const WRITE = 'bookings:write'
+export const ISSUER_METADATA = process.env.ISSUER_METADATA ?? 'oauth-authorization-server'
+export const READ = process.env.READ_SCOPE ?? 'bookings:read'
+export const WRITE = process.env.WRITE_SCOPE ?? 'bookings:write'
 
 export type Auth = { resource: URL; issuer: string; keys: JWTVerifyGetKey; oauthMetadata: OAuthMetadata }
 
@@ -23,6 +25,7 @@ export function jwtVerifier(auth: Auth): OAuthTokenVerifier {
         const aud = ([] as string[]).concat(payload.aud ?? [])
         return {
           token,
+          // Keycloak names the client in azp, Amazon Cognito in client_id.
           clientId: String(payload.azp ?? payload.client_id ?? ''),
           scopes: String(payload.scope ?? '').split(' ').filter(Boolean),
           expiresAt: payload.exp,
@@ -37,10 +40,11 @@ export function jwtVerifier(auth: Auth): OAuthTokenVerifier {
   }
 }
 
-// Keycloak's metadata and keys, read from Keycloak itself.
-export async function keycloakAuth(resource: URL, issuer = ISSUER): Promise<Auth> {
-  const res = await fetch(`${issuer}/.well-known/oauth-authorization-server`)
-  if (!res.ok) throw new Error(`Keycloak's metadata at ${issuer} answered ${res.status}; is Keycloak up (npm run keycloak:up)?`)
+// The authorization server's metadata and keys, read from the server itself.
+export async function issuerAuth(resource: URL, issuer = ISSUER): Promise<Auth> {
+  const url = `${issuer}/.well-known/${ISSUER_METADATA}`
+  const res = await fetch(url)
+  if (!res.ok) throw new Error(`The issuer's metadata at ${url} answered ${res.status}; is Keycloak up (npm run keycloak:up)?`)
   const oauthMetadata = (await res.json()) as OAuthMetadata
   return { resource, issuer, oauthMetadata, keys: createRemoteJWKSet(new URL(String(oauthMetadata.jwks_uri ?? `${issuer}/protocol/openid-connect/certs`))) }
 }

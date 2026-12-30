@@ -1,6 +1,6 @@
 {
   "cap_usd": 10,
-  "total_usd": 9.043645,
+  "total_usd": 9.916322,
   "runs": [
     {
       "run": "ch01-ask",
@@ -822,6 +822,34 @@
       "model": "claude-opus-5-5 and claude-haiku-5-5",
       "cost_usd": 0.35934,
       "note": "the new clone at tag ch11: five host runs on claude-opus-5-5, two on claude-haiku-5-5, npm run golden on both, from the clone's runs/ledger.local.json (ch11-clean-clone)",
+      "date": "2026-12-30"
+    },
+    {
+      "run": "ch12-local-clone",
+      "model": "claude-opus-5-5 and claude-haiku-5-5",
+      "cost_usd": 0.435627,
+      "note": "the same steps once before the tag was pushed, from a local clone (not committed): 0.360243 from its runs/ledger.local.json and two interactive Claude Code sessions, 0.040024 (from their token counts) and 0.03536",
+      "date": "2026-12-30"
+    },
+    {
+      "run": "ch12-clean-clone",
+      "model": "claude-opus-5-5 and claude-haiku-5-5",
+      "cost_usd": 0.360543,
+      "note": "the new clone at tag ch12: five host runs on claude-opus-5-5, two on claude-haiku-5-5, npm run golden on both, from the clone's runs/ledger.local.json (ch12-clean-clone)",
+      "date": "2026-12-30"
+    },
+    {
+      "run": "ch12-clean-ask",
+      "model": "claude-opus-5-5",
+      "cost_usd": 0.041454,
+      "note": "interactive Claude Code in the new clone at tag ch12, the book's question, computed from the session's token counts (ch12-clean-clone)",
+      "date": "2026-12-30"
+    },
+    {
+      "run": "ch12-clean-deposits",
+      "model": "claude-opus-5-5",
+      "cost_usd": 0.035053,
+      "note": "interactive Claude Code in the new clone at tag ch12, the deposits question, the session's own cost (ch12-clean-clone)",
       "date": "2026-12-30"
     }
   ]

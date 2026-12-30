@@ -1,0 +1,14 @@
+$ docker logs bikeshop-keycloak 2>&1 | grep -o "Realm 'bikeshop'.*"
+Realm 'bikeshop' imported
+$ docker restart bikeshop-keycloak
+bikeshop-keycloak
+$ docker logs bikeshop-keycloak 2>&1 | grep -o "Realm 'bikeshop'.*"
+Realm 'bikeshop' imported
+Realm 'bikeshop' already exists. Import skipped
+$ npm run -s keycloak:down 2> /dev/null
+$ npm run -s keycloak:up 2> /dev/null
+.env: the Keycloak settings are there
+Keycloak: user "rider" created in realm bikeshop; its password is in .env
+$ docker logs bikeshop-keycloak 2>&1 | grep -o "Realm 'bikeshop'.*"
+Realm 'bikeshop' imported
+$
