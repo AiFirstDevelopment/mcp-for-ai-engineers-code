@@ -11,13 +11,15 @@ import { quarantine } from './quarantine.ts'
 import { onlyReviewed } from './reviewed.ts'
 import { openDb, WEEK } from './db.ts'
 import { READ, WRITE } from './auth.ts'
+import { depositsFailure, type DepositsClient } from './deposits.ts'
 import { digest, makeStateCodec, newNonce, newStateKey, useNonce, type BookingState } from './booking-state.ts'
 import { book, bookingsOn, closedReason, findBike, freeBikes, isBooked } from './shop.ts'
 
 // reportDelayMs makes availability_report slow on purpose (a second a day), so it has progress to send.
 // stateKey signs book_bike's requestState; one key for the whole process, from STATE_KEY or random.
 // stepUp (HTTP with sign-in only) makes book_bike ask for the write scope.
-export type Shop = { db: DatabaseSync; handbook: Handbook; stateKey: string; reportDelayMs?: number; stepUp?: boolean }
+// deposits (HTTP with sign-in only) gets a user's deposits from the deposits service; without it there is no my_deposits.
+export type Shop = { db: DatabaseSync; handbook: Handbook; stateKey: string; reportDelayMs?: number; stepUp?: boolean; deposits?: DepositsClient }
 
 export function openShop(): Shop {
   const loaded = loadHandbook(process.env.HANDBOOK_DIR)
@@ -200,6 +202,27 @@ export function makeServer(shop: Shop): McpServer {
     }
     return { content: [{ type: 'text', text: lines.join('\n') }, ...days.map(bookingsLink)] }
   })
+
+  // The user comes from the access token, never from an argument the model writes.
+  const { deposits } = shop
+  if (deposits) {
+    server.registerTool('my_deposits', {
+      title: 'See your deposits',
+      description: 'List the deposits the signed-in user has paid, from the shop\'s deposits service. It changes nothing.',
+      inputSchema: z.object({}),
+      outputSchema: z.object({ deposits: z.array(z.object({ day: z.string(), dollars: z.number() })) }),
+      annotations: { readOnlyHint: true, openWorldHint: false },
+    }, async (_args, ctx) => {
+      const token = ctx.http?.authInfo?.token
+      if (!token) return failed('Sign in to see your deposits.')
+      try {
+        const out = { deposits: await deposits(token) }
+        return { content: [{ type: 'text', text: JSON.stringify(out) }], structuredContent: out }
+      } catch (e) {
+        return failed(depositsFailure(e))
+      }
+    })
+  }
 
   // Resources: each handbook file, chosen by the application (or the person) to put in front of the model.
   for (const [file, text] of handbook.files) {

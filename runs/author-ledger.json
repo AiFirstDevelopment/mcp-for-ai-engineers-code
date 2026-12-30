@@ -1,6 +1,6 @@
 {
   "cap_usd": 10,
-  "total_usd": 8.552405,
+  "total_usd": 9.043645,
   "runs": [
     {
       "run": "ch01-ask",
@@ -781,6 +781,48 @@
       "cost_usd": 0.345038,
       "note": "the clean clone at tag ch10.1: five host runs on claude-opus-5-5, two on claude-haiku-5-5, npm run golden on both, from the clone's runs/ledger.local.json (ch10-clean-clone)",
       "date": "2026-12-15"
+    },
+    {
+      "run": "ch11-cc-ask-trial-1",
+      "model": "claude-opus-5-5",
+      "cost_usd": 0.0342,
+      "note": "an earlier try of the same session (not kept)",
+      "date": "2026-12-30"
+    },
+    {
+      "run": "ch11-cc-ask-trial-2",
+      "model": "claude-opus-5-5",
+      "cost_usd": 0.0158,
+      "note": "an earlier try of the same session (not kept)",
+      "date": "2026-12-30"
+    },
+    {
+      "run": "ch11-cc-ask",
+      "model": "claude-opus-5-5",
+      "cost_usd": 0.0042,
+      "note": "interactive Claude Code at tag ch11, the session's /cost (ch11-cc-ask, ch11-cc-detail)",
+      "date": "2026-12-30"
+    },
+    {
+      "run": "ch11-clean-ask",
+      "model": "claude-opus-5-5",
+      "cost_usd": 0.0411,
+      "note": "interactive Claude Code in the new clone at tag ch11, the book's question (ch11-clean-clone)",
+      "date": "2026-12-30"
+    },
+    {
+      "run": "ch11-clean-deposits",
+      "model": "claude-opus-5-5",
+      "cost_usd": 0.0366,
+      "note": "interactive Claude Code in the new clone at tag ch11, the deposits question (ch11-clean-clone)",
+      "date": "2026-12-30"
+    },
+    {
+      "run": "ch11-clean-clone",
+      "model": "claude-opus-5-5 and claude-haiku-5-5",
+      "cost_usd": 0.35934,
+      "note": "the new clone at tag ch11: five host runs on claude-opus-5-5, two on claude-haiku-5-5, npm run golden on both, from the clone's runs/ledger.local.json (ch11-clean-clone)",
+      "date": "2026-12-30"
     }
   ]
 }

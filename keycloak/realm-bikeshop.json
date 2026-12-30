@@ -18,11 +18,11 @@
       },
       "protocolMappers": [
         {
-          "name": "audience bikeshop-mcp",
+          "name": "audience http://localhost:8000/mcp",
           "protocol": "openid-connect",
           "protocolMapper": "oidc-audience-mapper",
           "config": {
-            "included.client.audience": "bikeshop-mcp",
+            "included.client.audience": "http://localhost:8000/mcp",
             "access.token.claim": "true",
             "id.token.claim": "false",
             "introspection.token.claim": "true"
@@ -50,6 +50,29 @@
         "display.on.consent.screen": "true",
         "consent.screen.text": "Book bikes"
       }
+    },
+    {
+      "name": "deposits:read",
+      "description": "See your deposits",
+      "protocol": "openid-connect",
+      "attributes": {
+        "include.in.token.scope": "true",
+        "display.on.consent.screen": "true",
+        "consent.screen.text": "See your deposits"
+      },
+      "protocolMappers": [
+        {
+          "name": "audience http://localhost:8001/deposits",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "config": {
+            "included.client.audience": "http://localhost:8001/deposits",
+            "access.token.claim": "true",
+            "id.token.claim": "false",
+            "introspection.token.claim": "true"
+          }
+        }
+      ]
     },
     {
       "name": "offline_access",
@@ -144,18 +167,28 @@
       ]
     },
     {
-      "clientId": "bikeshop-mcp",
-      "name": "The bike shop MCP server (a resource, not a client that signs in)",
+      "clientId": "http://localhost:8000/mcp",
+      "name": "The bike shop MCP server: a resource, and the client that exchanges tokens",
       "enabled": true,
       "bearerOnly": false,
       "publicClient": false,
+      "clientAuthenticatorType": "client-secret",
+      "secret": "${SHOP_CLIENT_SECRET}",
       "standardFlowEnabled": false,
       "directAccessGrantsEnabled": false,
       "serviceAccountsEnabled": false,
+      "fullScopeAllowed": false,
       "protocol": "openid-connect",
       "attributes": {
-        "resource_url": "http://localhost:8000/mcp"
-      }
+        "resource_url": "http://localhost:8000/mcp",
+        "standard.token.exchange.enabled": "true"
+      },
+      "defaultClientScopes": [
+        "basic"
+      ],
+      "optionalClientScopes": [
+        "deposits:read"
+      ]
     },
     {
       "clientId": "bikeshop-other",
@@ -169,6 +202,20 @@
       "protocol": "openid-connect",
       "attributes": {
         "resource_url": "http://localhost:9000/mcp"
+      }
+    },
+    {
+      "clientId": "http://localhost:8001/deposits",
+      "name": "The deposits service (a resource, not a client that signs in)",
+      "enabled": true,
+      "bearerOnly": false,
+      "publicClient": false,
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "protocol": "openid-connect",
+      "attributes": {
+        "resource_url": "http://localhost:8001/deposits"
       }
     }
   ],

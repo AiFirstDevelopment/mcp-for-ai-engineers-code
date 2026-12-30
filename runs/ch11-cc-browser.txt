@@ -1,0 +1,19 @@
+Sign in to Tailwind Bike Rental
+---
+TAILWIND BIKE RENTAL
+Sign in to your account
+Username or email 
+Password
+---
+Sign in to Tailwind Bike Rental
+---
+TAILWIND BIKE RENTAL
+
+Grant Access to Claude Code
+
+Do you grant these access privileges?
+See the shop's bikes, bookings and handbook
+The client's hostname is claude.ai
+Offline Access
+---
+http://localhost:54554/callback?state=T6pKtg8ccXGztiOHEUR8Q_1xW2SpMd9W6bprZxA5_Bo&session_state=yxs9WdBG-WJygaptoQ_-bp4d&iss=http%3A%2F%2Flocalhost%3A8080%2Frealms%2Fbikeshop&code=[removed]

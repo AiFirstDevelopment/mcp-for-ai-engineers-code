@@ -80,6 +80,17 @@ test('a token issued for another audience is refused', async () => {
   expect(res.headers.get('www-authenticate')).toContain('invalid_token')
 })
 
+test('a token whose audience is only part of the server\'s URL is refused, and one that names the whole URL is accepted', async () => {
+  for (const aud of ['/mcp', 'mcp', ['mcp', '/mcp']]) {
+    const res = await toolsList(app(), { authorization: `Bearer ${await tokenFor({ aud })}` })
+    expect(res.status, `aud ${JSON.stringify(aud)}`).toBe(401)
+    expect(res.headers.get('www-authenticate')).toContain('Token was not issued for this resource')
+  }
+  for (const aud of [MCP_URL.href, ['account', MCP_URL.href]]) {
+    expect((await toolsList(app(), { authorization: `Bearer ${await tokenFor({ aud })}` })).status, `aud ${JSON.stringify(aud)}`).toBe(200)
+  }
+})
+
 test('a token from another issuer, an expired token and a token without the read scope are refused', async () => {
   const a = app()
   expect((await toolsList(a, { authorization: `Bearer ${await tokenFor({ iss: 'http://localhost:8080/realms/other' })}` })).status).toBe(401)

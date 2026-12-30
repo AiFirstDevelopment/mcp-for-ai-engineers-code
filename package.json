@@ -12,6 +12,7 @@
     "seed": "node --disable-warning=ExperimentalWarning scripts/seed.ts",
     "stdio": "node --disable-warning=ExperimentalWarning src/stdio.ts",
     "http": "node --disable-warning=ExperimentalWarning src/http.ts",
+    "deposits": "node --disable-warning=ExperimentalWarning services/deposits.ts",
     "golden": "node --disable-warning=ExperimentalWarning scripts/golden.ts",
     "handbook:review": "node --disable-warning=ExperimentalWarning scripts/review-handbook.ts",
     "keycloak:up": "node scripts/keycloak.ts env && docker compose -f keycloak/compose.yaml --env-file .env up -d && node scripts/keycloak.ts user",

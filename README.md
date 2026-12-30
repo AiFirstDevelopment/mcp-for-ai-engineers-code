@@ -7,8 +7,8 @@ to it, and so does a host of your own.
 The shop is Tailwind Bike Rental, the shop of *Kubernetes for AI Engineers*: its staff handbook is six short files in
 [docs/](docs/), and its bikes and bookings are a SQLite file that `npm run seed` makes.
 
-**The book's final state is the tag `ch10.1`.** `main` holds the same code (`src/`, `host/`, `tests/`), and more
-runs in `runs/`. The commands below, in order, take you from a clean clone to the end of chapter 10.
+**The book's final state is the tag `ch11`.** `main` holds the same code (`src/`, `services/`, `host/`, `tests/`),
+and more runs in `runs/`. The commands below, in order, take you from a clean clone to the end of chapter 11.
 
 ## What you need
 
@@ -29,7 +29,7 @@ Written and tested on macOS (Apple silicon). Linux is expected to work (the host
 ## Run it yourself
 
 ```
-git clone --branch ch10.1 https://github.com/AiFirstDevelopment/mcp-for-ai-engineers-code.git
+git clone --branch ch11 https://github.com/AiFirstDevelopment/mcp-for-ai-engineers-code.git
 cd mcp-for-ai-engineers-code
 node -v
 npm ci
@@ -70,8 +70,10 @@ puts the bookings back as they were: run it between bookings, since the shop has
 Each chapter of the book has a git tag: `git checkout ch03` gives chapter 3's working state (and that tag's README),
 `git checkout main` comes back. A tag with `.1` (`ch05.1` to `ch10.1`) is its chapter's tag with the fixes found
 after that tag was published: the `Origin` check and `legacy: 'reject'` in `src/http.ts`, `resources/list` cached
-one hour, and the booking form's height field in centimeters. Where a chapter has both tags, its listings in the
-book name the `.1` tag; the earlier tag is kept as it was published. What every command printed when the book was written is in [runs/](runs/), one file
+one hour, and the booking form's height field in centimeters. A tag with `.2`
+(`ch08.2` to `ch10.2`) is the `.1` tag with one more fix, in `src/auth.ts`: the server accepted a token whose `aud`
+was only `mcp` or `/mcp`, and now accepts a token only when `aud` holds the server's whole URL. Each listing in the
+book names its tag; the earlier tags are kept as they were published. What every command printed when the book was written is in [runs/](runs/), one file
 per screen or wire log in the book, and what those calls to Claude cost is in
 [runs/author-ledger.json](runs/author-ledger.json), a record that nothing writes to. Your own runs count in
 `runs/ledger.local.json`, which git ignores and which starts at $0, so a run never leaves a change that stops
@@ -195,16 +197,16 @@ runs/steps/ch07-mrtr.sh
 
 Over HTTP the server becomes an OAuth protected resource, with Keycloak as its authorization server, in Docker
 (`keycloak/compose.yaml`: Keycloak 26.8.2 with its two experimental features, `cimd` and `resource-indicators`).
-`npm run keycloak:up` writes three generated settings to `.env` if they are not there (Keycloak's admin password, a
-test user and its password; nothing prints them), starts Keycloak with the realm in `keycloak/realm-bikeshop.json`,
-and creates the test user:
+`npm run keycloak:up` writes five settings to `.env` if they are not there (Keycloak's admin password, a test user
+and its password, a second user's password and, for chapter 11, the shop's client secret; nothing prints them), starts
+Keycloak with the realm in `keycloak/realm-bikeshop.json`, and creates the two test users:
 
 - the scopes `bookings:read` and `bookings:write`;
 - the client policy and profile that let a client register by its Client ID Metadata Document, as Claude Code does,
   from claude.ai, for the resource `http://localhost:8000/mcp` only;
 - `bikeshop-host`, the public client your own host uses (it has no metadata document), with PKCE and the one redirect
   `http://127.0.0.1:8976/callback`;
-- `bikeshop-mcp`, which stands for the server itself: its `resource_url` is how Keycloak maps the `resource` a client
+- `http://localhost:8000/mcp`, the entry for the server itself (`bikeshop-mcp` until chapter 11): its `resource_url` is how Keycloak maps the `resource` a client
   asks for to the token's audience; `bikeshop-other` stands for another service, for the wrong-audience run;
 - `bikeshop-test`, a client that takes the test user's password, for the runs only (`node scripts/keycloak.ts token`).
 
@@ -263,7 +265,7 @@ The defenses do not rely on the model ignoring it:
 - **The booking form** (chapter 7): any booking, planted or not, is shown to the person, who answers it.
 - **Least privilege** (chapter 8): a token without `bookings:write` cannot book at all.
 - **No token passthrough:** the server checks the client's token and never sends it on; a call to another service
-  would carry the server's own credentials. On stdio, the host gives the server process only the SDK's short list of
+  carries another token (chapter 11). On stdio, the host gives the server process only the SDK's short list of
   safe environment variables (and `HANDBOOK_DIR`), never the whole environment, which holds the Anthropic key.
 
 ```
@@ -310,9 +312,55 @@ OTEL=stderr node scripts/rpc-stdio.ts runs/steps/ch10-otel.json node --disable-w
 
 `MODEL=claude-haiku-5-5 npm run golden` runs the same set on another model.
 
+## Chapter 11: calling another service
+
+The tool `my_deposits` lists the deposits the signed-in user has paid. The deposits belong to a second service,
+`services/deposits.ts`, a plain HTTP API on `http://localhost:8001/deposits`. It accepts only a token that Keycloak
+issued for it (its own URL in `aud`) with the scope `deposits:read`, so it refuses the token the user gave the shop. The
+shop (`src/deposits.ts`) sends that token to Keycloak's token endpoint with the shop's own client ID and secret, and
+gets back a token for the deposits service that names the same user: OAuth 2.0 Token Exchange, RFC 8693. The user's
+own token never leaves the shop for any service but Keycloak.
+
+`npm run keycloak:up` writes the shop's secret to `.env` and each test user's deposits to `services/deposits.json`; Git
+ignores both files. If Keycloak has been running since an earlier chapter's tag, stop it first with
+`npm run keycloak:down`: Keycloak reads the realm file only when it starts without the realm.
+
+Start the deposits service and the server, each in a terminal of its own:
+
+```
+npm run keycloak:up
+npm run deposits
+AUTH=1 npm run http
+```
+
+See the exchange, as claims and never as tokens, then the deposits service refusing the user's own token:
+
+```
+node scripts/keycloak.ts exchange
+curl -i -H "Authorization: Bearer $(node scripts/keycloak.ts token http://localhost:8000/mcp)" http://localhost:8001/deposits
+```
+
+Then each user's deposits through the server, and the same question in `claude`, signed in as the test user
+(chapter 8):
+
+```
+TOKEN=$(node scripts/keycloak.ts token http://localhost:8000/mcp) scripts/curl-mcp.sh tools/call '{"name":"my_deposits"}'
+TOKEN=$(node scripts/keycloak.ts token http://localhost:8000/mcp bookings:read sam) scripts/curl-mcp.sh tools/call '{"name":"my_deposits"}'
+```
+
+```
+What deposits have I paid?
+```
+
+The server offers `my_deposits` only over HTTP with sign-in; over stdio there is no access token and no such tool. The
+host's list of approved tools (chapter 9) holds it too. To approve the tools again after a change, sign in with
+`npm run tools:approve -- --url http://localhost:8000/mcp`.
+
+The tests (`tests/deposits.test.ts`) stand in for Keycloak's token endpoint and record every request the shop sends.
+
 ## When you are done
 
-Stop the HTTP server with Ctrl-C in its terminal, then:
+Stop the HTTP server and the deposits service with Ctrl-C in their terminals, then:
 
 ```
 npm run keycloak:down
@@ -333,6 +381,7 @@ claude mcp remove bikeshop-http
 - `scripts/golden.ts` runs the golden set (`npm run golden`).
 - `scripts/review-handbook.ts` records the handbook in `docs/` as reviewed (`npm run handbook:review`);
   `scripts/approve-tools.ts` records the tools the host may use (`npm run tools:approve`).
-- `scripts/keycloak.ts` writes the Keycloak settings to `.env`, creates the test user, and gets a token for the runs
-  (`token <resource> [scope]`, or `claims` to print the token's claims and not the token).
+- `scripts/keycloak.ts` writes the Keycloak settings to `.env`, creates the two test users, and gets a token for the runs
+  (`token <resource> [scope] [user]`, or `claims` to print the token's claims and not the token); `exchange` does the
+  shop's token exchange and prints the claims of both tokens.
 - `scripts/shot.sh` takes a screenshot of a terminal at print size (macOS, Terminal.app).
